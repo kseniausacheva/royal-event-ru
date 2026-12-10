@@ -53,6 +53,7 @@ const STATIC_ROUTES = [
   { route: '/ru/about', module: 'src/pages/About.tsx' },
   { route: '/ru/services', module: 'src/pages/Services.tsx' },
   { route: '/ru/portfolio', module: 'src/pages/Portfolio.tsx' },
+  { route: '/ru/portfolio/alfa-bank-egypt', module: 'src/pages/CaseStudy.tsx' },
   { route: '/ru/portfolio/carlsberg', module: 'src/pages/CaseStudy.tsx' },
   { route: '/ru/portfolio/nl-international', module: 'src/pages/CaseStudy.tsx' },
   { route: '/ru/portfolio/ewa-product', module: 'src/pages/CaseStudy.tsx' },

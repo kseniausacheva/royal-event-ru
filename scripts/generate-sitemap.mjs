@@ -84,6 +84,16 @@ const STATIC_ENTRIES = [
 
   // Кейсы портфолио (статика — их немного, добавляем вручную)
   {
+    loc: '/ru/portfolio/alfa-bank-egypt',
+    changefreq: 'monthly',
+    priority: '0.7',
+    images: [
+      { loc: '/videos/events-2026/alfa-bank-giza.jpg', title: 'Альфа-Банк — программа в Египте для 35 участников' },
+      { loc: '/videos/events-2026/alfa-bank-gem.jpg', title: 'Альфа-Банк — экскурсия в Большом Египетском музее' },
+      { loc: '/videos/events-2026/alfa-bank-fayoum-day.jpg', title: 'Альфа-Банк — поездка в Фаюм' },
+    ],
+  },
+  {
     loc: '/ru/portfolio/carlsberg',
     changefreq: 'monthly',
     priority: '0.7',

@@ -5,6 +5,7 @@ import { useLanguage } from '../LanguageContext';
 import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { ArrowLeft, Users, Calendar, MapPin, Play, Image as ImageIcon, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import type { EventCase } from '../content/event-cases';
 
 import ContactForm from '../components/ContactForm';
 
@@ -14,7 +15,10 @@ const CaseStudy = () => {
   const lp = useLocalizedPath();
   const navigate = useNavigate();
 
-  const caseItem = t.cases.items.find((item: any) => item.id === id);
+  type CaseDetails = Pick<EventCase, 'seoTitle' | 'duration' | 'location' | 'sections' | 'itinerary' | 'galleryTitle'>;
+  const caseItem = t.cases.items.find((item) => item.id === id) as
+    | ((typeof t.cases.items)[number] & CaseDetails)
+    | undefined;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
@@ -39,7 +43,7 @@ const CaseStudy = () => {
   return (
     <div className="min-h-screen bg-royal-black text-white pt-32 pb-20">
       <SEO
-        title={caseItem.client}
+        title={caseItem.seoTitle ?? caseItem.client}
         description={caseItem.desc}
         image={caseItem.image}
         breadcrumbs={[
@@ -109,11 +113,11 @@ const CaseStudy = () => {
               </div>
               <div className="flex items-center gap-3 text-white/60">
                 <Calendar className="w-5 h-5 text-royal-pink" />
-                <span className="text-sm font-bold uppercase tracking-widest">{id === 'world-stars' ? (language === 'ru' ? 'Любой райдер' : 'Any rider') : '7 Days'}</span>
+                <span className="text-sm font-bold uppercase tracking-widest">{caseItem.duration ?? (id === 'world-stars' ? (language === 'ru' ? 'Любой райдер' : 'Any rider') : '7 Days')}</span>
               </div>
               <div className="flex items-center gap-3 text-white/60">
                 <MapPin className="w-5 h-5 text-royal-pink" />
-                <span className="text-sm font-bold uppercase tracking-widest">Egypt</span>
+                <span className="text-sm font-bold uppercase tracking-widest">{caseItem.location ?? 'Egypt'}</span>
               </div>
             </div>
             <p className="text-2xl text-white/50 font-light leading-relaxed">
@@ -136,12 +140,46 @@ const CaseStudy = () => {
           </motion.div>
         </div>
 
+        {caseItem.sections && (
+          <section className="max-w-5xl mx-auto mb-24 sm:mb-32 space-y-10 sm:space-y-14">
+            {caseItem.sections.map((section) => (
+              <div key={section.title} className="grid md:grid-cols-[12rem_1fr] gap-4 md:gap-10">
+                <h2 className="text-lg sm:text-xl font-display font-bold text-royal-pink leading-snug">{section.title}</h2>
+                <div className="space-y-4 text-base sm:text-lg text-white/65 leading-relaxed">
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {caseItem.itinerary && (
+          <section className="max-w-5xl mx-auto mb-24 sm:mb-32">
+            <h2 className="text-2xl sm:text-3xl font-display font-black uppercase tracking-tighter mb-10">
+              {language === 'ru' ? 'Программа по дням' : 'Day by day'}
+            </h2>
+            <ol className="space-y-6">
+              {caseItem.itinerary.map((day) => (
+                <li key={day.date} className="grid md:grid-cols-[12rem_1fr] gap-3 md:gap-10 border-t border-white/10 pt-6">
+                  <div className="text-royal-pink text-sm font-bold">{day.date}</div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-display font-bold leading-snug mb-3">{day.title}</h3>
+                    <ul className="list-disc pl-5 space-y-2 text-base text-white/65 leading-relaxed">
+                      {day.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         {/* Gallery Section */}
         {caseItem.gallery && caseItem.gallery.length > 0 && (
           <section className="mb-32">
             <div className="flex items-center gap-4 mb-12">
               <ImageIcon className="w-6 h-6 text-royal-pink" />
-              <h2 className="text-3xl font-display font-black uppercase tracking-tighter">Photo Gallery</h2>
+              <h2 className="text-3xl font-display font-black uppercase tracking-tighter">{caseItem.galleryTitle ?? (language === 'ru' ? 'Фотогалерея' : 'Photo Gallery')}</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {caseItem.gallery.map((img: string, i: number) => (

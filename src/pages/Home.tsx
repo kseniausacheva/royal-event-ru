@@ -116,6 +116,8 @@ const SectionHeader = ({ title, subtitle, half = false }: { title: string, subti
   </div>
 );
 
+const videoPreviewSource = (video: { url: string; previewUrl?: string }) => video.previewUrl ?? video.url;
+
 const Home = () => {
   const { t, language } = useLanguage();
   const u = UI[language];
@@ -163,6 +165,10 @@ const Home = () => {
   };
 
   const [activeVideo, setActiveVideo] = useState<number | null>(null);
+  const featuredVideo = t.videos.items[0];
+  const activeVideoItem = t.videos.items.find((item) => item.id === activeVideo);
+  const featuredIsLandscape = featuredVideo.orientation === 'landscape';
+  const activeVideoIsLandscape = activeVideoItem?.orientation === 'landscape';
 
   const scrollCarousel = (direction: 'left' | 'right') => {
     if (carouselRef.current) {
@@ -589,48 +595,56 @@ const Home = () => {
         <div className="relative py-20">
           {/* Featured Hero Video */}
           <div className="max-w-7xl mx-auto flex justify-center mb-32 px-6">
-            <motion.div 
+            <motion.button
+              type="button"
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
-              className="w-full max-w-[450px] aspect-[9/16] rounded-[60px] overflow-hidden border-2 border-royal-pink bg-royal-black relative group z-20 shadow-[0_0_60px_rgba(255,46,141,0.3)] cursor-pointer"
-              onClick={() => setActiveVideo(t.videos.items[0].id)}
+              className={`w-full ${featuredIsLandscape ? 'aspect-video rounded-[28px] sm:rounded-[40px]' : 'aspect-[9/16] rounded-[40px] sm:rounded-[60px]'} overflow-hidden border-2 border-royal-pink bg-royal-black relative group z-20 shadow-[0_0_60px_rgba(255,46,141,0.3)] cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink`}
+              style={{
+                maxWidth: featuredIsLandscape
+                  ? 'min(64rem, calc((100dvh - 8rem) * 16 / 9))'
+                  : 'min(450px, calc((100dvh - 8rem) * 9 / 16))',
+              }}
+              onClick={() => setActiveVideo(featuredVideo.id)}
+              aria-label={`${language === 'ru' ? 'Смотреть видео' : 'Play video'}: ${featuredVideo.label}`}
+              aria-haspopup="dialog"
             >
-              {t.videos.items[0].url ? (
+              {featuredVideo.url ? (
                 <LazyVideo
-                  src={t.videos.items[0].url}
-                  poster={t.videos.items[0].poster}
+                  src={videoPreviewSource(featuredVideo)}
+                  poster={featuredVideo.poster}
                   autoPlay
                   muted
                   loop
                   playsInline
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                  className="w-full h-full object-contain"
                 />
               ) : (
                 <img
-                  src={t.videos.items[0].poster}
-                  alt={t.videos.items[0].label}
+                  src={featuredVideo.poster}
+                  alt={featuredVideo.label}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                  className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               )}
-              <div className="absolute inset-0 flex items-center justify-center bg-royal-black/20 group-hover:bg-transparent transition-colors">
-                <div className="w-24 h-24 rounded-full bg-royal-pink text-royal-black flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+              <span className="absolute inset-0 flex items-center justify-center bg-royal-black/20 group-hover:bg-transparent transition-colors">
+                <span className="w-14 h-14 sm:w-24 sm:h-24 rounded-full bg-royal-pink text-royal-black flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z" />
                   </svg>
-                </div>
-              </div>
-              <div className="absolute bottom-12 left-12 right-12">
-                <span className="text-xs font-bold uppercase tracking-[0.4em] text-white/60">
+                </span>
+              </span>
+              <span className="absolute bottom-4 left-4 right-4 sm:bottom-12 sm:left-12 sm:right-12">
+                <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-white/60">
                   {t.videos.videoLabel} {t.videos.featuredLabel}
                 </span>
-                <div className="text-white font-display font-bold mt-3 text-2xl">{t.videos.items[0].label}</div>
-              </div>
-            </motion.div>
+                <span className="block text-white font-display font-bold mt-1 sm:mt-3 text-base sm:text-2xl">{featuredVideo.label}</span>
+              </span>
+            </motion.button>
           </div>
 
           {/* Gallery Carousel */}
@@ -641,18 +655,21 @@ const Home = () => {
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {t.videos.items.slice(1).map((item, index) => (
-                <motion.div 
+                <motion.button
+                  type="button"
                   key={item.id}
                   initial={{ opacity: 0, x: 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
-                  className="flex-shrink-0 w-[240px] sm:w-[280px] aspect-[9/16] rounded-[32px] overflow-hidden border border-white/10 bg-royal-black relative group snap-center cursor-pointer hover:border-royal-pink/50 transition-all duration-500"
+                  className="flex-shrink-0 w-[240px] sm:w-[280px] aspect-[9/16] rounded-[32px] overflow-hidden border border-white/10 bg-royal-black relative group snap-center cursor-pointer text-left hover:border-royal-pink/50 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
                   onClick={() => setActiveVideo(item.id)}
+                  aria-label={`${language === 'ru' ? 'Смотреть видео' : 'Play video'}: ${item.label}`}
+                  aria-haspopup="dialog"
                 >
                   {item.url ? (
                     <LazyVideo
-                      src={item.url}
+                      src={videoPreviewSource(item)}
                       poster={item.poster}
                       autoPlay
                       muted
@@ -671,25 +688,25 @@ const Home = () => {
                     />
                   )}
                   
-                  <div className="absolute inset-0 flex items-center justify-center bg-royal-black/20 group-hover:bg-transparent transition-colors">
-                    <div className="w-12 h-12 rounded-full bg-royal-pink/80 text-royal-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <span className="absolute inset-0 flex items-center justify-center bg-royal-black/20 group-hover:bg-transparent transition-colors">
+                    <span className="w-12 h-12 rounded-full bg-royal-pink/80 text-royal-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
-                    </div>
-                  </div>
+                    </span>
+                  </span>
 
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <div className="text-white font-display font-bold text-sm line-clamp-1">{item.label}</div>
-                  </div>
-                </motion.div>
+                  <span className="absolute bottom-6 left-6 right-6">
+                    <span className="block text-white font-display font-bold text-sm line-clamp-2">{item.label}</span>
+                  </span>
+                </motion.button>
               ))}
             </div>
           </div>
           
           {/* Video Modal */}
           <AnimatePresence>
-            {activeVideo && (
+            {activeVideoItem && (
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -698,12 +715,20 @@ const Home = () => {
                 onClick={() => setActiveVideo(null)}
               >
                 <div 
-                  className="relative w-full max-w-4xl aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl"
+                  className={`relative ${activeVideoIsLandscape ? 'aspect-video' : 'aspect-[9/16]'} bg-black rounded-3xl overflow-hidden shadow-2xl`}
+                  style={{
+                    width: activeVideoIsLandscape
+                      ? 'min(56rem, calc(100vw - 3rem), calc((100dvh - 3rem) * 16 / 9))'
+                      : 'min(28rem, calc(100vw - 3rem), calc((100dvh - 3rem) * 9 / 16))',
+                  }}
+                  role="dialog"
+                  aria-label={activeVideoItem.label}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {t.videos.items.find(v => v.id === activeVideo)?.url ? (
+                  {activeVideoItem.url ? (
                     <video 
-                      src={t.videos.items.find(v => v.id === activeVideo)?.url} 
+                      src={activeVideoItem.url}
+                      poster={activeVideoItem.poster}
                       controls 
                       autoPlay 
                       className="w-full h-full object-contain"
@@ -714,8 +739,10 @@ const Home = () => {
                     </div>
                   )}
                   <button 
+                    type="button"
                     className="absolute top-6 right-6 text-white hover:text-royal-pink transition-colors z-10"
                     onClick={() => setActiveVideo(null)}
+                    aria-label={language === 'ru' ? 'Закрыть видео' : 'Close video'}
                   >
                     <X className="w-8 h-8" />
                   </button>

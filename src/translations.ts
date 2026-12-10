@@ -3,6 +3,8 @@
 // Sitemap, prerender и категории обновятся автоматически при npm run build.
 import { blogArticles } from './content/blog-articles.mjs';
 import { articleSlug } from './content/blog-slugs.mjs';
+import { eventVideosFor } from './content/event-videos';
+import { alfaBankEgyptCaseRu, alfaBankEgyptCaseEn } from './content/event-cases';
 
 // Преобразуем общую структуру блог-статей в "плоский" формат, который ожидают компоненты
 // (id + поля выбранной локали + общий image).
@@ -93,6 +95,7 @@ export const translations = {
       title: 'НАШИ КЕЙСЫ',
       subtitle: 'Масштабные проекты',
       items: [
+        alfaBankEgyptCaseRu,
         {
           id: 'carlsberg',
           client: 'Carlsberg',
@@ -231,13 +234,14 @@ export const translations = {
       videoLabel: 'Видео',
       featuredLabel: 'FEATURED',
       items: [
-        { id: 1, url: '/videos/nl-vertical4.MP4', poster: '/ewa-14.jpg', label: 'Главное событие года' },
-        { id: 2, url: '/videos/ewa-vertical1.mp4', poster: '/ewa-5.jpg', label: 'Яркие моменты' },
-        { id: 3, url: '/videos/IMG_7742.MP4', poster: '/ewa-6.jpg', label: 'Наши проекты' },
-        { id: 4, url: '/videos/nl-vertical1.mp4', poster: '/ewa-7.jpg', label: 'Эмоции' },
-        { id: 5, url: '/videos/ws-1.mp4', poster: '/ewa-8.jpg', label: 'Команда' },
-        { id: 6, url: '/videos/bd-v1.mp4', poster: '/ewa-9.jpg', label: 'Локации' },
-        { id: 7, url: '/videos/nl-vertical3.mp4', poster: '/ewa-10.jpg', label: 'Партнеры' },
+        { id: 1, orientation: 'portrait', url: '/videos/nl-vertical4.MP4', poster: '/ewa-14.jpg', label: 'Главное событие года' },
+        ...eventVideosFor('ru'),
+        { id: 2, orientation: 'portrait', url: '/videos/ewa-vertical1.mp4', poster: '/ewa-5.jpg', label: 'Яркие моменты' },
+        { id: 3, orientation: 'portrait', url: '/videos/IMG_7742.MP4', poster: '/ewa-6.jpg', label: 'Наши проекты' },
+        { id: 4, orientation: 'portrait', url: '/videos/nl-vertical1.mp4', poster: '/ewa-7.jpg', label: 'Эмоции' },
+        { id: 5, orientation: 'portrait', url: '/videos/ws-1.mp4', poster: '/ewa-8.jpg', label: 'Команда' },
+        { id: 6, orientation: 'portrait', url: '/videos/bd-v1.mp4', poster: '/ewa-9.jpg', label: 'Локации' },
+        { id: 7, orientation: 'portrait', url: '/videos/nl-vertical3.mp4', poster: '/ewa-10.jpg', label: 'Партнеры' },
       ]
     },
     servicesOverview: {
@@ -565,6 +569,7 @@ export const translations = {
       title: 'OUR CASES',
       subtitle: 'Large-scale Projects',
       items: [
+        alfaBankEgyptCaseEn,
         {
           id: 'carlsberg',
           client: 'Carlsberg',
@@ -703,13 +708,14 @@ export const translations = {
       videoLabel: 'Video',
       featuredLabel: 'FEATURED',
       items: [
-        { id: 1, url: '/videos/nl-vertical4.MP4', poster: '/ewa-14.jpg', label: 'Main Event of the Year' },
-        { id: 2, url: '/videos/ewa-vertical1.mp4', poster: '/ewa-5.jpg', label: 'Event Highlights' },
-        { id: 3, url: '/videos/IMG_7742.MP4', poster: '/ewa-6.jpg', label: 'Our Projects' },
-        { id: 4, url: '/videos/nl-vertical1.mp4', poster: '/ewa-7.jpg', label: 'Emotions' },
-        { id: 5, url: '/videos/ws-1.mp4', poster: '/ewa-8.jpg', label: 'Team' },
-        { id: 6, url: '/videos/bd-v1.mp4', poster: '/ewa-9.jpg', label: 'Locations' },
-        { id: 7, url: '/videos/nl-vertical3.mp4', poster: '/ewa-10.jpg', label: 'Partners' },
+        { id: 1, orientation: 'portrait', url: '/videos/nl-vertical4.MP4', poster: '/ewa-14.jpg', label: 'Main Event of the Year' },
+        ...eventVideosFor('en'),
+        { id: 2, orientation: 'portrait', url: '/videos/ewa-vertical1.mp4', poster: '/ewa-5.jpg', label: 'Event Highlights' },
+        { id: 3, orientation: 'portrait', url: '/videos/IMG_7742.MP4', poster: '/ewa-6.jpg', label: 'Our Projects' },
+        { id: 4, orientation: 'portrait', url: '/videos/nl-vertical1.mp4', poster: '/ewa-7.jpg', label: 'Emotions' },
+        { id: 5, orientation: 'portrait', url: '/videos/ws-1.mp4', poster: '/ewa-8.jpg', label: 'Team' },
+        { id: 6, orientation: 'portrait', url: '/videos/bd-v1.mp4', poster: '/ewa-9.jpg', label: 'Locations' },
+        { id: 7, orientation: 'portrait', url: '/videos/nl-vertical3.mp4', poster: '/ewa-10.jpg', label: 'Partners' },
       ]
     },
     servicesOverview: {
