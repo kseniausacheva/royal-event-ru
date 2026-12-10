@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import LazyVideo from '../components/LazyVideo';
+import BrandFamily from '../components/BrandFamily';
 import { 
   Globe, 
   ShieldCheck, 
@@ -148,8 +149,8 @@ const Home = () => {
       <SEO 
         title={language === 'ru' ? 'Корпоративные мероприятия в Египте: MICE и DMC' : 'Corporate Events in Egypt: MICE and DMC'}
         description={language === 'ru'
-          ? 'Мероприятия в Египте под ключ: конференции, инсентивы, корпоративы, круизы по Нилу, авторские квесты. Своя команда в Каире и Шарм-эль-Шейхе, с 2004 года.'
-          : 'Turnkey events in Egypt: conferences, incentives, corporate retreats, Nile cruises and signature quests. Our own team in Cairo and Sharm El Sheikh since 2004.'}
+          ? 'Мероприятия в Египте под ключ: конференции, корпоративы, круизы по Нилу и авторские квесты. Своя команда в Каире и Шарм-эль-Шейхе. Наша история началась в 2012 году.'
+          : 'Turnkey events in Egypt: conferences, corporate retreats, Nile cruises and signature quests. Our own team in Cairo and Sharm El Sheikh. Our story began in 2012.'}
       />
       
       {/* Hero Section */}
@@ -392,6 +393,8 @@ const Home = () => {
         </div>
       </section>
 
+
+      <BrandFamily compact />
 
       {/* ── La Royal Event: Programs ── */}
       <section className="py-32 px-6 border-t border-royal-rule">

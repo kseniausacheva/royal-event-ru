@@ -1,0 +1,40 @@
+name: Check website content and visitor flows
+
+on:
+  push:
+    branches: [main, 'content/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content-checks:
+    name: TypeScript and visitor flows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+      - name: Check TypeScript
+        run: npm run lint
+      - name: Check visitor journeys and video controls
+        run: >-
+          npm test --
+          src/translations.test.ts
+          src/test/e2e/userFlows.test.tsx
+          src/hooks/useHorizontalCarousel.test.tsx
+          src/test/e2e/brandStory.test.tsx
+          --maxWorkers=2

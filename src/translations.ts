@@ -61,9 +61,9 @@ export const translations = {
       tag: 'La Royal Event — MICE и DMC в Египте',
       title: 'СОЗДАЁМ СОБЫТИЯ, КОТОРЫЕ СТАНОВЯТСЯ',
       titleAccent: 'ИСТОРИЕЙ',
-      subtitle: 'Мероприятия полного цикла в Египте. От камерного ужина на 20 человек до конференции на 1000+ гостей. Собственное производство, прямые контракты, команда на месте. 20+ лет на Ближнем Востоке.',
+      subtitle: 'Мероприятия полного цикла в Египте. От камерного ужина на 20 человек до конференции на 1000+ гостей. Собственное производство, прямые контракты, команда на месте. Наша история началась в 2012 году.',
       stats: [
-        { value: '20+', label: 'ЛЕТ ОПЫТА' },
+        { value: '2012', label: 'НАЧАЛО ПУТИ' },
         { value: '1 000+', label: 'ГОСТЕЙ НА СОБЫТИИ' },
         { value: '150+', label: 'АВТОРСКИХ ПРОГРАММ' },
         { value: '40+', label: 'В КОМАНДЕ' },
@@ -74,7 +74,7 @@ export const translations = {
       title: 'ПОЧЕМУ ВЫБИРАЮТ НАС',
       subtitle: 'Наши преимущества',
       items: [
-        { title: '20+ лет опыта', desc: 'Глубокое понимание специфики и культуры арабского региона.' },
+        { title: 'История с 2012 года', desc: 'От первых церемоний у моря до конференций и корпоративных поездок в Египте.' },
         { title: 'Собственная база', desc: 'Свое производство декораций и мебели в Египте.' },
         { title: 'Прямые контракты', desc: 'Эксклюзивные условия в Four Seasons, Kempinski и других топ-отелях.' },
         { title: 'Полный цикл', desc: 'От идеи и логистики до технического продакшена и букинга звезд.' }
@@ -222,7 +222,7 @@ export const translations = {
       title: 'НАША КОМАНДА',
       subtitle: 'Лидеры индустрии',
       ceos: [
-        { name: 'Ксения Усачева', role: 'CEO / Основатель', image: '/ksenia-usacheva.jpg' },
+        { name: 'Ксения Усачёва', role: 'CEO / Основатель', image: '/about/ksenia-founder.webp' },
         { name: 'Екатерина Гайдук', role: 'CEO / Партнер', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Наша команда — это 40+ профессиональных сотрудников. Многие из нас свободно владеют английским и арабским языками, обеспечивая безупречную коммуникацию на международном уровне.',
@@ -277,9 +277,9 @@ export const translations = {
     },
     aboutPage: {
       title: 'LA ROYAL EVENT',
-      subtitle: 'Ваш стратегический DMC партнер в арабском мире и России',
-      description: 'Мы специализируемся на организации мероприятий в арабских странах, выступая в роли надежного DMC (Destination Management Company) партнера. Наша экспертиза охватывает как проведение событий для иностранных компаний в Египте, так и организацию мероприятий для арабских компаний в России.',
-      history: 'Основанная на принципах совершенства и культурной синергии, La Royal Event (ранее La Royal Event) уже более двух десятилетий является мостом между международными стандартами и местного опыта. Мы понимаем тонкости ведения бизнеса в обоих регионах и обеспечиваем безупречную коммуникацию и логистику.',
+      subtitle: 'Путешествия, свадьбы, события и продакшн — четыре направления одной истории',
+      description: 'La Royal Event объединяет путешествия, свадьбы, корпоративные мероприятия и продакшн в Египте. История началась с Ксении Усачёвой, фотографии и церемоний у моря в 2012 году.',
+      history: 'Ксения начинала одна. В 2015 году к бренду присоединилась Екатерина Гайдук: вместе они расширили техническую базу и начали развивать бизнес дальше. В 2021 году компания стала официальным партнёром отеля Four Seasons в Шарм-эль-Шейхе.',
       mission: {
         title: 'НАША МИССИЯ',
         desc: 'Создавать события, которые становятся легендами. Мы стремимся к тому, чтобы каждое мероприятие не просто соответствовало ожиданиям, а превосходило их, становясь мощным инструментом для развития бизнеса наших клиентов.'
@@ -293,8 +293,8 @@ export const translations = {
         ]
       },
       seo: {
-        title: 'О компании: MICE-агентство и DMC в Египте с 2004 года',
-        description: 'История и команда La Royal Event: MICE-агентство и DMC полного цикла в Египте с 2004 года. Своя команда в Каире и Шарм-эль-Шейхе, прямые контракты.'
+        title: 'Наша история и команда в Египте',
+        description: 'Ксения Усачёва начинала одна в 2012 году. История La Royal Event: первые свадьбы, партнёрство с Екатериной и Four Seasons, четыре направления в Египте.'
       }
     },
     servicesPage: {
@@ -339,7 +339,7 @@ export const translations = {
         },
         {
           question: 'Какие у вас гарантии и условия оплаты?',
-          answer: 'Заключаем официальный договор (есть публичная оферта). Финансовые этапы: предоплата + поэтапная оплата по факту выполнения работ. Бюджет фиксируется в смете. 20+ лет опыта без сорванных проектов.'
+          answer: 'Заключаем официальный договор (есть публичная оферта). Финансовые этапы: предоплата + поэтапная оплата по факту выполнения работ. Бюджет фиксируется в смете.'
         }
       ],
       items: [
@@ -471,7 +471,7 @@ export const translations = {
         description: 'Египет — идеальное направление для масштабных MICE-мероприятий с круглогодичным солнцем и развитой инфраструктурой. Наш производственный хаб в Шарм-эль-Шейхе и Каире позволяет реализовывать проекты любой сложности: от конференций на 1000+ человек до эксклюзивных тимбилдингов в пустыне и на Красном море. Мы предлагаем лучшие площадки, отели и полную техническую поддержку без посредников.',
         seo: {
           title: 'Корпоративные мероприятия и тимбилдинги в Египте',
-          description: 'MICE в Египте: организация конференций, корпоративов и бизнес-ретритов в Шарм-эль-Шейхе и Каире. Собственное производство и 20 лет опыта.'
+          description: 'MICE в Египте: организация конференций, корпоративов и бизнес-ретритов в Шарм-эль-Шейхе и Каире. Собственное производство и команда на месте.'
         }
       },
       russia: {
@@ -536,10 +536,10 @@ export const translations = {
       tag: 'La Royal Event — MICE & DMC in Egypt',
       title: 'WE CREATE',
       titleAccent: 'HISTORY',
-      subtitle: 'Full-cycle corporate events in Egypt. From an intimate dinner for 20 to a conference for 1,000+ guests. In-house production, direct contracts, on-site team. 20+ years in the Middle East.',
+      subtitle: 'Full-cycle corporate events in Egypt. From an intimate dinner for 20 to a conference for 1,000+ guests. In-house production, direct contracts, on-site team. Our story began in 2012.',
       stats: [
-        { value: '20+', label: 'YEARS OF EXPERIENCE' },
-        { value: '1,000+', label: 'EVENTS DELIVERED' },
+        { value: '2012', label: 'OUR FIRST STEPS' },
+        { value: '1,000+', label: 'GUESTS AT AN EVENT' },
         { value: '6', label: 'COUNTRIES' },
         { value: '40+', label: 'TEAM MEMBERS' },
       ],
@@ -549,7 +549,7 @@ export const translations = {
       title: 'WHY CHOOSE US',
       subtitle: 'Our Advantages',
       items: [
-        { title: '20+ Years Experience', desc: 'Deep understanding of the Arab region\'s specifics and culture.' },
+        { title: 'A Story Since 2012', desc: 'From the first seaside ceremonies to conferences and corporate trips in Egypt.' },
         { title: 'In-house Production', desc: 'Our own production facilities for decor and furniture in Egypt.' },
         { title: 'Direct Contracts', desc: 'Exclusive terms at Four Seasons, Kempinski, and other top hotels.' },
         { title: 'Full Cycle', desc: 'From concept and logistics to technical production and celebrity booking.' }
@@ -697,7 +697,7 @@ export const translations = {
       title: 'OUR TEAM',
       subtitle: 'Industry Leaders',
       ceos: [
-        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/ksenia-usacheva.jpg' },
+        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/about/ksenia-founder.webp' },
         { name: 'Ekaterina Gaiduk', role: 'CEO / Partner', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Our team consists of 40+ professional employees. Many of us are fluent in English and Arabic, ensuring flawless communication at an international level.',
@@ -752,9 +752,9 @@ export const translations = {
     },
     aboutPage: {
       title: 'LA ROYAL EVENT',
-      subtitle: 'Your Strategic DMC Partner in the Arab World and Russia',
-      description: 'We specialize in organizing events in Arab countries, serving as a reliable DMC (Destination Management Company) partner. Our expertise covers both hosting events for foreign companies in Egypt, and organizing events for Arab companies in Russia.',
-      history: 'Founded on the principles of excellence and cultural synergy, La Royal Event (formerly La Royal Event) has been the bridge between international standards and local expertise for over two decades. We understand the nuances of doing business in both regions and ensure flawless communication and logistics.',
+      subtitle: 'Travel, weddings, events and production — four brands, one story',
+      description: 'La Royal Event brings together travel, weddings, corporate events and production in Egypt. The story began with Ksenia Usacheva, photography and seaside ceremonies in 2012.',
+      history: 'Ksenia started on her own. Ekaterina Gaiduk joined the business in 2015: together, they expanded their production capabilities. In 2021, the company became an official partner of the Four Seasons hotel in Sharm El Sheikh.',
       mission: {
         title: 'OUR MISSION',
         desc: 'To create events that become legends. We strive to ensure that every event not only meets expectations but exceeds them, becoming a powerful tool for our clients\' business development.'
@@ -768,8 +768,8 @@ export const translations = {
         ]
       },
       seo: {
-        title: 'About Us: MICE Agency and DMC in Egypt Since 2004',
-        description: 'The story and team behind La Royal Event: a full-service MICE agency and DMC in Egypt since 2004, with its own team in Cairo and Sharm El Sheikh.'
+        title: 'Our Story and Team in Egypt',
+        description: 'From Ksenia Usacheva’s first seaside ceremonies in 2012 to four brands in Egypt: travel, weddings, corporate events and production.'
       }
     },
     servicesPage: {
@@ -814,7 +814,7 @@ export const translations = {
         },
         {
           question: 'What guarantees and payment terms do you offer?',
-          answer: 'We sign an official contract (public offer available). Payment is structured in stages: prepayment plus milestone-based payments. Budget is fixed in the estimate. 20+ years of experience without a single failed project.'
+          answer: 'We sign an official contract (public offer available). Payment is structured in stages: prepayment plus milestone-based payments. Budget is fixed in the estimate.'
         }
       ],
       items: [
@@ -946,7 +946,7 @@ export const translations = {
         description: 'Egypt is the perfect destination for large-scale MICE events with year-round sun and developed infrastructure. Our production hub in Sharm El Sheikh and Cairo allows us to implement projects of any complexity: from conferences for 1000+ people to exclusive team buildings in the desert and on the Red Sea. We offer the best venues, hotels, and full technical support without intermediaries.',
         seo: {
           title: 'Corporate Events and Team Building in Egypt',
-          description: 'MICE in Egypt: organizing conferences, corporate retreats, and business events in Sharm El Sheikh and Cairo. 20 years of experience and in-house production.'
+          description: 'MICE in Egypt: organizing conferences, corporate retreats, and business events in Sharm El Sheikh and Cairo. In-house production and an on-site team.'
         }
       },
       russia: {

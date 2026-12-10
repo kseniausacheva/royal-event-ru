@@ -69,10 +69,10 @@ import { RU_SITE_URL, COM_SITE_URL, SITE_NAME, withHost } from '../site-config';
 const DEFAULT_OG_IMAGE = '/og-image.png';
 
 const RU_DEFAULT_DESCRIPTION =
-  'La Royal Event — MICE-агентство и DMC полного цикла: организация корпоративных мероприятий, конференций, тимбилдингов и инсентив-туров в Египте и на Ближнем Востоке. 20+ лет опыта, собственное производство, прямые контракты с топ-отелями.';
+  'La Royal Event — MICE-агентство и DMC полного цикла: корпоративные мероприятия, конференции и инсентив-туры в Египте. История бренда с 2012 года, собственное производство и команда на месте.';
 
 const EN_DEFAULT_DESCRIPTION =
-  'La Royal Event — Full-cycle MICE & DMC agency: corporate events, conferences, team building and incentive tours in Egypt and the Middle East. 20+ years of experience, in-house production, direct contracts with top hotels.';
+  'La Royal Event — Full-service MICE & DMC agency: corporate events, conferences and incentive trips in Egypt. A story beginning in 2012, in-house production and an on-site team.';
 
 const RU_DEFAULT_KEYWORDS = [
   'MICE',
@@ -222,7 +222,10 @@ const SEO: React.FC<SEOProps> = ({ title, description, keywords, image, noindex,
     url: `${canonicalHost}/`,
     logo: `${canonicalHost}/logo-la-royal-event.png`,
     description: defaultDescription,
-    foundingDate: '2004',
+    founder: {
+      '@type': 'Person',
+      name: language === 'ru' ? 'Ксения Усачёва' : 'Ksenia Usacheva',
+    },
     sameAs: [
       `${alternateHost}/`,
       'https://www.instagram.com/royalevent_mice_egypt',
