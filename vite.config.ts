@@ -39,6 +39,8 @@ export default defineConfig(({mode, isSsrBuild}) => {
       noExternal: ['react-helmet-async'],
     },
     build: {
+      // SSR renders HTML from JavaScript; public media belongs only in dist/.
+      copyPublicDir: !isSsrBuild,
       // Манифест нужен scripts/prerender.mjs: по нему для каждой страницы
       // подставляется <link rel="modulepreload"> её lazy-чанка.
       manifest: !isSsrBuild,
