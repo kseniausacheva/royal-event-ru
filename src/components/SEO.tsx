@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../LanguageContext';
 import { useLocation } from 'react-router-dom';
 import { localizePath } from '../content/blog-slugs.mjs';
+import { companyOffices } from '../content/offices';
 
 interface BreadcrumbItem {
   name: string;
@@ -232,22 +233,14 @@ const SEO: React.FC<SEOProps> = ({ title, description, keywords, image, noindex,
       'https://www.linkedin.com/in/ksenia-usacheva-b5a7b23b5/',
       'https://t.me/kseniamerry',
     ],
-    address: [
-      {
-        '@type': 'PostalAddress',
-        streetAddress: 'Apartment 24, Building 11, Group 74, Phase 7, Madinaty',
-        addressLocality: 'New Cairo',
-        addressRegion: 'Cairo',
-        addressCountry: 'EG',
-      },
-      {
-        '@type': 'PostalAddress',
-        streetAddress: 'Genina City Mall, office 3090',
-        addressLocality: 'Sharm El Sheikh',
-        postalCode: '19090',
-        addressCountry: 'EG',
-      },
-    ],
+    address: companyOffices.map((office) => ({
+      '@type': 'PostalAddress',
+      streetAddress: office.streetAddress,
+      addressLocality: office.addressLocality,
+      postalCode: office.postalCode,
+      addressCountry: office.addressCountry,
+      ...(office.addressRegion ? { addressRegion: office.addressRegion } : {}),
+    })),
     areaServed: [
       { '@type': 'Country', name: 'Russia' },
       { '@type': 'Country', name: 'Egypt' },
@@ -350,16 +343,8 @@ const SEO: React.FC<SEOProps> = ({ title, description, keywords, image, noindex,
       <link rel="alternate" hrefLang="en" href={language === 'en' ? canonicalUrl : altUrl} />
       <link rel="alternate" hrefLang="x-default" href={xDefaultUrl} />
 
-      {/* Geo: RU-версия — для российской аудитории (Яндекс учитывает регион),
-          EN-версия — офис в Шарм-эль-Шейхе, где проходят мероприятия. */}
-      {language === 'ru' ? (
-        <meta name="geo.region" content="RU-MOW" />
-      ) : (
-        <meta name="geo.region" content="EG-JS" />
-      )}
-      <meta name="geo.placename" content={language === 'ru' ? 'Moscow' : 'Sharm El Sheikh'} />
-      <meta name="geo.position" content={language === 'ru' ? '55.755826;37.617300' : '27.915817;34.329950'} />
-      <meta name="ICBM" content={language === 'ru' ? '55.755826, 37.617300' : '27.915817, 34.329950'} />
+      {/* Exact office addresses are supplied in Organization JSON-LD. */}
+      <meta name="geo.region" content="EG" />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

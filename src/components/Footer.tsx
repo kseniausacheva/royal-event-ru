@@ -4,6 +4,8 @@ import { useLanguage } from '../LanguageContext';
 import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { Link } from 'react-router-dom';
 import WhatsAppIcon from './WhatsAppIcon';
+import TidsRecognition from './TidsRecognition';
+import { companyOffices } from '../content/offices';
 
 const Footer = () => {
   const { t, language } = useLanguage();
@@ -29,7 +31,7 @@ const Footer = () => {
           </p>
         </div>
 
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-6">
           {socialLinks.map((social, i) => (
             <a 
               key={i} 
@@ -45,7 +47,19 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-20 pt-12 border-t border-white/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto mt-12 flex flex-col lg:flex-row gap-8 lg:items-start lg:justify-between">
+        <div className="grid sm:grid-cols-2 gap-8 text-sm text-white/65">
+          {companyOffices.map((office) => (
+            <address key={office.id} className="not-italic leading-7 max-w-sm">
+              <p className="font-semibold text-white mb-2">{office.name[language]}</p>
+              {office.displayLines.map((line) => <span className="block" key={line}>{line}</span>)}
+            </address>
+          ))}
+        </div>
+        <TidsRecognition compact />
+      </div>
+
+      <div className="max-w-7xl mx-auto mt-12 pt-12 border-t border-white/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <nav aria-label={language === 'ru' ? 'Разделы сайта' : 'Site sections'} className="flex flex-col gap-4">
           {([
             ['/tickets', t.nav.tickets],

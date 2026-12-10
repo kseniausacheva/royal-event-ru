@@ -4,6 +4,7 @@ import { useLanguage } from '../LanguageContext';
 import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { brandStory } from '../content/brand-story';
 import BrandFamily from '../components/BrandFamily';
+import TidsRecognition from '../components/TidsRecognition';
 import SEO from '../components/SEO';
 
 const About = () => {
@@ -17,25 +18,33 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-royal-black text-white pt-28 sm:pt-36">
-      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-founder.webp" />
+      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-founder-editorial-angle2-2026.webp" />
       <section id="history" className="scroll-mt-28 px-6 pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <p className="text-[#C3E850] text-xs font-semibold uppercase tracking-[0.18em] mb-6">{story.eyebrow}</p>
-            <h1 className="font-display font-bold text-[clamp(2rem,5vw,4.8rem)] tracking-[-0.04em] leading-[1.14] mb-7 break-words">{story.title}</h1>
+            <h1 style={{ overflowWrap: 'anywhere' }} className="font-display font-bold text-[clamp(1.625rem,5vw,4.8rem)] tracking-[-0.04em] leading-[1.14] mb-7">{story.title}</h1>
             <p className="text-base sm:text-xl leading-relaxed text-white/75 max-w-2xl">{story.intro}</p>
-            <figure className="mt-10 sm:mt-14 border-l-2 border-[#8683D0] pl-6 sm:pl-8">
-              <blockquote className="font-serif italic text-3xl sm:text-4xl leading-snug text-[#E3A8EA]">«{story.founderQuote}»</blockquote>
-              <figcaption className="mt-4 text-sm text-white/60"><span className="block text-white font-semibold">{story.founderName}</span>{story.founderRole}</figcaption>
-            </figure>
+            <p className="mt-10 sm:mt-12 border-l-2 border-[#8683D0] pl-6 sm:pl-8 font-serif italic text-2xl sm:text-3xl leading-snug text-[#E3A8EA]">{story.manifesto}</p>
           </div>
           <figure className="lg:col-span-5 max-w-lg w-full mx-auto">
-            <img src="/about/ksenia-founder.webp" alt={`${story.founderName} — ${story.founderRole}`} width={893} height={1600} decoding="async" className="w-full aspect-[4/5] object-cover object-top rounded-[28px] sm:rounded-[40px] border border-white/10" />
+            <img src="/about/ksenia-founder-editorial-angle2-2026.webp" alt={`${story.founderName} — ${story.founderRole}`} width={1122} height={1402} decoding="async" className="w-full aspect-[4/5] object-cover object-top rounded-[28px] sm:rounded-[40px] border border-white/10" />
+            <figcaption className="mt-4 text-sm text-white/60"><span className="block text-white font-semibold">{story.founderName}</span>{story.founderRole}</figcaption>
           </figure>
         </div>
       </section>
 
-      <section aria-label={story.eyebrow} className="px-6 py-16 sm:py-24 border-t border-royal-rule">
+      <section id="iata-tids" aria-labelledby="tids-story-title" className="scroll-mt-28 px-6 py-16 sm:py-20 border-y border-royal-rule bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto">
+          <h2 id="tids-story-title" className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-8">{story.tidsTitle}</h2>
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-start">
+            <TidsRecognition />
+            <div className="space-y-5 text-base sm:text-lg leading-8 text-white/70">{story.tidsParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label={story.eyebrow} className="px-6 py-16 sm:py-24">
         <div className="max-w-6xl mx-auto space-y-14 sm:space-y-20">
           {story.chapters.map((chapter, index) => (
             <article key={chapter.title} className="grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] gap-5 md:gap-14">
@@ -70,7 +79,6 @@ const About = () => {
             <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight">{story.todayTitle}</h2>
             <p className="text-base sm:text-lg leading-8 text-white/70">{story.todayDescription}</p>
           </div>
-          <img src="/team-full-1.jpg" alt={language === 'ru' ? 'Команда La Royal Event на площадке мероприятия' : 'The La Royal Event team at an event venue'} loading="lazy" decoding="async" className="w-full aspect-[4/3] sm:aspect-[16/9] object-cover object-center rounded-[24px] sm:rounded-[36px] border border-white/10" />
         </div>
       </section>
 

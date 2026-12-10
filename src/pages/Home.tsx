@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import LazyVideo from '../components/LazyVideo';
 import BrandFamily from '../components/BrandFamily';
+import TidsRecognition from '../components/TidsRecognition';
+import { companyOffices } from '../content/offices';
 import { 
   Globe, 
   ShieldCheck, 
@@ -177,12 +179,15 @@ const Home = () => {
           {/* Вступительные анимации героя — CSS-классы hero-* (см. index.css):
               framer тут нельзя — SSG отдавал бы статику с opacity:0 до загрузки JS */}
           <div>
+            <div className="mb-8 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
             <span
-              className="hero-slide hidden md:inline-block px-5 py-2 rounded-full bg-white/5 border border-white/10 text-royal-pink text-[10px] font-bold uppercase tracking-[0.4em] mb-10"
+              className="hero-slide hidden md:inline-block px-5 py-2 rounded-full bg-white/5 border border-white/10 text-royal-pink text-[10px] font-bold uppercase tracking-[0.4em]"
               style={{ animationDelay: '0.6s' }}
             >
               {t.hero.tag}
             </span>
+            <TidsRecognition compact />
+            </div>
             <h1 className="text-[1.5rem] sm:text-5xl md:text-6xl lg:text-[6rem] font-display font-black leading-[0.85] tracking-tighter mb-10 uppercase">
               <span className="hero-rise block" style={{ animationDelay: '0.2s' }}>
                 {t.hero.title}
@@ -764,28 +769,7 @@ const Home = () => {
           </div>
 
           {/* Full Team Photos */}
-          <div className="mt-32 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div 
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1 }}
-              className="relative group aspect-video rounded-[30px] md:rounded-[40px] overflow-hidden border border-white/10 bg-royal-black/50"
-            >
-              <img
-                src="/team-full-1.jpg"
-                alt={language === 'ru' ? 'Команда Royal Event Group — MICE-агентство' : 'Royal Event Group team — MICE agency'}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-royal-black/60 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8">
-                <h3 className="text-xl md:text-2xl font-display font-black uppercase tracking-tighter">{language === 'ru' ? 'Наша команда' : 'Our Team'}</h3>
-              </div>
-            </motion.div>
-
+          <div className="mt-24 max-w-5xl mx-auto">
             <motion.div 
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -918,77 +902,20 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Locations Map Section */}
-      <section className="py-40 px-6 bg-royal-black overflow-hidden">
+      {/* Company offices */}
+      <section className="py-20 sm:py-28 px-6 bg-royal-black">
         <div className="max-w-7xl mx-auto">
           <SectionHeader title={t.locations.title} subtitle={t.locations.subtitle} />
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="relative aspect-square md:aspect-[21/9] w-full bg-white/[0.02] rounded-[30px] md:rounded-[60px] border border-white/10 overflow-hidden"
-          >
-            {/* Stylized Map Background (Simple SVG pattern or abstract lines) */}
-            <div className="absolute inset-0 opacity-10">
-              <svg width="100%" height="100%" viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 200C200 200 300 100 500 100C700 100 800 300 1000 300" stroke="white" strokeWidth="0.5" strokeDasharray="5 5" />
-                {/* у второй кривой не хватало конечной точки — битый d сыпал ошибки в консоль */}
-                <path d="M0 100C200 100 400 300 600 300C800 300 900 200 1000 100" stroke="white" strokeWidth="0.5" strokeDasharray="5 5" />
-              </svg>
-            </div>
-
-            {/* Location Markers */}
-            <div className="absolute inset-0">
-              {/* Moscow & Russia */}
-              <div className="absolute top-[20%] left-[55%] group">
-                <div className="map-dot w-4 h-4 bg-royal-pink rounded-full shadow-[0_0_20px_rgba(198,164,245,0.8)]" />
-                <div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-royal-pink text-royal-black px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">
-                  {t.locations.items[2].name}
-                </div>
-              </div>
-              <div className="absolute top-[15%] left-[65%] w-32 h-32 bg-royal-pink/5 rounded-full border border-royal-pink/20 animate-pulse flex items-center justify-center">
-                <span className="text-[8px] uppercase tracking-widest text-royal-pink/40 font-bold">{t.locations.items[3].name}</span>
-              </div>
-
-              {/* Egypt: Cairo & Sharm */}
-              <div className="absolute top-[45%] left-[48%] group">
-                <div className="map-dot w-4 h-4 bg-royal-pink rounded-full shadow-[0_0_20px_rgba(198,164,245,0.8)]" style={{ animationDelay: '0.5s' }} />
-                <div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-royal-pink text-royal-black px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">
-                  {t.locations.items[0].name}
-                </div>
-              </div>
-              <div className="absolute top-[52%] left-[50%] group">
-                <div className="map-dot w-4 h-4 bg-royal-pink rounded-full shadow-[0_0_20px_rgba(198,164,245,0.8)]" style={{ animationDelay: '1s' }} />
-                <div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-royal-pink text-royal-black px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">
-                  {t.locations.items[1].name}
-                </div>
-              </div>
-            </div>
-
-            {/* Location List Overlay */}
-            <div className="absolute bottom-6 right-6 left-6 md:left-auto md:bottom-12 md:right-12">
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-2 md:gap-4">
-                {t.locations.items.map((loc, i) => (
-                  <motion.div 
-                    key={i} 
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center gap-2 md:gap-3 bg-royal-black/60 backdrop-blur-md border border-white/10 p-2 md:p-4 rounded-xl md:rounded-2xl"
-                  >
-                    <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-royal-pink rounded-full shrink-0" />
-                    <div className="min-w-0">
-                      <div className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-white truncate">{loc.name}</div>
-                      <div className="text-[6px] md:text-[8px] uppercase tracking-widest text-white/40 truncate">{loc.country}</div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {companyOffices.map((office) => (
+              <Link key={office.id} to={lp('/contact')} className="rounded-[28px] border border-white/10 bg-white/[0.03] p-7 sm:p-10 hover:border-royal-lilac/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-lime">
+                <h3 className="font-display font-bold text-2xl mb-5">{office.name[language]}</h3>
+                <address data-company-office={office.id} className="not-italic text-base sm:text-lg leading-8 text-white/65">
+                  {office.displayLines.map((line) => <span key={line} className="block">{line}</span>)}
+                </address>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

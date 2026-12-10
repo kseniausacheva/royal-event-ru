@@ -72,17 +72,49 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${compact ? 'xl:grid-cols-4' : ''}`}>
           {content.brands.map((brand, index) => {
             const headingId = `${familyId}-${brand.id}`;
+            const isRoundLogo = brand.logoVariant === 'round';
+            const isStudioLogo = brand.logoVariant === 'studio';
             const cardClassName = 'group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-[24px] border border-[#F2F2F2]/10 bg-[#F2F2F2]/[0.025] p-6 sm:p-7 text-left transition-colors hover:border-[color:var(--brand-accent)] hover:bg-[#F2F2F2]/[0.045] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--brand-accent)]';
             const cardContent = (
               <>
                 <span aria-hidden="true" className="absolute left-6 right-6 top-0 h-[2px] bg-[color:var(--brand-accent)]" />
-                <div className="flex items-center justify-between gap-4 mb-8">
+                <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="text-[10px] leading-relaxed text-[#F2F2F2]/50">
                     {brand.external ? family.externalLabel : family.currentLabel}
                   </span>
                   <span aria-hidden="true" className="text-xs tabular-nums text-[color:var(--brand-accent)]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
+                </div>
+                <div className={`mb-6 flex shrink-0 items-center justify-center rounded-xl p-2 ${compact ? 'h-32' : 'h-36'} ${isStudioLogo ? 'bg-[#16151D]' : 'bg-[#F2F2F2]'}`}>
+                  {isStudioLogo ? (
+                    <div className="flex max-w-full items-center justify-center gap-3">
+                      <img
+                        src={brand.logo}
+                        alt={brand.logoAlt}
+                        loading="lazy"
+                        decoding="async"
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 shrink-0 object-contain"
+                      />
+                      {brand.logoWordmark && (
+                        <span aria-hidden="true" className="font-manrope text-lg font-semibold leading-none tracking-[-0.025em] whitespace-nowrap text-[#F2F2F2]">
+                          {brand.logoWordmark}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <img
+                      src={brand.logo}
+                      alt={brand.logoAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className={isRoundLogo
+                        ? 'h-[88px] w-[88px] shrink-0 rounded-full object-contain'
+                        : 'h-full max-h-[112px] w-full max-w-[200px] object-contain'}
+                    />
+                  )}
                 </div>
                 <p className="text-[11px] font-semibold tracking-[0.06em] text-[color:var(--brand-accent)] mb-3">
                   {brand.label}

@@ -8,13 +8,17 @@ interface BrandProfile {
   href: string;
   external: boolean;
   accent: string;
+  logo: string;
+  logoAlt: string;
+  logoVariant?: 'round' | 'studio';
+  logoWordmark?: string;
 }
 
 interface BrandStory {
   eyebrow: string;
   title: string;
   intro: string;
-  founderQuote: string;
+  manifesto: string;
   founderName: string;
   founderRole: string;
   chapters: Array<{ title: string; paragraphs: string[] }>;
@@ -22,6 +26,8 @@ interface BrandStory {
   timeline: Array<{ year: string; title: string; description: string }>;
   todayTitle: string;
   todayDescription: string;
+  tidsTitle: string;
+  tidsParagraphs: string[];
   teamTitle: string;
   teamLead: string;
   archiveTitle: string;
@@ -50,16 +56,16 @@ interface BrandStory {
 export const brandStory: Record<BrandLocale, BrandStory> = {
   ru: {
     eyebrow: 'La Royal Event · Наша история',
-    title: 'Всё началось с одного человека',
-    intro: 'Ксения Усачёва, камера и первые церемонии у моря в Шарм-эль-Шейхе. Из этого личного дела выросла La Royal Event — компания, которая сегодня объединяет путешествия, свадьбы, корпоративные события и продакшн.',
-    founderQuote: 'Я начинала одна.',
+    title: 'От первых идей — к международным событиям',
+    intro: 'История La Royal Event началась в 2012 году с фотографии и церемоний у Красного моря. Сегодня мы объединяем путешествия, свадьбы, корпоративные события и продакшн — создаём проекты в Египте для людей и компаний со всего мира.',
+    manifesto: 'Сила команды. Свобода идей. Масштаб возможностей.',
     founderName: 'Ксения Усачёва',
     founderRole: 'Основатель La Royal Event',
     chapters: [
       {
         title: 'Камера, море и первые истории',
         paragraphs: [
-          'В 2012 году Ксения начала заниматься фотографией, видео и небольшими свадебными церемониями у моря. За плечами уже был опыт в маркетинге и туризме, а новое дело начиналось с личного увлечения. Первые съёмки, встречи с парами, подготовка церемоний — всё она делала сама.',
+          'В 2012 году Ксения Усачёва объединила опыт в маркетинге и туризме с фотографией, видео и организацией церемоний у моря. Первые проекты строились на личном участии в каждой детали: от знакомства с парой до съёмки и подготовки пространства.',
           'У каждого события был свой смысл: для одной пары — свадьба вдали от дома, для другой — камерный праздник у Красного моря. Эти первые проекты научили видеть за программой и оформлением людей, ради которых всё происходит.',
         ],
       },
@@ -87,16 +93,22 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     ],
     timelineTitle: 'Как росла наша история',
     timeline: [
-      { year: '2012', title: 'Первые шаги', description: 'Ксения начинает одна: фотография, видео и камерные церемонии у моря.' },
+      { year: '2012', title: 'Идея обретает форму', description: 'Фотография, видео и церемонии у моря становятся началом творческого пути Ксении Усачёвой и будущей La Royal Event.' },
       { year: '2014–2015', title: 'Первые сто свадеб', description: 'Более ста проведённых свадебных мероприятий и развитие эксклюзивных путешествий для наших клиентов.' },
       { year: '2015', title: 'Партнёрство и новый масштаб', description: 'Присоединяется Екатерина Гайдук. Вместе расширяем техническую базу; примерно в это время начинаются корпоративные проекты.' },
       { year: '2021', title: 'Four Seasons', description: 'Компания становится официальным партнёром отеля Four Seasons в Шарм-эль-Шейхе.' },
-      { year: '2026', title: 'Четыре направления', description: 'La Royal Event объединяет Tours, Wedding Planner, MICE и Production.' },
+      { year: '2026', title: 'Новая международная глава', description: 'Четыре направления La Royal Event и одобрение в программе IATA TIDS. Наш цифровой код — 96258890.' },
     ],
     todayTitle: 'Сегодня за каждым событием — команда',
-    todayDescription: 'La Royal Event — компания полного цикла в Шарм-эль-Шейхе и местный партнёр по организации событий и путешествий в Египте. Мы соединяем знание страны, организацию, техническое оснащение и творчество. Частная церемония, корпоративная поездка или конференция требуют разного подхода, но у каждого проекта есть люди, детали и ответственность за результат.',
+    todayDescription: 'La Royal Event — компания полного цикла с двумя офисами в Египте: в Шарм-эль-Шейхе и Каире. Мы соединяем знание страны, организацию, техническое оснащение и творчество. Частная церемония, корпоративная поездка или конференция требуют разного подхода, но у каждого проекта есть люди, детали и ответственность за результат.',
+    tidsTitle: '2026 · Международный отраслевой код IATA TIDS',
+    tidsParagraphs: [
+      'В 2026 году наша заявка на участие в программе IATA TIDS была одобрена. La Royal Event получила цифровой код 96258890 — единый отраслевой идентификатор для взаимодействия с поставщиками туристических услуг.',
+      'Для компании это важная веха профессионального развития. Код помогает международным партнёрам идентифицировать нас при работе с отелями, круизными компаниями и другими поставщиками, делая сотрудничество более прозрачным и понятным.',
+      'Участие в TIDS дополняет нашу профессиональную основу: опыт команды, техническую базу и реализованные проекты. Именно на этой основе мы выстраиваем свой стандарт качества — от первого запроса до завершения программы.',
+    ],
     teamTitle: 'Люди, которые развивают La Royal Event',
-    teamLead: 'Ксения начинала одна. С 2015 года Ксения и Екатерина развивают бизнес вместе, а рядом с ними работает команда, которая воплощает проекты на месте.',
+    teamLead: 'С 2015 года Ксения Усачёва и Екатерина Гайдук развивают компанию вместе. Сегодня рядом с ними — команда, которая соединяет идеи, организацию и технические возможности в единый проект.',
     archiveTitle: 'Люди и моменты нашей истории',
     archiveLead: 'Настоящие фотографии из архива компании: прежний логотип, знакомые лица и работа на площадках. За каждой главой — люди, которые её создавали.',
     archive: [
@@ -112,31 +124,31 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     family: {
       eyebrow: 'La Royal Event · Наши направления',
       title: 'Четыре направления. Одна история',
-      lead: 'Ксения Усачёва начинала одна — с фотографии и церемоний у моря. Сегодня La Royal Event объединяет четыре направления, выросшие из опыта работы с частными гостями и компаниями в Египте.',
+      lead: 'Эксклюзивные путешествия, свадьбы, деловые события и продакшн — четыре направления La Royal Event соединяют опыт, творчество и возможности команды в Египте. От личной истории пары до конференции для международной компании — мы создаём впечатления с продуманной организацией и вниманием к деталям.',
       storyLinkLabel: 'Прочитать нашу историю',
       brandLinkLabel: 'Узнать больше',
       externalLabel: 'Сайт направления',
       currentLabel: 'На этом сайте',
     },
     brands: [
-      { id: 'tours', name: 'Royal Event Tours', label: 'Путешествия', description: 'Эксклюзивные туры и круизы по Нилу для частных гостей и корпоративных групп. Лицензированное туристическое направление в Египте.', href: '/cruises', external: false, accent: '#C3E850' },
-      { id: 'wedding', name: 'Royal Event Wedding Planner', label: 'Свадьбы', description: 'От камерной церемонии у моря до большого свадебного события: организация, оформление и внимание к личной истории пары.', href: 'https://wedding-in-sharm.com/', external: true, accent: '#E3A8EA' },
-      { id: 'mice', name: 'Royal Event for MICE', label: 'Мероприятия и конференции', description: 'Конференции, корпоративные поездки и события в Египте: программа, логистика, оформление и техническое оснащение.', href: '/services', external: false, accent: '#B495DD' },
-      { id: 'production', name: 'Royal Event Production', label: 'Фото, видео и студии', description: 'Фото- и видеопродакшн, студийная съёмка и подкасты. Студийное направление представлено Podcast 360 Studios в Шарм-эль-Шейхе.', href: 'https://podcast360studios.com/', external: true, accent: '#C3E850' },
+      { id: 'tours', name: 'Royal Event Tours', label: 'Путешествия', description: 'Эксклюзивные туры и круизы по Нилу для частных гостей и корпоративных групп. Лицензированное туристическое направление в Египте.', href: '/cruises', external: false, accent: '#C3E850', logo: '/brands/royal-event-tours.png', logoAlt: 'Royal Event Tours — логотип' },
+      { id: 'wedding', name: 'Royal Event Wedding Planner', label: 'Свадьбы', description: 'От камерной церемонии у моря до большого свадебного события: организация, оформление и внимание к личной истории пары.', href: 'https://www.wedding-in-sharm.com/', external: true, accent: '#E3A8EA', logo: '/brands/royal-event-wedding.png', logoAlt: 'Royal Event Wedding Planner — фирменный логотип' },
+      { id: 'mice', name: 'Royal Event for MICE', label: 'Мероприятия и конференции', description: 'Конференции, корпоративные поездки и события в Египте: программа, логистика, оформление и техническое оснащение.', href: '/services', external: false, accent: '#B495DD', logo: '/brands/royal-event-mice.jpg', logoAlt: 'Royal Event MICE — фирменный знак', logoVariant: 'round' },
+      { id: 'production', name: 'Royal Event Production', label: 'Фото, видео и студии', description: 'Фото- и видеопродакшн, студийная съёмка и подкасты. Студийное направление представлено Podcast 360 Studios в Шарм-эль-Шейхе.', href: 'https://podcast360studios.com/', external: true, accent: '#C3E850', logo: '/brands/podcast360.svg', logoAlt: 'Podcast 360 Studios — студийное направление Royal Event Production', logoVariant: 'studio', logoWordmark: 'PODCAST360' },
     ],
   },
   en: {
     eyebrow: 'La Royal Event · Our story',
-    title: 'It started with one person',
-    intro: 'Ksenia Usacheva, a camera and the first seaside ceremonies in Sharm El Sheikh. That personal venture grew into La Royal Event, bringing together travel, weddings, corporate events and production.',
-    founderQuote: 'I started on my own.',
+    title: 'From a creative vision to international events',
+    intro: 'The La Royal Event story began in 2012 with photography and ceremonies by the Red Sea. Today, we bring together travel, weddings, corporate events and production, creating projects in Egypt for people and companies from around the world.',
+    manifesto: 'Creative vision. A strong team. International reach.',
     founderName: 'Ksenia Usacheva',
     founderRole: 'Founder of La Royal Event',
     chapters: [
       {
         title: 'A camera, the sea and the first stories',
         paragraphs: [
-          'In 2012, Ksenia began working in photography, video and small seaside wedding ceremonies. She already had a background in marketing and tourism, while this new venture began as a personal passion. The first shoots, meetings with couples and ceremony preparations were all her own work.',
+          'In 2012, Ksenia Usacheva brought her background in marketing and tourism to photography, video and seaside ceremonies. Her hands-on approach connected every detail, from getting to know each couple to the photography and preparation of the venue.',
           'Each event meant something different: a wedding far from home, or an intimate celebration by the Red Sea. Those first projects taught us to see the people behind every programme and every design decision.',
         ],
       },
@@ -164,16 +176,22 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     ],
     timelineTitle: 'How our story unfolded',
     timeline: [
-      { year: '2012', title: 'The first steps', description: 'Ksenia starts on her own with photography, video and intimate seaside ceremonies.' },
+      { year: '2012', title: 'A vision takes shape', description: 'Photography, video and seaside ceremonies begin Ksenia Usacheva’s creative journey and the story of La Royal Event.' },
       { year: '2014–2015', title: 'The first hundred weddings', description: 'More than a hundred wedding events delivered, with bespoke travel developing alongside them.' },
       { year: '2015', title: 'A partnership and a new scale', description: 'Ekaterina Gaiduk joins. Together, we expand our production capabilities; corporate projects begin around this time.' },
       { year: '2021', title: 'Four Seasons', description: 'The company becomes an official partner of the Four Seasons hotel in Sharm El Sheikh.' },
-      { year: '2026', title: 'Four specialist brands', description: 'La Royal Event brings together Tours, Wedding Planner, MICE and Production.' },
+      { year: '2026', title: 'A new international chapter', description: 'Four specialist brands and approval under the IATA TIDS programme. Our Numeric Code is 96258890.' },
     ],
     todayTitle: 'Today, a team stands behind every event',
-    todayDescription: 'La Royal Event is a full-service company in Sharm El Sheikh and a local partner for events and travel in Egypt. We bring together destination knowledge, organisation, technical production and creativity. An intimate ceremony, a corporate trip and a conference each need a different approach, with people, details and responsibility at the heart of every project.',
+    todayDescription: 'La Royal Event is a full-service company with two offices in Egypt, in Sharm El Sheikh and Cairo. We bring together destination knowledge, organisation, technical production and creativity. An intimate ceremony, a corporate trip and a conference each need a different approach, with people, details and responsibility at the heart of every project.',
+    tidsTitle: '2026 · Our IATA TIDS industry code',
+    tidsParagraphs: [
+      'In 2026, our application to join the IATA TIDS programme was approved. La Royal Event received Numeric Code 96258890, a single industry identifier for working with travel service suppliers.',
+      'For the company, this is an important professional milestone. The code helps international partners identify us when working with hotels, cruise companies and other suppliers, making cooperation clearer and more transparent.',
+      'Participation in TIDS adds to our professional foundation: our team’s experience, production capabilities and delivered projects. This is the foundation of our own quality standard, from the first enquiry to the completion of each programme.',
+    ],
     teamTitle: 'The people behind La Royal Event',
-    teamLead: 'Ksenia started on her own. Since 2015, Ksenia and Ekaterina have developed the business together, alongside the team that brings each project to life on the ground.',
+    teamLead: 'Ksenia Usacheva and Ekaterina Gaiduk have developed the company together since 2015. Today, their team brings creative ideas, organisation and production capabilities together in each project.',
     archiveTitle: 'People and moments from our story',
     archiveLead: 'Real photographs from the company archive: an earlier logo, familiar faces and work on location. Behind every chapter are the people who made it happen.',
     archive: [
@@ -189,17 +207,17 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     family: {
       eyebrow: 'La Royal Event · Our brands',
       title: 'Four brands. One story',
-      lead: 'Ksenia Usacheva started on her own, with photography and seaside ceremonies. Today, La Royal Event brings together four specialist brands, built on years of working with private and corporate clients in Egypt.',
+      lead: 'Bespoke travel, weddings, corporate events and production: four La Royal Event brands bring together our team’s experience, creativity and capabilities in Egypt. From a couple’s personal story to a conference for an international company, we create experiences with thoughtful organisation and attention to detail.',
       storyLinkLabel: 'Read our story',
       brandLinkLabel: 'Explore',
       externalLabel: 'Brand website',
       currentLabel: 'On this website',
     },
     brands: [
-      { id: 'tours', name: 'Royal Event Tours', label: 'Travel', description: 'Bespoke journeys and Nile cruises for private guests and corporate groups. A licensed travel operation in Egypt.', href: '/cruises', external: false, accent: '#C3E850' },
-      { id: 'wedding', name: 'Royal Event Wedding Planner', label: 'Weddings', description: 'From an intimate seaside ceremony to a large wedding celebration: planning, design and attention to each couple’s story.', href: 'https://wedding-in-sharm.com/', external: true, accent: '#E3A8EA' },
-      { id: 'mice', name: 'Royal Event for MICE', label: 'Events and conferences', description: 'Conferences, corporate trips and events in Egypt, bringing together programmes, logistics, design and technical production.', href: '/services', external: false, accent: '#B495DD' },
-      { id: 'production', name: 'Royal Event Production', label: 'Photo, video and studios', description: 'Photography and video production, including studio shoots and podcasts at Podcast 360 Studios in Sharm El Sheikh.', href: 'https://podcast360studios.com/', external: true, accent: '#C3E850' },
+      { id: 'tours', name: 'Royal Event Tours', label: 'Travel', description: 'Bespoke journeys and Nile cruises for private guests and corporate groups. A licensed travel operation in Egypt.', href: '/cruises', external: false, accent: '#C3E850', logo: '/brands/royal-event-tours.png', logoAlt: 'Royal Event Tours logo' },
+      { id: 'wedding', name: 'Royal Event Wedding Planner', label: 'Weddings', description: 'From an intimate seaside ceremony to a large wedding celebration: planning, design and attention to each couple’s story.', href: 'https://www.wedding-in-sharm.com/', external: true, accent: '#E3A8EA', logo: '/brands/royal-event-wedding.png', logoAlt: 'Royal Event Wedding Planner logo' },
+      { id: 'mice', name: 'Royal Event for MICE', label: 'Events and conferences', description: 'Conferences, corporate trips and events in Egypt, bringing together programmes, logistics, design and technical production.', href: '/services', external: false, accent: '#B495DD', logo: '/brands/royal-event-mice.jpg', logoAlt: 'Royal Event MICE brand mark', logoVariant: 'round' },
+      { id: 'production', name: 'Royal Event Production', label: 'Photo, video and studios', description: 'Photography and video production, including studio shoots and podcasts at Podcast 360 Studios in Sharm El Sheikh.', href: 'https://podcast360studios.com/', external: true, accent: '#C3E850', logo: '/brands/podcast360.svg', logoAlt: 'Podcast 360 Studios, the studio brand of Royal Event Production', logoVariant: 'studio', logoWordmark: 'PODCAST360' },
     ],
   },
 };

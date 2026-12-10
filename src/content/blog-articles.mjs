@@ -1909,7 +1909,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Дальше начинаются вопросы, от которых зависит результат: какой город выбрать, как понять, что зал подойдёт, когда ехать и сколько времени нужно на подготовку. Мы работаем в Египте как принимающая компания с 2004 года. В этой статье — то, что мы проверяем на каждом проекте, и примеры из наших конференций."
+          "text": "Дальше начинаются вопросы, от которых зависит результат: какой город выбрать, как понять, что зал подойдёт, когда ехать и сколько времени нужно на подготовку. Мы работаем в Египте как принимающая компания. В этой статье — то, что мы проверяем на каждом проекте, и примеры из наших конференций."
         },
         {
           "type": "stat",
@@ -2110,7 +2110,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "У нас офисы в Каире, Шарм-эль-Шейхе и Москве, своя команда и свой продакшн в Египте. Пришлите даты, число участников и формат конференции — предложим город, две-три площадки и схему дней."
+          "text": "У нас два офиса в Египте — в Каире и Шарм-эль-Шейхе, своя команда и свой продакшн. Пришлите даты, число участников и формат конференции — предложим город, две-три площадки и схему дней."
         }
       ]
     },
@@ -2169,7 +2169,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Then come the questions that decide the outcome: which city, how to tell whether a room will work, when to go and how much lead time you need. We have worked in Egypt as a destination management company since 2004. This article covers what we check on every project, with examples from our own conferences."
+          "text": "Then come the questions that decide the outcome: which city, how to tell whether a room will work, when to go and how much lead time you need. We have worked in Egypt as a destination management company. This article covers what we check on every project, with examples from our own conferences."
         },
         {
           "type": "stat",
@@ -2370,7 +2370,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "We have offices in Cairo, Sharm El Sheikh and Moscow, and our own team and production in Egypt. Send us your dates, delegate numbers and format, and we will propose a city, two or three venues and a day-by-day outline."
+          "text": "We have two offices in Egypt, in Cairo and Sharm El Sheikh, alongside our own team and production. Send us your dates, delegate numbers and format, and we will propose a city, two or three venues and a day-by-day outline."
         }
       ]
     }
@@ -3454,7 +3454,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Мы работаем в Египте с 2004 года: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями и транспортом, пермиты на охраняемые зоны. Поэтому билет у нас — не единичная услуга, а часть поездки, за которую отвечает одна команда от прилёта до вылета."
+          "text": "Мы работаем в Египте: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями и транспортом, пермиты на охраняемые зоны. Поэтому билет у нас — не единичная услуга, а часть поездки, за которую отвечает одна команда от прилёта до вылета."
         }
       ]
     },
@@ -3670,7 +3670,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "We have worked in Egypt since 2004: our own team in Cairo and Sharm El Sheikh, direct contracts with hotels and transport, permits for protected sites. A ticket from us is therefore not a standalone purchase but part of a trip that one team owns from arrival to departure."
+          "text": "We have worked in Egypt: our own team in Cairo and Sharm El Sheikh, direct contracts with hotels and transport, permits for protected sites. A ticket from us is therefore not a standalone purchase but part of a trip that one team owns from arrival to departure."
         }
       ]
     }
@@ -3710,11 +3710,11 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Мы работаем в Египте как DMC с 2004 года и разбираем в этой статье без рекламных формул: что принимающая сторона делает на самом деле, чем отличается от турагентства и ивент-агентства, что в Египте решается только на месте и какие вопросы задать любой DMC до договора — включая нас."
+          "text": "Мы работаем в Египте как DMC и разбираем в этой статье без рекламных формул: что принимающая сторона делает на самом деле, чем отличается от турагентства и ивент-агентства, что в Египте решается только на месте и какие вопросы задать любой DMC до договора — включая нас."
         },
         {
           "type": "stat",
-          "number": "с 2004 года",
+          "number": "DMC",
           "label": "La Royal Event принимает корпоративные группы в Египте: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками"
         },
         {
@@ -3956,7 +3956,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Хорошая DMC в Египте не продаёт «Египет вообще» — она продаёт исполнение. La Royal Event работает как принимающая компания полного цикла с 2004 года: своя команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, разрешения на плато Гизы, в музеях и историческом Каире, гиды-египтологи на русском и английском, свои водители, кейтеринг, декор, звук и свет, duty-office 24/7, документы на английском и арабском, нетто-тарифы для агентств. От конференции Carlsberg на 1000 человек до приватного чартера Lumière на восемь кают. Задайте нам вопросы из чек-листа — мы любим заказчиков, которые их задают."
+          "text": "Хорошая DMC в Египте не продаёт «Египет вообще» — она продаёт исполнение. La Royal Event работает как принимающая компания полного цикла: своя команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, разрешения на плато Гизы, в музеях и историческом Каире, гиды-египтологи на русском и английском, свои водители, кейтеринг, декор, звук и свет, duty-office 24/7, документы на английском и арабском, нетто-тарифы для агентств. От конференции Carlsberg на 1000 человек до приватного чартера Lumière на восемь кают. Задайте нам вопросы из чек-листа — мы любим заказчиков, которые их задают."
         }
       ]
     },
@@ -3991,11 +3991,11 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "We have worked in Egypt as a DMC since 2004. This article sets out, without brochure language, what a destination management company in Egypt actually does, how it differs from a travel agent and an event agency, what can only be solved locally, and what to ask any Egypt DMC before you sign — including us."
+          "text": "We have worked in Egypt as a DMC. This article sets out, without brochure language, what a destination management company in Egypt actually does, how it differs from a travel agent and an event agency, what can only be solved locally, and what to ask any Egypt DMC before you sign — including us."
         },
         {
           "type": "stat",
-          "number": "since 2004",
+          "number": "DMC",
           "label": "La Royal Event has handled corporate groups in Egypt: an in-house team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues"
         },
         {
@@ -4237,7 +4237,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "A good DMC in Egypt does not sell “Egypt in general” — it sells delivery. La Royal Event has operated as a full-cycle destination management company since 2004: an in-house team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits for the Giza Plateau, museums and historic Cairo, Egyptologist guides in English and Russian, our own drivers, catering, décor, sound and light, a 24/7 duty office, documentation in English and Arabic and net rates for agencies. From the Carlsberg conference for 1,000 delegates to a private charter of Lumière with eight cabins. Ask us the questions from the checklist above — we like clients who ask them."
+          "text": "A good DMC in Egypt does not sell “Egypt in general” — it sells delivery. La Royal Event has operated as a full-cycle destination management company: an in-house team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits for the Giza Plateau, museums and historic Cairo, Egyptologist guides in English and Russian, our own drivers, catering, décor, sound and light, a 24/7 duty office, documentation in English and Arabic and net rates for agencies. From the Carlsberg conference for 1,000 delegates to a private charter of Lumière with eight cabins. Ask us the questions from the checklist above — we like clients who ask them."
         }
       ]
     }
@@ -4635,7 +4635,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event работает в Египте с 2004 года как MICE-агентство и DMC полного цикла: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, разрешения на мероприятия и съёмку в охраняемых зонах, гиды-египтологи на русском и английском, трансферы со своими водителями, кейтеринг, декор, техника и duty-office 24/7. Если вы планируете выездное корпоративное мероприятие в Каире или Шарм-эль-Шейхе, начните с разговора о модели работы — мы предложим схему ответственности под ваш проект до того, как будет подписан первый договор."
+          "text": "La Royal Event работает в Египте как MICE-агентство и DMC полного цикла: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, разрешения на мероприятия и съёмку в охраняемых зонах, гиды-египтологи на русском и английском, трансферы со своими водителями, кейтеринг, декор, техника и duty-office 24/7. Если вы планируете выездное корпоративное мероприятие в Каире или Шарм-эль-Шейхе, начните с разговора о модели работы — мы предложим схему ответственности под ваш проект до того, как будет подписан первый договор."
         }
       ]
     },
@@ -5028,7 +5028,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event has worked in Egypt since 2004 as a full-cycle MICE agency and DMC: an in-house team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits for events and filming in protected sites, Russian- and English-speaking Egyptologist guides, transfers with our own drivers, catering, decor, technical production and a 24/7 duty office. If you are planning a corporate event abroad in Cairo or Sharm El Sheikh, start with a conversation about the operating model, and we will propose a responsibility scheme for your project before the first contract is signed."
+          "text": "La Royal Event has worked in Egypt as a full-cycle MICE agency and DMC: an in-house team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits for events and filming in protected sites, Russian- and English-speaking Egyptologist guides, transfers with our own drivers, catering, decor, technical production and a 24/7 duty office. If you are planning a corporate event abroad in Cairo or Sharm El Sheikh, start with a conversation about the operating model, and we will propose a responsibility scheme for your project before the first contract is signed."
         }
       ]
     }
@@ -5381,7 +5381,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event работает в Египте с 2004 года: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, пермиты и гиды-египтологи — всё внутри одной компании. Напишите дату и число гостей — вернёмся с маршрутом по дням."
+          "text": "La Royal Event работает в Египте: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями, судовладельцами и площадками, пермиты и гиды-египтологи — всё внутри одной компании. Напишите дату и число гостей — вернёмся с маршрутом по дням."
         }
       ]
     },
@@ -5729,7 +5729,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event has worked in Egypt since 2004, with its own team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits and Egyptologist guides all inside one company. Send us the date and the number of guests, and we will come back with a day-by-day itinerary."
+          "text": "La Royal Event has worked in Egypt, with its own team in Cairo and Sharm El Sheikh, direct contracts with hotels, ship owners and venues, permits and Egyptologist guides all inside one company. Send us the date and the number of guests, and we will come back with a day-by-day itinerary."
         }
       ]
     }
@@ -6029,7 +6029,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Тимбилдинг за границей стоит выбирать по одному критерию: что команда будет вспоминать через год. Пирамиды и Красное море запомнятся и сами по себе; наша работа — чтобы вместе с ними вспоминали спор у витрины, слово, написанное тушью, и щелчок замка, который открылся только всем вместе. La Royal Event работает в Египте с 2004 года: своя команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями и площадками, duty-office 24/7. Напишите дату и число гостей — вернёмся с предложением в тот же день."
+          "text": "Тимбилдинг за границей стоит выбирать по одному критерию: что команда будет вспоминать через год. Пирамиды и Красное море запомнятся и сами по себе; наша работа — чтобы вместе с ними вспоминали спор у витрины, слово, написанное тушью, и щелчок замка, который открылся только всем вместе. La Royal Event работает в Египте: своя команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями и площадками, duty-office 24/7. Напишите дату и число гостей — вернёмся с предложением в тот же день."
         }
       ]
     },
@@ -6324,7 +6324,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "Corporate team building abroad is worth choosing by one criterion: what the team will still be talking about a year later. The pyramids and the Red Sea will be remembered on their own; our job is to make sure the argument at a display case, the word written in ink and the click of a lock that opened only for everyone together are remembered with them. La Royal Event has worked in Egypt since 2004, with its own team in Cairo and Sharm El Sheikh, direct contracts with hotels and venues, and a duty office around the clock. Send us the date and the number of guests, and we will come back with a proposal the same day."
+          "text": "Corporate team building abroad is worth choosing by one criterion: what the team will still be talking about a year later. The pyramids and the Red Sea will be remembered on their own; our job is to make sure the argument at a display case, the word written in ink and the click of a lock that opened only for everyone together are remembered with them. La Royal Event has worked in Egypt, with its own team in Cairo and Sharm El Sheikh, direct contracts with hotels and venues, and a duty office around the clock. Send us the date and the number of guests, and we will come back with a proposal the same day."
         }
       ]
     }
@@ -6364,7 +6364,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event работает в Египте как MICE- и DMC-компания с 2004 года. С судовладельцами у нас прямые контракты — без посредников и наценок, а гиды-египтологи ведут программу на русском и английском. В этой статье разбираем, чем круиз удобен для группы, какое из трёх судов под какой формат подходит, что даёт полный фрахт по сравнению с блоком кают, как выглядит маршрут на четыре ночи из Луксора по дням и какие есть альтернативы — от парусной дахабии до вечернего круиза по Каиру для гала-ужина."
+          "text": "La Royal Event работает в Египте как MICE- и DMC-компания. С судовладельцами у нас прямые контракты — без посредников и наценок, а гиды-египтологи ведут программу на русском и английском. В этой статье разбираем, чем круиз удобен для группы, какое из трёх судов под какой формат подходит, что даёт полный фрахт по сравнению с блоком кают, как выглядит маршрут на четыре ночи из Луксора по дням и какие есть альтернативы — от парусной дахабии до вечернего круиза по Каиру для гала-ужина."
         },
         {
           "type": "heading",
@@ -6705,7 +6705,7 @@ export const blogArticles = [
         },
         {
           "type": "paragraph",
-          "text": "La Royal Event has been running MICE and DMC operations in Egypt since 2004. We hold direct contracts with the ship owners, with no intermediaries in between, and our Egyptologist guides work in English and Russian. This article covers why a cruise suits a group, which of the three ships fits which format, what a full-ship charter changes compared with a block of cabins, how a four-night itinerary from Luxor unfolds day by day, and which alternatives exist, from a sailing dahabiya to an evening cruise in Cairo for a gala dinner."
+          "text": "La Royal Event has been running MICE and DMC operations in Egypt. We hold direct contracts with the ship owners, with no intermediaries in between, and our Egyptologist guides work in English and Russian. This article covers why a cruise suits a group, which of the three ships fits which format, what a full-ship charter changes compared with a block of cabins, how a four-night itinerary from Luxor unfolds day by day, and which alternatives exist, from a sailing dahabiya to an evening cruise in Cairo for a gala dinner."
         },
         {
           "type": "heading",
@@ -7092,7 +7092,7 @@ export const blogArticles = [
 
         { type: 'quote', text: 'Хорошая конференция выглядит так, будто организаторов вообще не было: всё просто работает. Столько же усилий, сколько в программу, нужно вложить в то, чего участники никогда не заметят.', author: 'Ксения Усачева, CEO Royal Event Group' },
 
-        { type: 'paragraph', text: 'Royal Event Group проводит зарубежные конференции больше 20 лет — от отраслевых форумов на 100 персон до конференции Carlsberg на 1000 участников в Шарм-эль-Шейхе. Пришлите даты, ожидаемое число участников и формат — вернёмся с планом подготовки и постатейной сметой в течение 48 часов.' },
+        { type: 'paragraph', text: 'Royal Event Group проводит зарубежные конференции — от отраслевых форумов на 100 персон до конференции Carlsberg на 1000 участников в Шарм-эль-Шейхе. Пришлите даты, ожидаемое число участников и формат — вернёмся с планом подготовки и постатейной сметой в течение 48 часов.' },
       ],
     },
     en: {
@@ -7101,7 +7101,7 @@ export const blogArticles = [
       category: 'Business Events',
       date: 'July 18, 2026',
       excerpt: 'A month-by-month checklist for international corporate conferences: venue selection, technical production, delegation logistics and the mistakes that cost the most.',
-      content: `A conference abroad needs at least 6 months of preparation: destination and venue at month six, contracts and flight blocks at five, program and speakers at four, registration at three, technical riders at two, final rosters at one. Nine out of ten failures are technical production issues — simultaneous interpretation, sound, video — so never leave AV to the default hotel contractor without external control. The most expensive mistake is a late participant list: every name added two weeks before departure costs 1.5–2x more. Royal Event Group has run conferences from 100 to 1,000 participants in Egypt and UAE for 20+ years — send us your dates and headcount for a preparation plan and itemized quote within 48 hours.`,
+      content: `A conference abroad needs at least 6 months of preparation: destination and venue at month six, contracts and flight blocks at five, program and speakers at four, registration at three, technical riders at two, final rosters at one. Nine out of ten failures are technical production issues — simultaneous interpretation, sound, video — so never leave AV to the default hotel contractor without external control. The most expensive mistake is a late participant list: every name added two weeks before departure costs 1.5–2x more. Royal Event Group has run conferences from 100 to 1,000 participants in Egypt and UAE — send us your dates and headcount for a preparation plan and itemized quote within 48 hours.`,
     },
   },
   // ───────────────────────────────────────────────────────────────────────
@@ -7263,7 +7263,7 @@ export const blogArticles = [
 
         { type: 'quote', text: 'Лучший новогодний корпоратив — тот, что забронирован в августе. Всё, что компания «выигрывает», откладывая решение, она потом отдаёт отелю и авиакомпании — с процентами.', author: 'Ксения Усачева, CEO Royal Event Group' },
 
-        { type: 'paragraph', text: 'Royal Event Group проводит новогодние корпоративы в Египте и ОАЭ больше 20 лет: свои команды на местах, прямые контракты с отелями и опыт декабрьских пиков. Напишите нам до конца августа — успеем взять лучшие площадки под ваши даты и вернём смету в течение 48 часов.' },
+        { type: 'paragraph', text: 'Royal Event Group проводит новогодние корпоративы для международных клиентов: собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с отелями и опыт декабрьских пиков. Напишите нам до конца августа — успеем взять лучшие площадки под ваши даты и вернём смету в течение 48 часов.' },
       ],
     },
     en: {
@@ -7272,7 +7272,7 @@ export const blogArticles = [
       category: 'Business Events',
       date: 'July 18, 2026',
       excerpt: 'Where to take your team for New Year: destination comparison, a real budget for 80 people, the January hack that saves a third of the budget, and a booking calendar.',
-      content: `December is peak season in warm destinations: hotel and flight rates rise 30–50% around New Year dates, and the best group venues are booked by October. Companies deciding in August–September get both the choice and prices 20–40% lower. The biggest hack: hold your «New Year» event in mid-January — same +25° weather on the Red Sea, 30–40% lower rates, empty venues and no conflict with family holidays. A 4-day event for 80 people in Sharm El Sheikh costs about $109,000 in mid-January versus $145,000+ on peak dates. Royal Event Group has run New Year corporate events in Egypt and UAE for 20+ years — contact us before the end of August to secure the best venues.`,
+      content: `December is peak season in warm destinations: hotel and flight rates rise 30–50% around New Year dates, and the best group venues are booked by October. Companies deciding in August–September get both the choice and prices 20–40% lower. The biggest hack: hold your «New Year» event in mid-January — same +25° weather on the Red Sea, 30–40% lower rates, empty venues and no conflict with family holidays. A 4-day event for 80 people in Sharm El Sheikh costs about $109,000 in mid-January versus $145,000+ on peak dates. Royal Event Group has run New Year corporate events in Egypt and UAE — contact us before the end of August to secure the best venues.`,
     },
   },
   // ───────────────────────────────────────────────────────────────────────
@@ -7373,7 +7373,7 @@ export const blogArticles = [
         { type: 'heading', text: 'Как получить честную смету', level: 2 },
         { type: 'paragraph', text: 'Запрашивая предложения у агентств, дайте всем одинаковую вводную: количество участников, даты (или гибкость по датам), уровень отеля, обязательные элементы программы. Тогда сметы можно будет сравнивать построчно, а не «общими суммами», за которыми у каждого агентства своё наполнение.' },
         { type: 'quote', text: 'Смета, в которой видна каждая строка — включая наш организационный сбор, — экономит заказчику больше, чем любая скидка. Потому что прозрачность на входе избавляет от доплат на выходе.', author: 'Ксения Усачева, CEO Royal Event Group' },
-        { type: 'paragraph', text: 'Royal Event Group организует корпоративы в Египте, ОАЭ и России больше 20 лет: у нас прямые контракты с отелями, собственный продакшн и команда на местах. Пришлите вводные — количество людей, примерные даты, ожидания по формату — и мы вернёмся с постатейной сметой в течение 48 часов. Это бесплатно и ни к чему не обязывает.' },
+        { type: 'paragraph', text: 'Royal Event Group организует корпоративы для международных клиентов: у нас прямые контракты с отелями, собственный продакшн и команда в Каире и Шарм-эль-Шейхе. Пришлите вводные — количество людей, примерные даты, ожидания по формату — и мы вернёмся с постатейной сметой в течение 48 часов. Это бесплатно и ни к чему не обязывает.' },
       ],
     },
     en: {
@@ -7382,7 +7382,7 @@ export const blogArticles = [
       category: 'Business Events',
       date: 'July 18, 2026',
       excerpt: 'Real budget breakdown for corporate events abroad: per-person costs in Egypt, UAE and Turkey, sample budgets for 50 and 150 participants, hidden costs and where to save.',
-      content: `A corporate event abroad costs $1,000–1,800 per person in Egypt, $2,000–4,500 in Dubai, and $1,100–2,000 in Turkey for a full 4–5 day package including flights, 4–5★ accommodation, conference facilities and evening program. Flights and accommodation take 55–65% of any budget, so the choice of country and hotel defines your costs more than any program decision. Booking 5–6 months ahead saves 20–30% through early corporate rates. Royal Event Group provides itemized quotes within 48 hours — with direct hotel contracts in Egypt and UAE and 20+ years of experience.`,
+      content: `A corporate event abroad costs $1,000–1,800 per person in Egypt, $2,000–4,500 in Dubai, and $1,100–2,000 in Turkey for a full 4–5 day package including flights, 4–5★ accommodation, conference facilities and evening program. Flights and accommodation take 55–65% of any budget, so the choice of country and hotel defines your costs more than any program decision. Booking 5–6 months ahead saves 20–30% through early corporate rates. Royal Event Group provides itemized quotes within 48 hours — with direct hotel contracts in Egypt and UAE.`,
     },
   },
   // ───────────────────────────────────────────────────────────────────────
@@ -7490,7 +7490,7 @@ export const blogArticles = [
         { type: 'heading', text: 'Кейс вместо теории', level: 2 },
         { type: 'paragraph', text: 'Крупнейший наш проект в Шарме — конференция Carlsberg на 1000 участников в Domina Coral Bay: за счёт корпоративных тарифов и масштаба бюджет на человека получился ниже, чем у многих московских мероприятий той же компании. А для NL International мы делали семидневный выезд в Park Regency — пример того, как all-inclusive формат держит смету под контролем даже на длинной программе.' },
         { type: 'callout', variant: 'success', title: 'Как сэкономить 20–30% без потери уровня', text: 'Бронируйте за 5–6 месяцев, рассматривайте зимние даты (январь–февраль), берите all-inclusive и отдайте переговоры с отелем агентству с прямыми контрактами — разница между открытым и корпоративным тарифом окупает организационный сбор целиком.' },
-        { type: 'paragraph', text: 'Royal Event Group работает в Египте больше 20 лет: офис в Шарм-эль-Шейхе, прямые контракты со всеми отелями из таблицы выше, собственный продакшн и русскоговорящая команда на месте. Пришлите количество участников и примерные даты — вернёмся с постатейной сметой в течение 48 часов.' },
+        { type: 'paragraph', text: 'История Royal Event Group началась в Египте в 2012 году. Сегодня у компании два офиса — в Каире и Шарм-эль-Шейхе, прямые контракты со всеми отелями из таблицы выше, собственный продакшн и русскоговорящая команда на месте. Пришлите количество участников и примерные даты — вернёмся с постатейной сметой в течение 48 часов.' },
       ],
     },
     en: {
@@ -7499,7 +7499,7 @@ export const blogArticles = [
       category: 'Locations',
       date: 'July 17, 2026',
       excerpt: 'Full price breakdown for corporate events in Egypt 2026: group hotel rates in Sharm El Sheikh, a real itemized budget for 100 participants, seasonal pricing and how to save 20–30%.',
-      content: `Egypt remains the best value MICE destination for groups from Russia and CIS: $1,000–1,800 per person for a full 4–5 day package (flights, 5★ all-inclusive hotel, conference facilities, gala dinner and activities) — 2–2.5x cheaper than Dubai at a comparable service level. Group hotel rates in Sharm El Sheikh start from $120/night at Domina Coral Bay and reach $350+ at Four Seasons. Winter dates (January–February) cut hotel costs by up to 30%. Royal Event Group has operated in Egypt for 20+ years with direct hotel contracts and an office in Sharm El Sheikh — send us your group size and dates for an itemized quote within 48 hours.`,
+      content: `Egypt remains the best value MICE destination for groups from Russia and CIS: $1,000–1,800 per person for a full 4–5 day package (flights, 5★ all-inclusive hotel, conference facilities, gala dinner and activities) — 2–2.5x cheaper than Dubai at a comparable service level. Group hotel rates in Sharm El Sheikh start from $120/night at Domina Coral Bay and reach $350+ at Four Seasons. Winter dates (January–February) cut hotel costs by up to 30%. The Royal Event Group story began in Egypt in 2012. Today, we have direct hotel contracts and two offices, in Cairo and Sharm El Sheikh — send us your group size and dates for an itemized quote within 48 hours.`,
     },
   },
   // ───────────────────────────────────────────────────────────────────────
@@ -7592,7 +7592,7 @@ export const blogArticles = [
         { type: 'image', url: 'https://images.unsplash.com/photo-1542732351-fa2c82b0c746?auto=format&fit=crop&q=80&w=1600', alt: 'Сценический свет на площадке мероприятия — зона ответственности технического продакшна', caption: 'Технический продакшн — то, что заказчик не видит в презентациях и что решает всё в день мероприятия. Вопрос «кто дежурит на площадке» важнее вопроса «какая у вас концепция»' },
 
         { type: 'heading', text: 'Вместо вывода: проверьте нас', level: 2 },
-        { type: 'paragraph', text: 'Royal Event Group — MICE-агентство полного цикла с собственными командами в Египте, ОАЭ и России: 20+ лет на рынке, прямые контракты с отелями, свой продакшн, проекты от камерных ужинов на 20 персон до конференции Carlsberg на 1000 участников. Задайте нам все 12 вопросов из этой статьи — мы любим заказчиков, которые их задают: с ними получаются лучшие мероприятия.' },
+        { type: 'paragraph', text: 'Royal Event Group — MICE-агентство полного цикла с собственной командой в Каире и Шарм-эль-Шейхе: прямые контракты с отелями, свой продакшн, проекты от камерных ужинов на 20 персон до конференции Carlsberg на 1000 участников. Задайте нам все 12 вопросов из этой статьи — мы любим заказчиков, которые их задают: с ними получаются лучшие мероприятия.' },
       ],
     },
     en: {
@@ -7601,7 +7601,7 @@ export const blogArticles = [
       category: 'Business Events',
       date: 'July 16, 2026',
       excerpt: 'A practical checklist for choosing an event partner: 12 questions to ask any agency, red flags in quotes and contracts, and why the lowest price is almost always the most expensive.',
-      content: `Choosing the wrong venue costs money; choosing the wrong agency costs the entire event. Ask every candidate 12 questions: from real cases of your scale and in-country teams to direct hotel contracts, itemized quotes with visible agency fees, currency terms and technical production responsibility. The biggest red flag is an abnormally low quote — taxes, service charges and tech staff have simply been left out, and you will pay for them later without competition. Royal Event Group is a full-cycle MICE agency with own teams in Egypt, UAE and Russia, 20+ years in the market and projects up to 1,000 participants. Ask us all 12 questions — we enjoy clients who do.`,
+      content: `Choosing the wrong venue costs money; choosing the wrong agency costs the entire event. Ask every candidate 12 questions: from real cases of your scale and in-country teams to direct hotel contracts, itemized quotes with visible agency fees, currency terms and technical production responsibility. The biggest red flag is an abnormally low quote — taxes, service charges and tech staff have simply been left out, and you will pay for them later without competition. Royal Event Group is a full-cycle MICE agency with an in-house team in Cairo and Sharm El Sheikh and projects up to 1,000 participants. Ask us all 12 questions — we enjoy clients who do.`,
     },
   },
   // ───────────────────────────────────────────────────────────────────────
@@ -8341,8 +8341,8 @@ If your B2B PR strategy includes events — Royal Event Group helps design them 
 
         { type: 'heading', text: 'Вывод', level: 2 },
         { type: 'paragraph', text: 'Шарм-эль-Шейх — это направление, которое одинаково хорошо работает для корпоративов любого формата: от бюджетных тимбилдингов на 100 человек до VIP-конференций на 1000+ участников с премиум-программой. Главное — правильно выбрать отель и район под задачу, заранее согласовать активности и работать с локальным DMC-партнёром, который знает особенности каждой площадки изнутри.' },
-        { type: 'quote', text: 'У нас в Шарме за последние 20 лет было больше 50 крупных корпоративных проектов. Каждая площадка имеет свою «личность»: где сильная техника, где умеют работать с русскими группами, где можно реально вписать 800 человек в один зал, а где это только на бумаге. Это знание невозможно получить из брошюр — только из реального опыта работы.', author: 'Команда Royal Event Group' },
-        { type: 'paragraph', text: 'Royal Event Group работает в Шарм-эль-Шейхе более 20 лет, у нас собственная команда на месте и прямые контракты со всеми перечисленными отелями. Если вы планируете корпоратив, конференцию или инсентив в Шарме — поговорите с нами на этапе выбора локации. Это сэкономит и бюджет (за счёт правильных тарифов и DMC-комиссий), и нервы (за счёт реального знания каждой площадки).' },
+        { type: 'quote', text: 'У нас в Шарме было больше 50 крупных корпоративных проектов. Каждая площадка имеет свою «личность»: где сильная техника, где умеют работать с русскими группами, где можно реально вписать 800 человек в один зал, а где это только на бумаге. Это знание невозможно получить из брошюр — только из реального опыта работы.', author: 'Команда Royal Event Group' },
+        { type: 'paragraph', text: 'История Royal Event Group началась в Шарм-эль-Шейхе в 2012 году. Сегодня у нас собственная команда на месте и прямые контракты со всеми перечисленными отелями. Если вы планируете корпоратив, конференцию или инсентив в Шарме — поговорите с нами на этапе выбора локации. Это сэкономит и бюджет (за счёт правильных тарифов и DMC-комиссий), и нервы (за счёт реального знания каждой площадки).' },
       ],
     },
     en: {
@@ -8375,7 +8375,7 @@ Average budget for 4-5 day Sharm corporate event: $1,000-1,800 per person (inclu
 
 Sinai Visa Free Zone — no visa required for Sharm El Sheikh and southern Sinai for tourist trips up to 14 days. Egyptian visa $25 on arrival needed for trips beyond the zone (e.g., to Cairo).
 
-Best season: October-April. Royal Event Group has 20+ years in Sharm with direct hotel contracts to all listed venues.`,
+Best season: October-April. The Royal Event Group story began in Sharm El Sheikh in 2012. Today, we have direct hotel contracts to all listed venues.`,
     },
   },
 
@@ -8783,7 +8783,7 @@ Royal Event Group designs and runs protocol events from 50-person company annive
 
         { type: 'heading', text: 'Кейсы Royal Event Group в Египте', level: 2 },
         { type: 'image', url: '/nl-7.jpg', alt: 'Корпоративный выезд NL International — 7 дней в Park Regency', caption: 'NL International: 300 участников, 7 дней, бизнес + тимбилдинг + культурная программа. Полное сопровождение от Royal Event Group' },
-        { type: 'paragraph', text: 'За 20 лет работы в Египте у нас накопилось более 100 корпоративных проектов разного масштаба. Несколько показательных кейсов:' },
+        { type: 'paragraph', text: 'За время работы в Египте у нас накопилось более 100 корпоративных проектов разного масштаба. Несколько показательных кейсов:' },
         {
           type: 'list',
           items: [
@@ -8838,7 +8838,7 @@ Royal Event Group designs and runs protocol events from 50-person company annive
 
         { type: 'heading', text: 'Вывод', level: 2 },
         { type: 'paragraph', text: 'Египет в 2026 году — одно из самых сильных предложений для российского корпоратива по совокупности факторов: цена, инфраструктура, климат, культурный контекст, простая логистика. Главное — правильно выбрать город и площадку под формат мероприятия. Шарм-эль-Шейх — для большинства корпоративов и тимбилдингов. Каир — для деловых конференций со статусом. Хургада — для бюджетных вариантов с пляжем. Луксор — для камерных ретритов с историей. Новый Аламейн — для премиум-средиземноморья.' },
-        { type: 'paragraph', text: 'Royal Event Group работает в Египте более 20 лет, у нас собственная команда в Шарм-эль-Шейхе и прямые контракты со всеми перечисленными отелями. Мы знаем каждую площадку «изнутри» — где сильный технический подрядчик, где умеют работать с русскими группами, где можно реально вписать 500 человек в один зал. Если планируете корпоратив в Египте — поговорите с нами на этапе выбора локации, это сэкономит и бюджет, и потом нервы.' },
+        { type: 'paragraph', text: 'История Royal Event Group началась в Египте в 2012 году. Сегодня у нас собственная команда в Шарм-эль-Шейхе и прямые контракты со всеми перечисленными отелями. Мы знаем каждую площадку «изнутри» — где сильный технический подрядчик, где умеют работать с русскими группами, где можно реально вписать 500 человек в один зал. Если планируете корпоратив в Египте — поговорите с нами на этапе выбора локации, это сэкономит и бюджет, и потом нервы.' },
       ],
     },
     en: {
@@ -8861,7 +8861,7 @@ Luxor — unique atmosphere for intimate retreats 20–80 people. Hilton Luxor, 
 
 New Alamein — emerging premium Mediterranean coast. New 5-star resorts, similar to European Mediterranean but cheaper.
 
-Royal Event Group has been working in Egypt for 20+ years with direct contracts to all major hotels. If you're planning a corporate event in Egypt — talk to us at the venue selection stage.`,
+The Royal Event Group story began in Egypt in 2012. Today, we have direct contracts to all major hotels. If you're planning a corporate event in Egypt — talk to us at the venue selection stage.`,
     },
   },
 
@@ -9442,7 +9442,7 @@ Royal Event Group works with proven catering partners in Egypt, UAE, and Russia.
 
         { type: 'heading', text: 'Вывод', level: 2 },
         { type: 'paragraph', text: 'Подводные камни в зарубежной организации не страшны, если знать, где они лежат. Все 9 рисков, перечисленных выше, — управляемые: их можно предусмотреть, заложить в бюджет и план, нейтрализовать опытом локального партнёра.' },
-        { type: 'paragraph', text: 'Royal Event Group работает в Египте и ОАЭ более 20 лет. У нас собственная команда на местах, отлаженные процессы визового сопровождения, прямые контракты с топ-отелями и проверенные DMC-связи. Большая часть подводных камней, описанных в этой статье, для нас давно превратилась в стандартные процедуры — и именно поэтому наши клиенты не сталкиваются с ними впервые. Если вы планируете конференцию или корпоративное мероприятие за рубежом — поговорите с нами на этапе идеи, а не когда уже подписан контракт с площадкой. Это сэкономит и бюджет, и нервы.' },
+        { type: 'paragraph', text: 'История Royal Event Group началась в Египте в 2012 году. Сегодня у нас собственная команда в Каире и Шарм-эль-Шейхе, отлаженные процессы визового сопровождения, прямые контракты с топ-отелями и проверенные DMC-связи. Большая часть подводных камней, описанных в этой статье, для нас давно превратилась в стандартные процедуры — и именно поэтому наши клиенты не сталкиваются с ними впервые. Если вы планируете конференцию или корпоративное мероприятие за рубежом — поговорите с нами на этапе идеи, а не когда уже подписан контракт с площадкой. Это сэкономит и бюджет, и нервы.' },
       ],
     },
     en: {
@@ -10092,7 +10092,7 @@ A well-organized coffee break is an investment that pays off through satisfied a
         { type: 'paragraph', text: 'Ни одна другая страна в мире не может предложить гала-ужин с видом на пирамиды Гизы, кофе-брейк в тени древних храмов Луксора или тимбилдинг с дайвингом на рифах Красного моря. Культурное наследие Египта — это не просто фон, а мощный инструмент для создания эмоционального отклика у участников.' },
         { type: 'image', url: '/bd-5.jpg', alt: 'VIP Бедуинский ужин в пустыне под Шарм-эль-Шейхом', caption: 'VIP Бедуинский ужин под Шарм-эль-Шейхом — пример experiential dining, который невозможно повторить в Дубае или Лондоне' },
         { type: 'paragraph', text: 'Исследования в сфере ивент-менеджмента подтверждают: мероприятия, проведённые в нестандартных локациях, запоминаются значительно лучше, чем те, что проходят в безликих отельных конференц-залах. Египет позволяет превратить обычную конференцию в незабываемый опыт — а это именно то, чего ждут современные участники.' },
-        { type: 'quote', text: 'За 20 лет в Египте мы провели мероприятия на бюджеты, на которые в Лондоне можно было бы организовать одно средней руки. И каждое из них помнят клиенты — потому что в Каире невозможно сделать «безликое» мероприятие. Город сам создаёт контекст.', author: 'Команда Royal Event Group' },
+        { type: 'quote', text: 'За время работы в Египте мы провели мероприятия на бюджеты, на которые в Лондоне можно было бы организовать одно средней руки. И каждое из них помнят клиенты — потому что в Каире невозможно сделать «безликое» мероприятие. Город сам создаёт контекст.', author: 'Команда Royal Event Group' },
         { type: 'paragraph', text: 'Тенденции MICE-индустрии подтверждают растущий интерес к подобным форматам: партнёрства с историческими и культурными объектами расширяются, предоставляя организаторам эксклюзивный доступ к храмам, дворцам и музейным пространствам.' },
 
         { type: 'heading', text: '6. Технологии и устойчивое развитие', level: 2 },
@@ -10161,7 +10161,7 @@ A well-organized coffee break is an investment that pays off through satisfied a
 
         { type: 'heading', text: 'Вывод', level: 2 },
         { type: 'paragraph', text: 'Египет — это не просто «ещё одно направление» для деловых мероприятий. Это страна, которая предлагает уникальную комбинацию: современную инфраструктуру, конкурентные цены, удобную географию, идеальный климат и культурный контекст, которому нет аналогов в мире. Для организаторов конференций, которые хотят выйти за рамки стандартных решений и создать мероприятие, о котором будут говорить ещё долго, — Египет стоит рассмотреть в первую очередь.' },
-        { type: 'paragraph', text: 'Royal Event Group работает в Египте более 20 лет: у нас собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с топ-отелями (Four Seasons, Domina, Rixos, Kempinski, Park Regency, Grand Rotana) и опыт проведения мероприятий от камерных бедуинских ужинов на 20 человек до международных конференций на 1 000+ делегатов. Если вы планируете корпоративное мероприятие в Египте — поговорите с нами на этапе идеи, а не когда уже подписан контракт с площадкой.' },
+        { type: 'paragraph', text: 'История Royal Event Group началась в Египте в 2012 году. Сегодня у нас собственная команда в Каире и Шарм-эль-Шейхе, прямые контракты с топ-отелями (Four Seasons, Domina, Rixos, Kempinski, Park Regency, Grand Rotana) и опыт проведения мероприятий от камерных бедуинских ужинов на 20 человек до международных конференций на 1 000+ делегатов. Если вы планируете корпоративное мероприятие в Египте — поговорите с нами на этапе идеи, а не когда уже подписан контракт с площадкой.' },
       ],
     },
     en: {

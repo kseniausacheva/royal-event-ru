@@ -4,6 +4,7 @@ import { useLanguage } from '../LanguageContext';
 import { Mail, Phone, MapPin, Instagram, Linkedin, Send, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import WhatsAppIcon from '../components/WhatsAppIcon';
+import { companyOffices } from '../content/offices';
 
 import ContactForm from '../components/ContactForm';
 
@@ -15,8 +16,8 @@ const Contact = () => {
       <SEO
         title={language === 'ru' ? 'Контакты: заявка на мероприятие в Египте' : 'Contact Us: Plan an Event in Egypt'}
         description={language === 'ru'
-          ? 'Напишите дату, число гостей и город, вернёмся с предложением. Команда в Каире и Шарм-эль-Шейхе, телефоны в России и Египте, Telegram и WhatsApp.'
-          : 'Send us the date, group size and city and we will come back with a proposal. Team in Cairo and Sharm El Sheikh, phones in Russia and Egypt, Telegram and WhatsApp.'}
+          ? 'Два офиса La Royal Event в Египте: Каир и Шарм-эль-Шейх. Полные адреса, телефоны в России и Египте, Telegram и WhatsApp. Расскажите о вашем мероприятии.'
+          : 'Two La Royal Event offices in Egypt: Cairo and Sharm El Sheikh. Full addresses, phones in Russia and Egypt, Telegram and WhatsApp. Tell us about your event.'}
       />
       <div className="max-w-7xl mx-auto">
         <motion.div
@@ -40,20 +41,20 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="space-y-12 mb-20">
-              <div className="flex items-start gap-8">
+              <div className="flex items-start gap-4 sm:gap-8">
                 <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                   <Mail className="w-6 h-6 text-royal-pink" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h4 className="text-xl font-display font-bold uppercase mb-2">{t.contactPage.labels.email}</h4>
-                  <p className="text-white/40 text-lg">sale@royaleventandmice.ru</p>
+                  <p style={{ overflowWrap: 'anywhere' }} className="text-white/40 text-base sm:text-lg">sale@royaleventandmice.ru</p>
                 </div>
               </div>
-              <div className="flex items-start gap-8">
+              <div className="flex items-start gap-4 sm:gap-8">
                 <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                   <Phone className="w-6 h-6 text-royal-pink" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h4 className="text-xl font-display font-bold uppercase mb-2">{t.contactPage.labels.phone}</h4>
                   <div className="space-y-3">
                     <div>
@@ -101,18 +102,27 @@ const Contact = () => {
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-8">
+              <div className="flex items-start gap-4 sm:gap-8">
                 <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                   <MapPin className="w-6 h-6 text-royal-pink" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h4 className="text-xl font-display font-bold uppercase mb-2">{t.contactPage.labels.location}</h4>
-                  <p className="text-white/40 text-lg whitespace-pre-line">{t.contactPage.locations}</p>
+                  <div className="mt-4 space-y-6">
+                    {companyOffices.map((office) => (
+                      <div key={office.id}>
+                        <strong className="block text-base font-semibold text-white mb-1">{office.name[language]}</strong>
+                        <address className="not-italic text-sm leading-7 text-white/70">
+                          {office.displayLines.map((line) => <span key={line} className="block">{line}</span>)}
+                        </address>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-3 sm:gap-6">
               <a
                 href="https://www.instagram.com/royalevent_mice_egypt"
                 target="_blank"

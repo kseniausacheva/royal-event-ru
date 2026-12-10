@@ -15,6 +15,9 @@ export default defineConfig(({mode, isSsrBuild}) => {
       // Это критично для Core Web Vitals (LCP), который Google и Яндекс используют для ранжирования.
       // В SSR-сборке (vite build --ssr для SSG-пререндера) не нужен: public/ туда не копируется.
       !isSsrBuild && ViteImageOptimizer({
+        // Preserve supplied brand marks, the official TIDS stamp and our
+        // already-optimised editorial portrait without re-encoding them.
+        exclude: /(?:^|[/\\])(?:(?:brands|credentials)[/\\]|about[/\\]ksenia-founder-editorial-angle2-2026\.webp$)/,
         jpg: { quality: 80, mozjpeg: true },
         jpeg: { quality: 80, mozjpeg: true },
         png: { quality: 80 },

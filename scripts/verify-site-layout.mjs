@@ -1,0 +1,428 @@
+/** Real Chromium layout checks for the already-built COM site. Linux CI only. */
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const ARTIFACTS = path.join(ROOT, 'artifacts', 'site-review');
+const VIEWPORTS = [
+  { name: 'desktop', width: 1366, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 320, height: 844, metricsOnly: true },
+  { name: 'tablet', width: 768, height: 1024, metricsOnly: true },
+];
+const BRANDS = [
+  ['Royal Event Tours', '/brands/royal-event-tours.png'],
+  ['Royal Event Wedding Planner', '/brands/royal-event-wedding.png'],
+  ['Royal Event for MICE', '/brands/royal-event-mice.jpg'],
+  ['Royal Event Production', '/brands/podcast360.svg'],
+];
+const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
+const PORTRAIT = 'ksenia-founder-editorial-angle2-2026.webp';
+const report = {
+  startedAt: new Date().toISOString(),
+  sourceSha: process.env.GITHUB_SHA ?? null,
+  viewports: VIEWPORTS,
+  checks: [], errors: [], screenshots: [], blockedRequests: [], pageErrors: [],
+  failedLocalRequests: [],
+};
+let browser;
+let server;
+let origin;
+let realDist;
+
+function check(name, pass, details = {}) {
+  report.checks.push({ name, pass: Boolean(pass), details });
+  if (!pass) report.errors.push(name);
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.pdf': 'application/pdf',
+};
+
+async function serve(req, res) {
+  try {
+    if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
+    const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    let filename = path.resolve(DIST, `.${pathname}`);
+    if (filename !== DIST && !filename.startsWith(`${DIST}${path.sep}`)) {
+      res.writeHead(403).end(); return;
+    }
+    let stat = await fsp.stat(filename);
+    if (stat.isDirectory()) { filename = path.join(filename, 'index.html'); stat = await fsp.stat(filename); }
+    if (!stat.isFile()) { res.writeHead(404).end(); return; }
+    const real = await fsp.realpath(filename);
+    if (!real.startsWith(`${realDist}${path.sep}`)) { res.writeHead(403).end(); return; }
+    const headers = {
+      'Content-Type': MIME[path.extname(filename).toLowerCase()] ?? 'application/octet-stream',
+      'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes',
+    };
+    let start = 0;
+    let end = stat.size - 1;
+    let status = 200;
+    if (req.headers.range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      if (!match || (!match[1] && !match[2])) { res.writeHead(416).end(); return; }
+      if (!match[1]) start = Math.max(0, stat.size - Number(match[2]));
+      else { start = Number(match[1]); if (match[2]) end = Math.min(end, Number(match[2])); }
+      if (start > end || start >= stat.size) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` }).end(); return;
+      }
+      status = 206;
+      headers['Content-Range'] = `bytes ${start}-${end}/${stat.size}`;
+    }
+    headers['Content-Length'] = String(stat.size ? end - start + 1 : 0);
+    res.writeHead(status, headers);
+    if (req.method === 'HEAD' || stat.size === 0) { res.end(); return; }
+    const stream = fs.createReadStream(filename, { start, end });
+    stream.on('error', () => res.destroy());
+    res.on('close', () => stream.destroy());
+    stream.pipe(res);
+  } catch (error) {
+    if (!res.headersSent) res.writeHead(error.code === 'ENOENT' ? 404 : 500);
+    res.end();
+  }
+}
+
+async function settle(page) {
+  await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 20000 });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function paint(page, handle) {
+  if (!handle) return;
+  await page.waitForFunction(el => {
+    const r = el.getBoundingClientRect();
+    let opacity = 1;
+    for (let p = el; p; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.display === 'none' || s.visibility === 'hidden') return false;
+      opacity *= Number(s.opacity);
+    }
+    return r.width > 0 && r.height > 0 && opacity > 0.98;
+  }, { timeout: 8000 }, handle);
+}
+
+async function loadImage(page, handle) {
+  if (!handle) return;
+  await handle.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForFunction(img => img.complete, { timeout: 15000 }, handle);
+  await settle(page);
+  await paint(page, handle);
+}
+
+async function capture(page, name, handle = null) {
+  const filename = `${name}.png`;
+  try {
+    if (handle) {
+      await handle.screenshot({ path: path.join(ARTIFACTS, filename), captureBeyondViewport: true });
+    } else {
+      await page.screenshot({ path: path.join(ARTIFACTS, filename), fullPage: false });
+    }
+    report.screenshots.push(filename);
+  } catch (error) {
+    check(`screenshot:${name}`, false, { error: error.message });
+  }
+}
+
+async function navigate(page, route, label) {
+  const response = await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  check(`${label}:http`, response?.status() === 200, { route, status: response?.status() });
+  await page.waitForSelector('h1', { timeout: 15000 });
+  await settle(page);
+}
+
+async function noHorizontalOverflow(page, label) {
+  const geometry = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+  check(`${label}:document-width`, geometry.document <= geometry.viewport + 1, geometry);
+}
+
+async function aboutHeading(page, label) {
+  const heading = await page.$('h1');
+  await paint(page, heading);
+  const measured = heading ? await heading.evaluate(el => {
+    const box = node => { const r = node.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+    const r = box(el), parent = box(el.parentElement), style = getComputedStyle(el);
+    const range = document.createRange(); range.selectNodeContents(el);
+    const textRects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0)
+      .map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }));
+    const clippedBy = [];
+    for (let p = el; p; p = p.parentElement) {
+      const s = getComputedStyle(p), b = p.getBoundingClientRect();
+      if (/(hidden|clip|auto|scroll)/.test(s.overflowX) && textRects.some(t => t.left < b.left - 1 || t.right > b.right + 1)) clippedBy.push(p.tagName);
+    }
+    return { text: el.textContent.trim(), box: r, parent, fontSize: style.fontSize, lineHeight: style.lineHeight,
+      scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, textRects, clippedBy,
+      boxFits: r.left >= -1 && r.right <= innerWidth + 1 && r.left >= parent.left - 1 && r.right <= parent.right + 1,
+      textFits: el.scrollWidth <= el.clientWidth + 1 && textRects.every(t => t.left >= parent.left - 1 && t.right <= parent.right + 1 && t.left >= -1 && t.right <= innerWidth + 1) };
+  }) : null;
+  check(`${label}:h1-bounds`, measured?.boxFits && measured.textFits && measured.clippedBy.length === 0, { heading: measured });
+}
+
+async function home(page, view) {
+  const label = `${view.name}:home`;
+  await navigate(page, '/ru/', label);
+  const badge = await page.$('[data-iata-tids]');
+  await paint(page, badge);
+  const stamp = badge ? await badge.$('img') : null;
+  if (stamp) {
+    // Do not scroll: first-viewport placement is the feature under test.
+    await page.waitForFunction(img => img.complete, { timeout: 15000 }, stamp);
+  }
+  const measured = await page.evaluate(() => {
+    const badge = document.querySelector('[data-iata-tids]');
+    const code = badge?.querySelector('dd');
+    const img = badge?.querySelector('img');
+    const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+    if (!badge || !code) return { exists: false };
+    const b = rect(badge), c = rect(code);
+    const x = (c.left + c.right) / 2, y = (c.top + c.bottom) / 2;
+    const front = document.elementFromPoint(x, y);
+    return {
+      exists: true, code: code.textContent.trim(), badge: b, codeBox: c,
+      viewport: { width: innerWidth, height: innerHeight },
+      unobscured: Boolean(front && (front === code || code.contains(front))),
+      imageLoaded: Boolean(img?.complete && img.naturalWidth > 0),
+      badgeWithinViewport: b.left >= -1 && b.right <= innerWidth + 1 && b.top >= -1 && b.bottom <= innerHeight + 1,
+      codeInsideBadge: c.left >= b.left - 1 && c.right <= b.right + 1 && c.top >= b.top - 1 && c.bottom <= b.bottom + 1,
+    };
+  });
+  check(`${label}:tids-first-viewport`, measured.exists && measured.code === '96258890'
+    && measured.badgeWithinViewport && measured.codeInsideBadge && measured.unobscured && measured.imageLoaded, measured);
+  await noHorizontalOverflow(page, label);
+  await capture(page, `home-hero-${view.name}`);
+}
+
+async function about(page, view) {
+  const label = `${view.name}:about`;
+  await navigate(page, '/ru/about/', label);
+  await aboutHeading(page, label);
+  const portrait = await page.$(`img[src$="${PORTRAIT}"]`);
+  await loadImage(page, portrait);
+  const portraitState = await page.evaluate(expected => {
+    const img = [...document.images].find(i => new URL(i.src).pathname.endsWith(expected));
+    return {
+      portrait: img ? { src: img.getAttribute('src'), naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: img.getBoundingClientRect().width } : null,
+      oldTeamImage: [...document.images].some(i => new URL(i.src).pathname.endsWith('/team-full-1.jpg')),
+      bannedPhrases: ['Я начинала одна', 'Ксения начинала одна'].filter(t => document.body.innerText.includes(t)),
+    };
+  }, PORTRAIT);
+  check(`${label}:portrait-and-copy`, portraitState.portrait?.naturalWidth > 0
+    && portraitState.portrait.width > 0 && !portraitState.oldTeamImage && portraitState.bannedPhrases.length === 0, portraitState);
+  if (view.name === 'desktop') await capture(page, 'about-portrait-desktop', portrait);
+
+  const sectionHandle = await page.evaluateHandle(() => [...document.querySelectorAll('h2')]
+    .find(h => /Четыре направления|Четыре бренда|Four brands/.test(h.textContent))?.closest('section') ?? null);
+  const section = sectionHandle.asElement();
+  check(`${label}:brand-section`, Boolean(section));
+  if (section) {
+    for (const img of await section.$$('img')) await loadImage(page, img);
+    const logos = await section.evaluate(el => [...el.querySelectorAll('img')].map(img => {
+      const r = img.getBoundingClientRect(), card = img.closest('article'), c = card?.getBoundingClientRect();
+      return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight,
+        width: r.width, height: r.height, cardText: card?.innerText ?? '',
+        insideCard: Boolean(c && r.left >= c.left - 1 && r.right <= c.right + 1) };
+    }));
+    check(`${label}:four-loaded-brand-logos`, logos.length === 4 && BRANDS.every(([name, src]) => logos.some(img =>
+      img.src === src && img.cardText.includes(name) && img.naturalWidth > 0 && img.naturalHeight > 0
+      && img.width > 0 && img.height > 0 && img.insideCard)), { expected: BRANDS, actual: logos });
+  }
+  await noHorizontalOverflow(page, label);
+  await capture(page, `about-brands-${view.name}`, section);
+  await sectionHandle.dispose();
+}
+
+async function portfolio(page, view) {
+  const label = `${view.name}:portfolio`;
+  await navigate(page, '/ru/portfolio/', label);
+  let topCard;
+  for (const [id, count] of [['top-xp', 100], ['alfa-bank-egypt', 35]]) {
+    const card = await page.$(`a[href$="/portfolio/${id}"], a[href$="/portfolio/${id}/"]`);
+    if (id === 'top-xp') topCard = card;
+    check(`${label}:${id}:card`, Boolean(card));
+    if (!card) continue;
+    await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await paint(page, card);
+    const img = await card.$('img');
+    if (img) await loadImage(page, img);
+    const imageState = img ? await img.evaluate(el => ({ src: el.getAttribute('src'), naturalWidth: el.naturalWidth, naturalHeight: el.naturalHeight })) : null;
+    check(`${label}:${id}:image-loaded`, imageState?.naturalWidth > 0 && imageState?.naturalHeight > 0, { image: imageState });
+    const measured = await card.evaluate((el, count) => {
+      const normalize = s => s.replace(/\s+/g, ' ').trim();
+      const badge = [...el.querySelectorAll('span')].find(s => normalize(s.textContent) === `${count} человек`);
+      if (!badge) return { exists: false, expected: `${count} человек` };
+      const r = badge.getBoundingClientRect(), c = el.getBoundingClientRect(), style = getComputedStyle(badge);
+      const range = document.createRange(); range.selectNodeContents(badge);
+      const textRects = [...range.getClientRects()].filter(x => x.width > 0 && x.height > 0);
+      const lines = [];
+      for (const r of textRects) if (!lines.some(y => Math.abs(y - r.top) < 2)) lines.push(r.top);
+      const heading = el.querySelector('h3');
+      const headingBox = heading?.getBoundingClientRect();
+      const headingRange = document.createRange();
+      if (heading) headingRange.selectNodeContents(heading);
+      const headingRects = heading ? [...headingRange.getClientRects()].filter(t => t.width > 0 && t.height > 0) : [];
+      const intersects = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+        && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+      const clippedBy = [];
+      for (let p = heading; p; p = p.parentElement) {
+        const s = getComputedStyle(p), b = p.getBoundingClientRect();
+        if ((/(hidden|clip|auto|scroll)/.test(s.overflowX) && headingRects.some(t => t.left < b.left - 1 || t.right > b.right + 1))
+          || (/(hidden|clip|auto|scroll)/.test(s.overflowY) && headingRects.some(t => t.top < b.top - 1 || t.bottom > b.bottom + 1))) clippedBy.push(p.tagName);
+      }
+      return { exists: true, text: normalize(badge.textContent), whiteSpace: style.whiteSpace,
+        lineCount: lines.length, badge: { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height },
+        card: { left: c.left, right: c.right, top: c.top, bottom: c.bottom },
+        textFits: badge.scrollWidth <= badge.clientWidth + 1,
+        insideCard: r.left >= c.left - 1 && r.right <= c.right + 1 && r.top >= c.top - 1 && r.bottom <= c.bottom + 1,
+        heading: heading ? { text: normalize(heading.textContent), scrollWidth: heading.scrollWidth, clientWidth: heading.clientWidth,
+          box: { left: headingBox.left, right: headingBox.right, top: headingBox.top, bottom: headingBox.bottom }, clippedBy,
+          fitsCard: headingBox.left >= c.left - 1 && headingBox.right <= c.right + 1 && headingBox.top >= c.top - 1 && headingBox.bottom <= c.bottom + 1
+            && heading.scrollWidth <= heading.clientWidth + 1 && headingRects.every(t => t.left >= c.left - 1 && t.right <= c.right + 1),
+          overlapsCount: intersects(headingBox, r) || headingRects.some(t => intersects(t, r)) } : null };
+    }, count);
+    check(`${label}:${id}:single-line-count`, measured.exists && measured.whiteSpace === 'nowrap'
+      && measured.lineCount === 1 && measured.textFits && measured.insideCard, measured);
+    check(`${label}:${id}:heading-no-overlap-or-clipping`, measured.heading?.fitsCard
+      && !measured.heading.overlapsCount && measured.heading.clippedBy.length === 0, { heading: measured.heading, count: measured.badge });
+  }
+  await noHorizontalOverflow(page, label);
+  if (!view.metricsOnly) await capture(page, `portfolio-topxp-${view.name}`, topCard);
+}
+
+async function contact(page, view, language = 'ru') {
+  const label = `${view.name}:contact:${language}`;
+  await navigate(page, `/${language}/contact/`, label);
+  const measured = await page.evaluate(street => {
+    const normalize = s => s.replace(/\s+/g, ' ').trim();
+    // Footer repeats the same offices and includes a city heading inside address.
+    // Compare unique postal addresses, not the number of DOM address elements.
+    const rawAddresses = [...document.querySelectorAll('address')].map(el => normalize(el.innerText));
+    const addresses = [...new Set(rawAddresses.map(text => text.replace(/^(?:Каир|Cairo|Шарм-эль-Шейх|Sharm El Sheikh)\s+/i, '')))];
+    const postal = [];
+    function visit(value) {
+      if (!value || typeof value !== 'object') return;
+      if ([].concat(value['@type'] ?? []).includes('PostalAddress')) postal.push(value);
+      for (const item of Object.values(value)) if (item && typeof item === 'object') {
+        if (Array.isArray(item)) item.forEach(visit); else visit(item);
+      }
+    }
+    for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+      try { visit(JSON.parse(script.textContent)); } catch { /* Report missing schema below. */ }
+    }
+    const schema = [...new Map(postal.map(a => [JSON.stringify(a), a])).values()];
+    const cairo = schema.find(a => a.addressLocality === 'New Cairo');
+    const sharm = schema.find(a => a.addressLocality === 'Sharm El Sheikh');
+    return { addresses, rawAddresses, schema, schemaCities: [...new Set(schema.map(a => a.addressLocality))],
+      visibleCairo: addresses.some(a => a.includes(street) && /New Cairo,?\s+0000/.test(a)),
+      visibleSharm: addresses.some(a => a.includes('Genena City Mall, office 3090') && /Sharm El Sheikh,?\s+19090/.test(a)),
+      cairoSchema: Boolean(cairo && cairo.streetAddress === street && cairo.postalCode === '0000' && cairo.addressCountry === 'EG'),
+      sharmSchema: Boolean(sharm && sharm.streetAddress === 'Genena City Mall, office 3090' && sharm.postalCode === '19090' && sharm.addressCountry === 'EG') };
+  }, CAIRO_STREET);
+  check(`${label}:two-office-addresses`, measured.addresses.length === 2 && measured.schemaCities.length === 2 && measured.visibleCairo
+    && measured.visibleSharm && measured.cairoSchema && measured.sharmSchema, measured);
+  const cairoHandle = await page.evaluateHandle(street => [...document.querySelectorAll('address')]
+    .find(el => el.textContent.includes(street)) ?? null, CAIRO_STREET);
+  const cairo = cairoHandle.asElement();
+  if (cairo) await cairo.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await settle(page);
+  await noHorizontalOverflow(page, label);
+  if (view.name === 'mobile' && language === 'ru') await capture(page, 'contact-cairo-mobile');
+  await cairoHandle.dispose();
+}
+
+async function scenario(name, fn, page, fallbackScreenshots = []) {
+  try { await fn(); } catch (error) { check(`${name}:exception`, false, { error: error.stack ?? error.message }); }
+  finally {
+    for (const name of fallbackScreenshots) {
+      if (!report.screenshots.includes(`${name}.png`)) await capture(page, name);
+    }
+  }
+}
+
+try {
+  await fsp.mkdir(ARTIFACTS, { recursive: true });
+  if (process.platform !== 'linux' || !(process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true')) {
+    throw new Error('This script launches Chromium only in Linux CI; local browser launch is intentionally disabled.');
+  }
+  if (!fs.existsSync(path.join(DIST, 'index.html'))) throw new Error('Build dist first with npm run build:com.');
+  realDist = await fsp.realpath(DIST);
+  const executablePath = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/google/chrome/chrome']
+    .filter(Boolean).find(candidate => fs.existsSync(candidate));
+  if (!executablePath) throw new Error('No existing Chrome found. Set CHROME_PATH; this script never downloads a browser.');
+  server = http.createServer((req, res) => { void serve(req, res); });
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+  origin = `http://127.0.0.1:${server.address().port}`;
+  report.origin = origin;
+  report.chrome = executablePath;
+  browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+  report.browserVersion = await browser.version();
+  for (const view of VIEWPORTS) {
+    const context = await browser.createBrowserContext();
+    try {
+      const page = await context.newPage();
+      await page.setViewport({ width: view.width, height: view.height, deviceScaleFactor: 1, isMobile: view.width < 600, hasTouch: view.width < 600 });
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await page.setBypassServiceWorker(true);
+      await page.setRequestInterception(true);
+      page.on('request', request => {
+        const url = request.url();
+        if (url.startsWith(origin + '/') || /^(?:data:|blob:|about:)/.test(url)) void request.continue().catch(() => {});
+        else { report.blockedRequests.push({ viewport: view.name, url }); void request.abort('blockedbyclient').catch(() => {}); }
+      });
+      page.on('pageerror', error => report.pageErrors.push({ viewport: view.name, error: String(error) }));
+      page.on('requestfailed', request => {
+        if (request.url().startsWith(origin + '/') && request.failure()?.errorText !== 'net::ERR_ABORTED') {
+          report.failedLocalRequests.push({ viewport: view.name, url: request.url(), type: request.resourceType(), error: request.failure()?.errorText });
+        }
+      });
+      page.on('response', response => {
+        if (response.url().startsWith(origin + '/') && response.status() >= 400) report.failedLocalRequests.push({ viewport: view.name, url: response.url(), status: response.status(), type: response.request().resourceType() });
+      });
+      if (view.metricsOnly) {
+        await scenario(`${view.name}:about`, async () => {
+          await navigate(page, '/ru/about/', `${view.name}:about`);
+          await aboutHeading(page, `${view.name}:about`);
+          await noHorizontalOverflow(page, `${view.name}:about`);
+        }, page);
+        await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page);
+      } else {
+        await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`]);
+        await scenario(`${view.name}:about`, () => about(page, view), page,
+          view.name === 'desktop' ? ['about-portrait-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
+        await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
+        await scenario(`${view.name}:contact:ru`, () => contact(page, view), page, view.name === 'mobile' ? ['contact-cairo-mobile'] : []);
+        await scenario(`${view.name}:contact:en`, () => contact(page, view, 'en'), page);
+      }
+    } finally { await context.close(); }
+  }
+  check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
+  const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
+  check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
+  check('artifacts:eight-screenshots', report.screenshots.length === 8, { screenshots: report.screenshots });
+} catch (error) {
+  check('runner:fatal', false, { error: error.stack ?? error.message });
+} finally {
+  if (browser) await browser.close().catch(error => report.errors.push(`browser-close: ${error.message}`));
+  if (server) {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+  report.finishedAt = new Date().toISOString();
+  report.ok = report.errors.length === 0;
+  await fsp.mkdir(ARTIFACTS, { recursive: true });
+  await fsp.writeFile(path.join(ARTIFACTS, 'layout-report.json'), JSON.stringify(report, null, 2) + '\n');
+  console.log(JSON.stringify({ ok: report.ok, checks: report.checks.length, errors: report.errors, screenshots: report.screenshots, report: path.join(ARTIFACTS, 'layout-report.json') }, null, 2));
+  if (!report.ok) process.exitCode = 1;
+}

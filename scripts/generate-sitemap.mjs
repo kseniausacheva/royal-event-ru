@@ -73,9 +73,8 @@ const STATIC_ENTRIES = [
     priority: '0.9',
     hreflang: true,
     images: [
-      { loc: '/about/ksenia-founder.webp', title: 'Ксения Усачёва — CEO и основатель La Royal Event' },
+      { loc: '/about/ksenia-founder-editorial-angle2-2026.webp', title: 'Ксения Усачёва — CEO и основатель La Royal Event' },
       { loc: '/ekaterina-gaiduk.jpg', title: 'Екатерина Гайдук — CEO и партнёр La Royal Event' },
-      { loc: '/team-full-1.jpg', title: 'Команда La Royal Event — MICE-агентство' },
       { loc: '/team-full-2.jpg', title: 'Команда La Royal Event в работе на мероприятии' },
       { loc: '/about/royal-event-team-archive.webp', title: 'Royal Event — команда и прежний логотип компании' },
       { loc: '/about/royal-event-team-evening.webp', title: 'Команда Royal Event на вечернем мероприятии' },
@@ -156,7 +155,7 @@ const STATIC_ENTRIES = [
     changefreq: 'monthly',
     priority: '0.7',
     images: [
-      { loc: '/bd-1.jpg', title: 'VIP Бедуинский ужин в Four Seasons' },
+      { loc: '/bd-1.jpg', title: 'VIP-бедуинский ужин для Four Seasons' },
       { loc: '/bd-2.jpg', title: 'Бедуинский ужин — атмосфера и декор' },
     ],
   },

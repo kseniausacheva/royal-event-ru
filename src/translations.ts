@@ -5,6 +5,11 @@ import { blogArticles } from './content/blog-articles.mjs';
 import { articleSlug } from './content/blog-slugs.mjs';
 import { eventVideosFor } from './content/event-videos';
 import { alfaBankEgyptCaseRu, alfaBankEgyptCaseEn, topXpCaseRu, topXpCaseEn } from './content/event-cases';
+import { companyOffices } from './content/offices';
+
+const officeAddresses = (language: 'ru' | 'en') => companyOffices
+  .map((office) => `${office.name[language]}\n${office.displayLines.join('\n')}`)
+  .join('\n\n');
 
 // Преобразуем общую структуру блог-статей в "плоский" формат, который ожидают компоненты
 // (id + поля выбранной локали + общий image).
@@ -202,10 +207,10 @@ export const translations = {
         },
         {
           id: 'bedouin-dinner',
-          client: 'VIP Бедуинский ужин',
+          client: 'VIP-бедуинский ужин для Four Seasons',
           people: 'VIP',
-          desc: 'VIP Бедуинский ужин в отеле Four Seasons: дизайн-концепция, развлекательная программа, техническое сопровождение и подарочная продукция.',
-          fullDesc: 'Эксклюзивный проект для VIP-гостей в роскошном отеле Four Seasons. Мы разработали уникальную дизайн-концепцию, объединяющую аутентичные бедуинские традиции с современным люксом. Наша команда обеспечила полное техническое сопровождение мероприятия, создала захватывающую развлекательную программу и подготовила брендированную подарочную продукцию высочайшего качества. Каждый элемент ужина был продуман до мелочей, чтобы создать атмосферу истинного восточного гостеприимства и статуса.',
+          desc: 'Проект для Four Seasons: VIP-бедуинский ужин, дизайн-концепция, развлекательная программа, техническое сопровождение и подарочная продукция.',
+          fullDesc: 'Для отеля Four Seasons мы организовали VIP-бедуинский ужин. Дизайн-концепция объединила бедуинские традиции и современное оформление. Наша команда обеспечила техническое сопровождение мероприятия, развлекательную программу и брендированную подарочную продукцию. Пространство и детали ужина были продуманы для гостей Four Seasons.',
           image: '/bd-1.jpg',
           gallery: [
             '/bd-1.jpg', '/bd-2.jpg', '/bd-3.jpg', '/bd-4.jpg', '/bd-5.jpg', '/bd-6.jpg'
@@ -222,7 +227,7 @@ export const translations = {
       title: 'НАША КОМАНДА',
       subtitle: 'Лидеры индустрии',
       ceos: [
-        { name: 'Ксения Усачёва', role: 'CEO / Основатель', image: '/about/ksenia-founder.webp' },
+        { name: 'Ксения Усачёва', role: 'CEO / Основатель', image: '/about/ksenia-founder-editorial-angle2-2026.webp' },
         { name: 'Екатерина Гайдук', role: 'CEO / Партнер', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Наша команда — это 40+ профессиональных сотрудников. Многие из нас свободно владеют английским и арабским языками, обеспечивая безупречную коммуникацию на международном уровне.',
@@ -257,13 +262,11 @@ export const translations = {
       ]
     },
     locations: {
-      title: 'ГЕОГРАФИЯ ПРИСУТСТВИЯ',
-      subtitle: 'Наши локации',
+      title: 'ДВА ОФИСА В ЕГИПТЕ',
+      subtitle: 'Каир и Шарм-эль-Шейх',
       items: [
         { name: 'Каир', country: 'Египет' },
         { name: 'Шарм-эль-шейх', country: 'Египет' },
-        { name: 'Москва', country: 'Россия' },
-        { name: 'Вся Россия', country: 'РФ' }
       ]
     },
     philosophy: {
@@ -279,7 +282,7 @@ export const translations = {
       title: 'LA ROYAL EVENT',
       subtitle: 'Путешествия, свадьбы, события и продакшн — четыре направления одной истории',
       description: 'La Royal Event объединяет путешествия, свадьбы, корпоративные мероприятия и продакшн в Египте. История началась с Ксении Усачёвой, фотографии и церемоний у моря в 2012 году.',
-      history: 'Ксения начинала одна. В 2015 году к бренду присоединилась Екатерина Гайдук: вместе они расширили техническую базу и начали развивать бизнес дальше. В 2021 году компания стала официальным партнёром отеля Four Seasons в Шарм-эль-Шейхе.',
+      history: 'В 2015 году к бренду присоединилась Екатерина Гайдук: вместе с Ксенией Усачёвой они расширили техническую базу и продолжили развивать компанию. В 2021 году компания стала официальным партнёром отеля Four Seasons в Шарм-эль-Шейхе. В 2026 году получен код IATA TIDS 96258890.',
       mission: {
         title: 'НАША МИССИЯ',
         desc: 'Создавать события, которые становятся легендами. Мы стремимся к тому, чтобы каждое мероприятие не просто соответствовало ожиданиям, а превосходило их, становясь мощным инструментом для развития бизнеса наших клиентов.'
@@ -294,7 +297,7 @@ export const translations = {
       },
       seo: {
         title: 'Наша история и команда в Египте',
-        description: 'Ксения Усачёва начинала одна в 2012 году. История La Royal Event: первые свадьбы, партнёрство с Екатериной и Four Seasons, четыре направления в Египте.'
+        description: 'La Royal Event: история с 2012 года, четыре направления, международные события и команда в Египте. Участник IATA TIDS, код 96258890.'
       }
     },
     servicesPage: {
@@ -315,7 +318,7 @@ export const translations = {
       faq: [
         {
           question: 'В каких странах вы организуете мероприятия?',
-          answer: 'La Royal Event работает в Египте и России. Офисы — в Каире, Шарм-эль-Шейхе и Москве. Также организуем MICE-проекты в других странах Ближнего Востока по запросу клиента.'
+          answer: 'У La Royal Event два офиса в Египте — в Каире и Шарм-эль-Шейхе. Мы работаем с российскими и международными заказчиками, а также организуем проекты в других странах по запросу клиента.'
         },
         {
           question: 'Какие форматы мероприятий вы организуете?',
@@ -430,7 +433,7 @@ export const translations = {
         message: 'Сообщение',
         submit: 'Отправить запрос'
       },
-      locations: 'Каир: Apartment 24, Building 11, Group 74, Phase 7, Madinaty, New Cairo\n\nШарм-эль-Шейх: 19090, Генина Сити молл, офис 3090'
+      locations: officeAddresses('ru')
     },
     accessibleSection: {
       header: "ROYAL EVENT",
@@ -677,10 +680,10 @@ export const translations = {
         },
         {
           id: 'bedouin-dinner',
-          client: 'VIP Bedouin Dinner',
+          client: 'VIP Bedouin Dinner for Four Seasons',
           people: 'VIP',
-          desc: 'VIP Bedouin Dinner at Four Seasons Hotel: design concept, entertainment program, technical support, and gift products.',
-          fullDesc: 'An exclusive project for VIP guests at the luxurious Four Seasons Hotel. We developed a unique design concept blending authentic Bedouin traditions with modern luxury. Our team provided full technical support for the event, created a captivating entertainment program, and prepared high-quality branded gift products. Every element of the dinner was meticulously planned to create an atmosphere of true oriental hospitality and status.',
+          desc: 'A project for Four Seasons: a VIP Bedouin dinner, design concept, entertainment, technical production and branded gifts.',
+          fullDesc: 'We organised a VIP Bedouin dinner for Four Seasons. The design brought together Bedouin traditions and contemporary styling. Our team provided technical production, entertainment and branded gifts, with the setting and details planned for Four Seasons guests.',
           image: '/bd-1.jpg',
           gallery: [
             '/bd-1.jpg', '/bd-2.jpg', '/bd-3.jpg', '/bd-4.jpg', '/bd-5.jpg', '/bd-6.jpg'
@@ -697,7 +700,7 @@ export const translations = {
       title: 'OUR TEAM',
       subtitle: 'Industry Leaders',
       ceos: [
-        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/about/ksenia-founder.webp' },
+        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/about/ksenia-founder-editorial-angle2-2026.webp' },
         { name: 'Ekaterina Gaiduk', role: 'CEO / Partner', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Our team consists of 40+ professional employees. Many of us are fluent in English and Arabic, ensuring flawless communication at an international level.',
@@ -732,13 +735,11 @@ export const translations = {
       ]
     },
     locations: {
-      title: 'GLOBAL PRESENCE',
-      subtitle: 'Our Locations',
+      title: 'TWO OFFICES IN EGYPT',
+      subtitle: 'Cairo and Sharm El Sheikh',
       items: [
         { name: 'Cairo', country: 'Egypt' },
         { name: 'Sharm El Sheikh', country: 'Egypt' },
-        { name: 'Moscow', country: 'Russia' },
-        { name: 'All of Russia', country: 'RF' }
       ]
     },
     philosophy: {
@@ -754,7 +755,7 @@ export const translations = {
       title: 'LA ROYAL EVENT',
       subtitle: 'Travel, weddings, events and production — four brands, one story',
       description: 'La Royal Event brings together travel, weddings, corporate events and production in Egypt. The story began with Ksenia Usacheva, photography and seaside ceremonies in 2012.',
-      history: 'Ksenia started on her own. Ekaterina Gaiduk joined the business in 2015: together, they expanded their production capabilities. In 2021, the company became an official partner of the Four Seasons hotel in Sharm El Sheikh.',
+      history: 'Ekaterina Gaiduk joined the business in 2015: together with Ksenia Usacheva, she expanded its production capabilities. The company became an official partner of the Four Seasons hotel in Sharm El Sheikh in 2021, and received IATA TIDS Numeric Code 96258890 in 2026.',
       mission: {
         title: 'OUR MISSION',
         desc: 'To create events that become legends. We strive to ensure that every event not only meets expectations but exceeds them, becoming a powerful tool for our clients\' business development.'
@@ -769,7 +770,7 @@ export const translations = {
       },
       seo: {
         title: 'Our Story and Team in Egypt',
-        description: 'From Ksenia Usacheva’s first seaside ceremonies in 2012 to four brands in Egypt: travel, weddings, corporate events and production.'
+        description: 'Discover La Royal Event: a story beginning in 2012, four specialist brands, international events and a team in Egypt. IATA TIDS Numeric Code 96258890.'
       }
     },
     servicesPage: {
@@ -790,7 +791,7 @@ export const translations = {
       faq: [
         {
           question: 'Which countries do you organize events in?',
-          answer: 'La Royal Event operates in Egypt and Russia. Our offices are in Cairo, Sharm El Sheikh and Moscow. We also handle MICE projects in other Middle Eastern countries on request.'
+          answer: 'La Royal Event has two offices in Egypt, in Cairo and Sharm El Sheikh. We work with Russian and international clients and organise projects in other countries on request.'
         },
         {
           question: 'What types of events do you organize?',
@@ -905,7 +906,7 @@ export const translations = {
         message: 'Message',
         submit: 'Submit Request'
       },
-      locations: 'Cairo: Apartment 24, Building 11, Group 74, Phase 7, Madinaty, New Cairo\n\nSharm El Sheikh: Genena City Mall, office 3090, 19090'
+      locations: officeAddresses('en')
     },
     accessibleSection: {
       header: "ROYAL EVENT",

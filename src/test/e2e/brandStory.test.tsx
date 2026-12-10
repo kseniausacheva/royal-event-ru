@@ -23,17 +23,23 @@ const renderStoryJourney = (path: string) => render(
 describe('Brand story visitor journey', () => {
   it('opens the founder story from the actual Russian home page', () => {
     renderStoryJourney('/ru');
+    expect(screen.getByText('96258890')).toBeInTheDocument();
+    expect(screen.getByText('Apartment 24, Building 11, Group 74, Phase 7, New Madinaty')).toBeInTheDocument();
+    expect(screen.getByText('New Cairo, 0000')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Прочитать нашу историю' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Всё началось с одного человека' })).toBeInTheDocument();
-    expect(screen.getByText('«Я начинала одна.»')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'От первых идей — к международным событиям' })).toBeInTheDocument();
+    expect(screen.getByText('Сила команды. Свобода идей. Масштаб возможностей.')).toBeInTheDocument();
+    expect(screen.queryByText('«Я начинала одна.»')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Следующая глава — уже вместе' })).toBeInTheDocument();
   });
 
   it('keeps the English brand journey localised and opens related websites safely', () => {
     renderStoryJourney('/en/about');
     const family = screen.getByRole('region', { name: 'Four brands. One story' });
+    expect(within(family).getAllByRole('img')).toHaveLength(4);
+    expect(screen.getByText('96258890')).toBeInTheDocument();
     const wedding = within(family).getByRole('link', { name: 'Royal Event Wedding Planner' });
-    expect(wedding).toHaveAttribute('href', 'https://wedding-in-sharm.com/');
+    expect(wedding).toHaveAttribute('href', 'https://www.wedding-in-sharm.com/');
     expect(wedding).toHaveAttribute('target', '_blank');
     expect(wedding).toHaveAttribute('rel', 'noopener noreferrer');
     expect(within(family).getByRole('link', { name: 'Royal Event Production' })).toHaveAttribute('href', 'https://podcast360studios.com/');

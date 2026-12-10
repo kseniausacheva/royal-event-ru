@@ -49,12 +49,12 @@ const Portfolio = () => {
                     <Play className="w-12 h-12 text-royal-pink/50" />
                   )}
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-3xl font-display font-bold uppercase mb-2">{project.client}</h3>
+                <div className="flex flex-col gap-4">
+                  <div className="min-w-0 flex-1">
+                    <h3 style={{ overflowWrap: 'anywhere' }} className="text-2xl lg:text-3xl font-display font-bold uppercase mb-2">{project.client}</h3>
                     <p className="text-white/40 leading-relaxed">{project.desc}</p>
                   </div>
-                  <span className="text-royal-pink font-bold text-sm uppercase tracking-widest">{project.people}</span>
+                  <span className="order-first self-start shrink-0 whitespace-nowrap hyphens-none rounded-full border border-royal-pink/25 bg-royal-pink/10 px-4 py-2 text-royal-pink font-bold text-sm tracking-wide">{project.people}</span>
                 </div>
               </motion.div>
             </Link>
