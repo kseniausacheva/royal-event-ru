@@ -4,7 +4,7 @@
 import { blogArticles } from './content/blog-articles.mjs';
 import { articleSlug } from './content/blog-slugs.mjs';
 import { eventVideosFor } from './content/event-videos';
-import { alfaBankEgyptCaseRu, alfaBankEgyptCaseEn } from './content/event-cases';
+import { alfaBankEgyptCaseRu, alfaBankEgyptCaseEn, topXpCaseRu, topXpCaseEn } from './content/event-cases';
 
 // Преобразуем общую структуру блог-статей в "плоский" формат, который ожидают компоненты
 // (id + поля выбранной локали + общий image).
@@ -95,6 +95,7 @@ export const translations = {
       title: 'НАШИ КЕЙСЫ',
       subtitle: 'Масштабные проекты',
       items: [
+        topXpCaseRu,
         alfaBankEgyptCaseRu,
         {
           id: 'carlsberg',
@@ -230,7 +231,7 @@ export const translations = {
     videos: {
       title: 'ПОЧУВСТВУЙТЕ МАСШТАБ',
       subtitle: 'Жизнь Royal Event',
-      instruction: 'Перетащите или нажмите, чтобы увидеть наши моменты',
+      instruction: 'Перетаскивайте, листайте стрелками или Shift + колесом мыши',
       videoLabel: 'Видео',
       featuredLabel: 'FEATURED',
       items: [
@@ -569,6 +570,7 @@ export const translations = {
       title: 'OUR CASES',
       subtitle: 'Large-scale Projects',
       items: [
+        topXpCaseEn,
         alfaBankEgyptCaseEn,
         {
           id: 'carlsberg',
@@ -704,7 +706,7 @@ export const translations = {
     videos: {
       title: 'FEEL THE SCALE',
       subtitle: 'Royal Event Life',
-      instruction: 'Drag or click to explore our moments',
+      instruction: 'Drag, use the arrows or Shift + scroll to explore',
       videoLabel: 'Video',
       featuredLabel: 'FEATURED',
       items: [

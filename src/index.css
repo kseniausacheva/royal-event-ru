@@ -69,6 +69,26 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
+/* The video reel remains natively scrollable on touchscreens and trackpads. */
+.horizontal-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5fd6 #ffffff14;
+  touch-action: auto;
+  user-select: none;
+}
+.horizontal-carousel::-webkit-scrollbar { height: 8px; }
+.horizontal-carousel::-webkit-scrollbar-track {
+  background: #ffffff14;
+  border-radius: 999px;
+}
+.horizontal-carousel::-webkit-scrollbar-thumb {
+  background: #8b5fd6;
+  border-radius: 999px;
+}
+.horizontal-carousel, .horizontal-carousel button { cursor: grab; }
+.horizontal-carousel[data-dragging='true'],
+.horizontal-carousel[data-dragging='true'] button { cursor: grabbing; }
+
 /* Пульс точек на карте. Раньше это делал framer-motion (repeat: Infinity) —
    пять вечных JS-анимаций держали главный поток; CSS-анимация transform
    выполняется на композиторе и не стоит ничего. */

@@ -197,19 +197,82 @@ export const alfaBankEgyptCaseEn: EventCase = {
   videos: alfaVideos,
 };
 
-/** Editorial working notes only: not a portfolio item or an active route. */
-export const topXpCaseDraft = {
-  status: 'draft',
-  readyForPublication: false,
-  client: 'TOP XP',
-  guests: 100,
-  confirmedFacts: {
-    ru: ['Конференц-поездка для бразильской инвестиционной компании.', '100 участников.'],
-    en: ['A conference trip for a Brazilian investment company.', '100 participants.'],
-  },
-  availableMedia: [
-    { url: `${mediaBase}/topxp-behind-the-scenes.mp4`, poster: `${mediaBase}/topxp-behind-the-scenes.jpg` },
-    { url: `${mediaBase}/topxp-gala-preparation.mp4`, poster: `${mediaBase}/topxp-gala-preparation.jpg` },
+const topXpPhotos = '/cases/top-xp';
+const topXpGallery = [
+  `${topXpPhotos}/venue.webp`,
+  `${topXpPhotos}/stage.webp`,
+  `${topXpPhotos}/branding.webp`,
+  `${topXpPhotos}/lounge.webp`,
+];
+const topXpVideos: NonNullable<EventCase['videos']> = [
+  'topxp-behind-the-scenes',
+  'topxp-gala-preparation',
+].map((name) => ({
+  url: `${mediaBase}/${name}.mp4`,
+  poster: `${mediaBase}/${name}.jpg`,
+  type: 'vertical',
+}));
+
+export const topXpCaseRu: EventCase = {
+  id: 'top-xp',
+  client: 'TOP XP — конференц-поездка в Египет',
+  people: '100 человек',
+  desc: 'Конференц-поездка для бразильской инвестиционной компании: 100 участников и гала-вечер у моря в чёрно-золотом оформлении.',
+  fullDesc: 'Для TOP XP мы организовали конференц-поездку в Египет на 100 участников из бразильской инвестиционной компании. Один из эпизодов проекта — гала-вечер у моря: открытая площадка, сценический свет, большие экраны и оформление в чёрно-золотой палитре.',
+  image: `${topXpPhotos}/venue.webp`,
+  seoTitle: 'TOP XP: конференц-поездка в Египет на 100 человек',
+  duration: '2026',
+  location: 'Египет',
+  sections: [
+    {
+      title: 'Задача',
+      paragraphs: ['Организовать конференц-поездку для 100 участников бразильской инвестиционной компании и создать выразительную площадку для гала-вечера TOP XP.'],
+    },
+    {
+      title: 'Пространство гала-вечера',
+      paragraphs: [
+        'Чёрные драпировки с золотой бахромой, люстры и круглые банкетные столы собрали пространство в единой палитре. Отдельные лаунж-зоны с мягкими диванами дополнили банкетную рассадку.',
+        'Сцена с LED-экраном, светом и звуком стала центром вечерней площадки. Брендированная инсталляция «TOP XP in Egypt 2026» связывала оформление с событием.',
+      ],
+    },
+    {
+      title: 'Событие в деталях',
+      paragraphs: ['На фотографиях — общий вид площадки, сцена, брендированная инсталляция и лаунж-зона. В видео показываем подготовку гала-вечера и работу за кулисами проекта.'],
+    },
   ],
-  awaiting: ['Final programme and dates', 'Photographs of the decor', 'Horizontal event film'],
+  gallery: topXpGallery,
+  galleryTitle: 'Гала-вечер TOP XP: площадка и оформление',
+  videos: topXpVideos,
+};
+
+export const topXpCaseEn: EventCase = {
+  id: 'top-xp',
+  client: 'TOP XP — Conference Trip to Egypt',
+  people: '100 guests',
+  desc: 'A conference trip for a Brazilian investment company: 100 guests and a seaside gala in black and gold.',
+  fullDesc: 'For TOP XP, we organised a conference trip to Egypt for 100 guests from a Brazilian investment company. One part of the project was a seaside gala: an outdoor venue, stage lighting, LED screens and a black-and-gold design.',
+  image: `${topXpPhotos}/venue.webp`,
+  seoTitle: 'TOP XP: Conference Trip to Egypt for 100 Guests',
+  duration: '2026',
+  location: 'Egypt',
+  sections: [
+    {
+      title: 'The brief',
+      paragraphs: ['Organise a conference trip for 100 guests from a Brazilian investment company and create a distinctive setting for the TOP XP gala.'],
+    },
+    {
+      title: 'The gala setting',
+      paragraphs: [
+        'Black drapes with gold fringe, chandeliers and round banquet tables brought the venue together in one palette. Separate lounge areas with soft sofas complemented the banquet seating.',
+        'A stage with an LED screen, lighting and sound formed the focal point of the evening venue. A branded “TOP XP in Egypt 2026” installation connected the design to the event.',
+      ],
+    },
+    {
+      title: 'A closer look',
+      paragraphs: ['The photographs show the venue, stage, branded installation and lounge area. The videos take you behind the scenes during preparations for the gala.'],
+    },
+  ],
+  gallery: topXpGallery,
+  galleryTitle: 'The TOP XP gala: venue and design',
+  videos: topXpVideos,
 };

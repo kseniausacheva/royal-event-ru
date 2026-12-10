@@ -24,6 +24,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 import { useLocalizedPath } from '../hooks/useLocalizedPath';
+import { useHorizontalCarousel } from '../hooks/useHorizontalCarousel';
 import SEO from '../components/SEO';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useLaRoyalContent } from '../content/useLaRoyalContent';
@@ -123,7 +124,7 @@ const Home = () => {
   const u = UI[language];
   const { programs, cruises, fleet, dahabiyas, dmc, privateAccess } = useLaRoyalContent();
   const lp = useLocalizedPath();
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const { carouselRef, carouselProps, scrollCarousel, isDragging } = useHorizontalCarousel();
   const heroRef = useRef(null);
   const productionRef = useRef(null);
   const philosophyRef = useRef(null);
@@ -136,49 +137,11 @@ const Home = () => {
   const heroY = useTransform(heroScroll, [0, 1], ["0%", "30%"]);
   const heroOpacity = useTransform(heroScroll, [0, 1], [1, 0]);
 
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    setStartX(e.pageX - (carouselRef.current?.offsetLeft || 0));
-    setScrollLeft(carouselRef.current?.scrollLeft || 0);
-  };
-
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    const x = e.pageX - (carouselRef.current?.offsetLeft || 0);
-    const walk = (x - startX) * 2;
-    if (carouselRef.current) {
-      carouselRef.current.scrollLeft = scrollLeft - walk;
-    }
-  };
-
   const [activeVideo, setActiveVideo] = useState<number | null>(null);
   const featuredVideo = t.videos.items[0];
   const activeVideoItem = t.videos.items.find((item) => item.id === activeVideo);
   const featuredIsLandscape = featuredVideo.orientation === 'landscape';
   const activeVideoIsLandscape = activeVideoItem?.orientation === 'landscape';
-
-  const scrollCarousel = (direction: 'left' | 'right') => {
-    if (carouselRef.current) {
-      const scrollAmount = 400;
-      carouselRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
     <div className="min-h-screen bg-royal-black text-white selection:bg-royal-pink selection:text-white font-manrope overflow-x-hidden">
@@ -566,35 +529,14 @@ const Home = () => {
       </section>
 
       {/* Video Carousel Section */}
-      <section className="py-40 px-6 bg-white/[0.02] overflow-hidden">
-        <div className="max-w-7xl mx-auto mb-20 flex justify-between items-end">
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 px-6 bg-white/[0.02] overflow-hidden">
+        <div className="max-w-7xl mx-auto mb-8">
           <SectionHeader title={t.videos.title} subtitle={t.videos.subtitle} />
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex gap-4 mb-16"
-          >
-            <button
-              onClick={() => scrollCarousel('left')}
-              aria-label={language === 'ru' ? 'Предыдущие видео' : 'Previous videos'}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-royal-pink hover:text-royal-black transition-all"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={() => scrollCarousel('right')}
-              aria-label={language === 'ru' ? 'Следующие видео' : 'Next videos'}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-royal-pink hover:text-royal-black transition-all"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </motion.div>
         </div>
         
-        <div className="relative py-20">
+        <div className="relative">
           {/* Featured Hero Video */}
-          <div className="max-w-7xl mx-auto flex justify-center mb-32 px-6">
+          <div className="max-w-7xl mx-auto flex justify-center mb-16 sm:mb-20 px-6">
             <motion.button
               type="button"
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
@@ -651,8 +593,13 @@ const Home = () => {
           <div className="relative">
             <div 
               ref={carouselRef}
-              className="flex overflow-x-auto gap-8 px-6 pb-12 scrollbar-hide snap-x snap-mandatory"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              {...carouselProps}
+              role="region"
+              tabIndex={0}
+              aria-label={language === 'ru' ? 'Видео мероприятий' : 'Event videos'}
+              aria-describedby="home-video-carousel-instructions"
+              data-dragging={isDragging}
+              className="horizontal-carousel flex overflow-x-auto gap-8 px-6 pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
             >
               {t.videos.items.slice(1).map((item, index) => (
                 <motion.button
@@ -662,7 +609,7 @@ const Home = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
-                  className="flex-shrink-0 w-[240px] sm:w-[280px] aspect-[9/16] rounded-[32px] overflow-hidden border border-white/10 bg-royal-black relative group snap-center cursor-pointer text-left hover:border-royal-pink/50 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
+                  className="flex-shrink-0 w-[240px] sm:w-[280px] aspect-[9/16] rounded-[32px] overflow-hidden border border-white/10 bg-royal-black relative group cursor-pointer text-left hover:border-royal-pink/50 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
                   onClick={() => setActiveVideo(item.id)}
                   aria-label={`${language === 'ru' ? 'Смотреть видео' : 'Play video'}: ${item.label}`}
                   aria-haspopup="dialog"
@@ -701,6 +648,29 @@ const Home = () => {
                   </span>
                 </motion.button>
               ))}
+            </div>
+            <div className="max-w-7xl mx-auto mt-5 px-6 flex flex-wrap items-center justify-between gap-4">
+              <p id="home-video-carousel-instructions" className="text-xs sm:text-sm text-white/60 leading-relaxed">
+                {t.videos.instruction}
+              </p>
+              <div className="flex gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('left')}
+                  aria-label={language === 'ru' ? 'Предыдущие видео' : 'Previous videos'}
+                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-royal-pink hover:text-royal-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('right')}
+                  aria-label={language === 'ru' ? 'Следующие видео' : 'Next videos'}
+                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-royal-pink hover:text-royal-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-pink"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </div>
             </div>
           </div>
           
@@ -751,17 +721,6 @@ const Home = () => {
             )}
           </AnimatePresence>
           
-          {/* Instructions */}
-          <div className="max-w-7xl mx-auto mt-24 px-6 text-center">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-[10px] font-bold uppercase tracking-[0.5em] text-white/20"
-            >
-              {t.videos.instruction}
-            </motion.div>
-          </div>
         </div>
       </section>
 

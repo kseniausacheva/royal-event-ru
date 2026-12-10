@@ -84,6 +84,18 @@ const STATIC_ENTRIES = [
 
   // Кейсы портфолио (статика — их немного, добавляем вручную)
   {
+    loc: '/ru/portfolio/top-xp',
+    changefreq: 'monthly',
+    priority: '0.7',
+    hreflang: true,
+    images: [
+      { loc: '/cases/top-xp/venue.webp', title: 'TOP XP — конференц-поездка в Египет на 100 участников' },
+      { loc: '/cases/top-xp/stage.webp', title: 'TOP XP — сцена, свет и LED-экран гала-вечера' },
+      { loc: '/cases/top-xp/branding.webp', title: 'TOP XP in Egypt 2026 — брендированная инсталляция' },
+      { loc: '/cases/top-xp/lounge.webp', title: 'TOP XP — лаунж-зона в чёрно-золотом оформлении' },
+    ],
+  },
+  {
     loc: '/ru/portfolio/alfa-bank-egypt',
     changefreq: 'monthly',
     priority: '0.7',
