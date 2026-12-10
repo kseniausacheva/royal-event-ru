@@ -125,8 +125,12 @@ async function loadImage(page, handle) {
 
 async function capture(page, name, handle = null) {
   const filename = `${name}.png`;
+  let captureStyle;
   try {
     if (handle) {
+      // Element screenshots can extend beyond the viewport. Keep the fixed
+      // site nav from being composited through the middle of that long image.
+      captureStyle = await page.addStyleTag({ content: 'nav.fixed { visibility: hidden !important; }' });
       await handle.screenshot({ path: path.join(ARTIFACTS, filename), captureBeyondViewport: true });
     } else {
       await page.screenshot({ path: path.join(ARTIFACTS, filename), fullPage: false });
@@ -134,6 +138,8 @@ async function capture(page, name, handle = null) {
     report.screenshots.push(filename);
   } catch (error) {
     check(`screenshot:${name}`, false, { error: error.message });
+  } finally {
+    if (captureStyle) await captureStyle.evaluate(el => el.remove());
   }
 }
 
@@ -337,6 +343,7 @@ async function contact(page, view, language = 'ru') {
   const cairo = cairoHandle.asElement();
   if (cairo) await cairo.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await settle(page);
+  await paint(page, cairo);
   await noHorizontalOverflow(page, label);
   if (view.name === 'mobile' && language === 'ru') await capture(page, 'contact-cairo-mobile');
   await cairoHandle.dispose();
@@ -372,6 +379,10 @@ try {
     const context = await browser.createBrowserContext();
     try {
       const page = await context.newPage();
+      // This is an isolated local CI origin; consent UI is outside this review.
+      await page.evaluateOnNewDocument(() => {
+        if (location.hostname === '127.0.0.1') localStorage.setItem('cookie-consent', 'true');
+      });
       await page.setViewport({ width: view.width, height: view.height, deviceScaleFactor: 1, isMobile: view.width < 600, hasTouch: view.width < 600 });
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.setBypassServiceWorker(true);
