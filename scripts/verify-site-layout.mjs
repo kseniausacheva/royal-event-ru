@@ -22,11 +22,15 @@ const BRANDS = [
   ['Royal Event Production', '/brands/podcast360-normalized.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
-const PORTRAIT = '/about/ksenia-modest-longhair-portrait.webp';
-const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-angle2-2026.webp'];
+const PORTRAIT = '/about/ksenia-modest-longhair-portrait-v4.webp';
+const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-2026.webp', '/about/ksenia-founder-editorial-angle2-2026.webp', '/about/ksenia-modest-longhair-portrait.webp', '/about/ksenia-modest-longhair-portrait-v2.webp', '/about/ksenia-modest-longhair-portrait-v3.webp'];
 const ARCHIVED_CEREMONY = '/about/royal-event-first-ceremony.webp';
 const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
 const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
+const PARTNERSHIP_PORTRAITS = [
+  { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-partnership-portrait.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
+  { name: 'partnership', selector: 'figure[data-story-partnership-portrait]', src: '/about/ksenia-ekaterina-partnership.webp', aspect: 3 / 2, screenshot: 'about-partnership-portrait-desktop' },
+];
 const report = {
   startedAt: new Date().toISOString(),
   sourceSha: process.env.GITHUB_SHA ?? null,
@@ -416,6 +420,59 @@ async function home(page, view) {
   await realCeo(page, label);
 }
 
+async function partnershipPortraits(page, view, label) {
+  for (const expected of PARTNERSHIP_PORTRAITS) {
+    const figure = await page.$(`article#story-chapter-3 ${expected.selector}`);
+    const image = figure ? await figure.$(`img[src="${expected.src}"]`) : null;
+    await loadImage(page, image);
+    const measured = figure ? await figure.evaluate((fig, expected) => {
+      const chapter = fig.closest('article');
+      const image = [...fig.querySelectorAll('img')].find(img => new URL(img.currentSrc || img.src).pathname === expected.src);
+      const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+      const figureBox = rect(fig), chapterBox = rect(chapter), heading = chapter.querySelector('h2');
+      const headingBox = heading ? rect(heading) : null;
+      const textParagraphs = [...chapter.querySelectorAll('p')].filter(p => !p.closest('figure'));
+      const lastParagraphBottom = textParagraphs.length ? Math.max(...textParagraphs.map(p => rect(p).bottom)) : null;
+      const caption = fig.querySelector('figcaption')?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+      if (!image) return { exists: false, chapterId: chapter.id, caption };
+      const imageBox = rect(image), clippedBy = [];
+      const inside = (inner, outer) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1
+        && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+      for (let p = image.parentElement; p; p = p.parentElement) {
+        const s = getComputedStyle(p), box = p.getBoundingClientRect();
+        if ((/(hidden|clip|auto|scroll)/.test(s.overflowX) && (imageBox.left < box.left - 1 || imageBox.right > box.right + 1))
+          || (/(hidden|clip|auto|scroll)/.test(s.overflowY) && (imageBox.top < box.top - 1 || imageBox.bottom > box.bottom + 1))) clippedBy.push(p.tagName);
+        if (p === chapter) break;
+      }
+      const center = box => (box.left + box.right) / 2;
+      return {
+        exists: true, chapterId: chapter.id, src: new URL(image.currentSrc || image.src).pathname,
+        naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight, imageBox, figureBox, chapterBox,
+        renderedAspect: imageBox.width / imageBox.height, expectedAspect: expected.aspect,
+        clippedBy, insideFigure: inside(imageBox, figureBox), insideChapter: inside(figureBox, chapterBox),
+        withinViewportX: figureBox.left >= -1 && figureBox.right <= innerWidth + 1,
+        belowHeading: Boolean(headingBox && figureBox.top >= headingBox.bottom - 1),
+        afterStoryParagraphs: lastParagraphBottom !== null && figureBox.top >= lastParagraphBottom - 1,
+        onExpectedDesktopSide: innerWidth < 1024 || (expected.name === 'partner'
+          ? center(figureBox) < center(chapterBox) : center(figureBox) > center(chapterBox)),
+        caption, captionReferences2015: /2015/.test(caption),
+        captionClaimsPhotoDate: /(?:фото|снимок|кадр|портрет)\s*(?:от|в|за|:)?\s*2015|(?:photo(?:graph)?|portrait|image)\s*(?:taken\s*)?(?:in|from|of)?\s*2015/i.test(caption),
+      };
+    }, expected) : null;
+    check(`${label}:chapter3-${expected.name}-asset`, measured?.exists && measured.chapterId === 'story-chapter-3'
+      && measured.src === expected.src && measured.naturalWidth > 0 && measured.naturalHeight > 0, { portrait: measured });
+    check(`${label}:chapter3-${expected.name}-layout`, measured?.exists
+      && Math.abs(measured.renderedAspect - expected.aspect) <= expected.aspect * 0.025
+      && measured.imageBox.width > 0 && measured.imageBox.height > 0
+      && measured.insideFigure && measured.insideChapter && measured.withinViewportX && measured.clippedBy.length === 0
+      && measured.onExpectedDesktopSide && (expected.name === 'partner'
+        ? measured.figureBox.width <= 322 && measured.belowHeading : measured.afterStoryParagraphs), { portrait: measured });
+    check(`${label}:chapter3-${expected.name}-caption-role`, measured?.captionReferences2015
+      && !measured.captionClaimsPhotoDate, { caption: measured?.caption });
+    if (view.name === 'desktop') await capture(page, expected.screenshot, figure);
+  }
+}
+
 async function about(page, view) {
   const label = `${view.name}:about`;
   await navigate(page, '/ru/about/', label);
@@ -447,6 +504,7 @@ async function about(page, view) {
   }, ARCHIVED_CEREMONY);
   check(`${label}:opening-chapter-without-archived-photo`, firstChapter.exists && firstChapter.firstChapter
     && firstChapter.heading && firstChapter.hasStoryText && firstChapter.archivedPhotoReferences.length === 0, firstChapter);
+  await partnershipPortraits(page, view, label);
   await realCeo(page, label);
   await tidsAppearance(page, label);
 
@@ -645,7 +703,7 @@ try {
       } else {
         await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`]);
         await scenario(`${view.name}:about`, () => about(page, view), page,
-          view.name === 'desktop' ? ['about-portrait-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
+          view.name === 'desktop' ? ['about-portrait-desktop', ...PARTNERSHIP_PORTRAITS.map(item => item.screenshot), 'about-brands-desktop'] : ['about-brands-mobile']);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
         await scenario(`${view.name}:contact:ru`, () => contact(page, view), page,
           view.name === 'mobile' ? ['contact-cairo-mobile', 'footer-credentials-mobile'] : []);
@@ -656,7 +714,7 @@ try {
   check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
   const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
   check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
-  check('artifacts:nine-screenshots', report.screenshots.length === 9, { screenshots: report.screenshots });
+  check('artifacts:eleven-screenshots', report.screenshots.length === 11, { screenshots: report.screenshots });
 } catch (error) {
   check('runner:fatal', false, { error: error.stack ?? error.message });
 } finally {

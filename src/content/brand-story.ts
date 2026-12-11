@@ -19,6 +19,8 @@ interface BrandStory {
   manifesto: string;
   founderName: string;
   founderRole: string;
+  partnerPortraitCaption: string;
+  partnershipPortraitCaption: string;
   chapters: Array<{ title: string; paragraphs: string[] }>;
   timelineTitle: string;
   timeline: Array<{ year: string; title: string; description: string }>;
@@ -59,6 +61,8 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     manifesto: 'Сила команды. Свобода идей. Масштаб возможностей.',
     founderName: 'Ксения Усачёва',
     founderRole: 'Основатель La Royal Event',
+    partnerPortraitCaption: 'Екатерина Гайдук — партнёр La Royal Event с 2015 года.',
+    partnershipPortraitCaption: 'Ксения Усачёва и Екатерина Гайдук — партнёрство, начавшееся в 2015 году.',
     chapters: [
       {
         title: 'Камера, море и первые истории',
@@ -142,6 +146,8 @@ export const brandStory: Record<BrandLocale, BrandStory> = {
     manifesto: 'Creative vision. A strong team. International reach.',
     founderName: 'Ksenia Usacheva',
     founderRole: 'Founder of La Royal Event',
+    partnerPortraitCaption: 'Ekaterina Gaiduk — La Royal Event partner since 2015.',
+    partnershipPortraitCaption: 'Ksenia Usacheva and Ekaterina Gaiduk — a partnership that began in 2015.',
     chapters: [
       {
         title: 'A camera, the sea and the first stories',
