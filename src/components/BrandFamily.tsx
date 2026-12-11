@@ -84,17 +84,17 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <div data-brand-logo={brand.id} className="mb-7 flex h-32 shrink-0 items-center justify-start bg-transparent">
-                  <div data-logo-field className="flex h-32 w-36 shrink-0 items-center justify-center">
+                <div data-brand-logo={brand.id} className="mb-6 flex h-24 shrink-0 items-center justify-start bg-transparent">
+                  <div data-logo-field className="flex h-24 w-[108px] shrink-0 items-center justify-center">
                     <img
                       data-logo-artwork={brand.id}
                       src={brand.logo}
                       alt={brand.logoAlt}
                       loading="lazy"
                       decoding="async"
-                      width={144}
-                      height={128}
-                      className="h-32 w-36 shrink-0 object-contain"
+                      width={108}
+                      height={96}
+                      className="h-24 w-[108px] shrink-0 object-contain"
                     />
                   </div>
                 </div>

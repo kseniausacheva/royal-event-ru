@@ -11,9 +11,6 @@ const About = () => {
   const { t, language } = useLanguage();
   const lp = useLocalizedPath();
   const story = brandStory[language];
-  const earlyCeremonyCaption = language === 'ru'
-    ? 'Одна из первых церемоний у Красного моря'
-    : 'One of the first ceremonies by the Red Sea';
   const projects = ['top-xp', 'alfa-bank-egypt', 'carlsberg'].flatMap((id) => {
     const project = t.cases.items.find((item) => item.id === id);
     return project ? [project] : [];
@@ -21,7 +18,7 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-royal-black text-white pt-28 sm:pt-36">
-      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-real-business-portrait.webp" />
+      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-modest-longhair-portrait.webp" />
       <section id="history" className="scroll-mt-28 px-6 pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
@@ -31,7 +28,7 @@ const About = () => {
             <p className="mt-10 sm:mt-12 border-l-2 border-[#8683D0] pl-6 sm:pl-8 font-serif italic text-2xl sm:text-3xl leading-snug text-[#E3A8EA]">{story.manifesto}</p>
           </div>
           <figure className="lg:col-span-5 max-w-lg w-full mx-auto">
-            <img src="/about/ksenia-real-business-portrait.webp" alt={`${story.founderName} — ${story.founderRole}`} width={714} height={1280} decoding="async" className="w-full aspect-[4/5] object-cover object-center rounded-[28px] sm:rounded-[40px] border border-white/10" />
+            <img src="/about/ksenia-modest-longhair-portrait.webp" alt={`${story.founderName} — ${story.founderRole}`} width={1122} height={1402} decoding="async" className="w-full aspect-[4/5] object-cover object-center rounded-[28px] sm:rounded-[40px] border border-white/10" />
             <figcaption className="mt-4 text-sm text-white/60"><span className="block text-white font-semibold">{story.founderName}</span>{story.founderRole}</figcaption>
           </figure>
         </div>
@@ -57,12 +54,6 @@ const About = () => {
               </div>
               <div className="space-y-5 text-base sm:text-lg leading-8 text-white/70">
                 {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {index === 0 && (
-                  <figure className="pt-3">
-                    <img src="/about/royal-event-first-ceremony.webp" alt={earlyCeremonyCaption} width={1280} height={719} loading="lazy" decoding="async" className="w-full h-auto rounded-[24px] border border-white/10" />
-                    <figcaption className="mt-3 text-sm leading-relaxed text-white/55">{earlyCeremonyCaption}</figcaption>
-                  </figure>
-                )}
               </div>
             </article>
           ))}

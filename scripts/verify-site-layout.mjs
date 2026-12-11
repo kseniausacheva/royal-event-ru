@@ -22,8 +22,9 @@ const BRANDS = [
   ['Royal Event Production', '/brands/podcast360-normalized.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
-const PORTRAIT = '/about/ksenia-real-business-portrait.webp';
-const FIRST_CEREMONY = '/about/royal-event-first-ceremony.webp';
+const PORTRAIT = '/about/ksenia-modest-longhair-portrait.webp';
+const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-angle2-2026.webp'];
+const ARCHIVED_CEREMONY = '/about/royal-event-first-ceremony.webp';
 const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
 const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
 const report = {
@@ -220,11 +221,11 @@ async function brandArtworkGeometry(section, label) {
   }));
   check(`${label}:four-measured-artworks`, artworks.length === 4 && artworks.every(item => !item.error && item.visible), { artworks });
   check(`${label}:logo-fields-and-rows`, artworks.length === 4 && artworks.every(item => item.field && item.row
-    && Math.abs(item.field.width - 144) <= 1.5 && Math.abs(item.field.height - 128) <= 1.5
-    && Math.abs(item.row.height - 128) <= 1.5), { artworks });
+    && Math.abs(item.field.width - 108) <= 1.5 && Math.abs(item.field.height - 96) <= 1.5
+    && Math.abs(item.row.height - 96) <= 1.5), { artworks });
   const heights = artworks.filter(item => item.visible).map(item => item.visible.height);
-  check(`${label}:equal-visible-artwork-height`, heights.length === 4 && heights.every(height => Math.abs(height - 112) <= 3)
-    && Math.max(...heights) - Math.min(...heights) <= 3, { expectedHeight: 112, tolerance: 3, heights, artworks });
+  check(`${label}:equal-visible-artwork-height`, heights.length === 4 && heights.every(height => Math.abs(height - 84) <= 3)
+    && Math.max(...heights) - Math.min(...heights) <= 3, { expectedHeight: 84, tolerance: 3, heights, artworks });
   check(`${label}:artwork-proportions-and-clipping`, artworks.length === 4 && artworks.every(item => item.proportionsPreserved && item.unclipped), { artworks });
   const circles = artworks.filter(item => item.circle);
   check(`${label}:lime-and-purple-circles`, circles.length === 2 && circles.every(item => item.circle.fillFraction >= 0.2
@@ -247,14 +248,19 @@ async function realCeo(page, label) {
     && measured.naturalHeight > 0 && measured.width > 0 && /Ксения|Ksenia/i.test(measured.heading ?? ''), { image: measured });
 }
 
-async function noSyntheticPortrait(page, label) {
-  const rejected = await page.evaluate(() => {
-    const synthetic = /(?:^|\/)ksenia-[^/?#]*(?:editorial|generated|synthetic|angle\d)[^/?#]*\.(?:webp|png|jpe?g)(?:[?#]|$)/i;
+async function noRejectedPortrait(page, label) {
+  const rejected = await page.evaluate(({ selected, rejectedPaths }) => {
+    // The selected long-hair portrait is explicitly user-approved generated
+    // artwork. Reject the previous declined editorial variants, not AI in general.
     return [...document.querySelectorAll('img, source, meta[property="og:image"], meta[name="twitter:image"]')]
-      .flatMap(el => [el.getAttribute('src'), el.getAttribute('srcset'), el.getAttribute('content')])
-      .filter(value => value && synthetic.test(value));
-  });
-  check(`${label}:no-synthetic-portrait`, rejected.length === 0, { rejected });
+      .flatMap(el => [el.getAttribute('src'), el.getAttribute('content'),
+        ...(el.getAttribute('srcset') ?? '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])])
+      .filter(Boolean)
+      .map(value => { try { return new URL(value, location.href).pathname; } catch { return value; } })
+      .filter(value => value !== selected && (rejectedPaths.includes(value)
+        || /^\/about\/ksenia-founder-editorial(?:-|\.)/i.test(value)));
+  }, { selected: PORTRAIT, rejectedPaths: REJECTED_PORTRAITS });
+  check(`${label}:no-rejected-portrait`, rejected.length === 0, { selectedPortrait: PORTRAIT, rejected });
 }
 
 async function tidsAppearance(page, label) {
@@ -405,7 +411,7 @@ async function home(page, view) {
     && measured.badgeWithinViewport && measured.codeInsideBadge && measured.unobscured && measured.imageLoaded, measured);
   await noHorizontalOverflow(page, label);
   await capture(page, `home-hero-${view.name}`);
-  await noSyntheticPortrait(page, label);
+  await noRejectedPortrait(page, label);
   await tidsAppearance(page, label);
   await realCeo(page, label);
 }
@@ -428,20 +434,19 @@ async function about(page, view) {
     && portraitState.portrait.width > 0 && !portraitState.oldTeamImage && portraitState.bannedPhrases.length === 0, portraitState);
   if (view.name === 'desktop') await capture(page, 'about-portrait-desktop', portrait);
 
-  await noSyntheticPortrait(page, label);
-  const ceremony = await page.$(`article#story-chapter-1 img[src="${FIRST_CEREMONY}"]`);
-  await loadImage(page, ceremony);
-  const ceremonyState = ceremony ? await ceremony.evaluate(img => {
-    const chapter = img.closest('article'), section = chapter.closest('section');
-    return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
-      naturalHeight: img.naturalHeight, width: img.getBoundingClientRect().width,
-      chapterId: chapter.id, firstChapter: [...section.querySelectorAll('article')][0] === chapter,
-      heading: chapter.querySelector('h2')?.textContent.trim() };
-  }) : null;
-  check(`${label}:real-first-ceremony-in-opening-chapter`, ceremonyState?.src === FIRST_CEREMONY
-    && ceremonyState.naturalWidth > 0 && ceremonyState.naturalHeight > 0 && ceremonyState.width > 0
-    && ceremonyState.chapterId === 'story-chapter-1' && ceremonyState.firstChapter, { image: ceremonyState });
-  if (view.name === 'desktop') await capture(page, 'about-first-ceremony-desktop', ceremony);
+  await noRejectedPortrait(page, label);
+  const firstChapter = await page.evaluate(archived => {
+    const chapter = document.querySelector('article#story-chapter-1');
+    const references = [...document.querySelectorAll('[src], [srcset], meta[property="og:image"], meta[name="twitter:image"]')]
+      .flatMap(el => [el.getAttribute('src'), el.getAttribute('srcset'), el.getAttribute('content')])
+      .filter(value => value?.includes(archived));
+    return { exists: Boolean(chapter), heading: chapter?.querySelector('h2')?.textContent.trim(),
+      hasStoryText: Boolean(chapter?.querySelector('p')?.textContent.trim()),
+      firstChapter: Boolean(chapter && [...chapter.closest('section').querySelectorAll('article')][0] === chapter),
+      archivedPhotoReferences: references };
+  }, ARCHIVED_CEREMONY);
+  check(`${label}:opening-chapter-without-archived-photo`, firstChapter.exists && firstChapter.firstChapter
+    && firstChapter.heading && firstChapter.hasStoryText && firstChapter.archivedPhotoReferences.length === 0, firstChapter);
   await realCeo(page, label);
   await tidsAppearance(page, label);
 
@@ -640,7 +645,7 @@ try {
       } else {
         await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`]);
         await scenario(`${view.name}:about`, () => about(page, view), page,
-          view.name === 'desktop' ? ['about-portrait-desktop', 'about-first-ceremony-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
+          view.name === 'desktop' ? ['about-portrait-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
         await scenario(`${view.name}:contact:ru`, () => contact(page, view), page,
           view.name === 'mobile' ? ['contact-cairo-mobile', 'footer-credentials-mobile'] : []);
@@ -651,7 +656,7 @@ try {
   check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
   const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
   check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
-  check('artifacts:ten-screenshots', report.screenshots.length === 10, { screenshots: report.screenshots });
+  check('artifacts:nine-screenshots', report.screenshots.length === 9, { screenshots: report.screenshots });
 } catch (error) {
   check('runner:fatal', false, { error: error.stack ?? error.message });
 } finally {
