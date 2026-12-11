@@ -76,7 +76,6 @@ const STATIC_ENTRIES = [
       { loc: '/about/ksenia-navy-original-restored.webp', title: 'Ксения Усачёва — основатель La Royal Event' },
       { loc: '/about/ekaterina-editorial-portrait-20261211.webp', title: 'Екатерина Гайдук — партнёр La Royal Event с 2015 года' },
       { loc: '/about/ksenia-ekaterina-real-partnership.webp', title: 'Ксения Усачёва и Екатерина Гайдук — партнёрство с 2015 года' },
-      { loc: '/about/royal-event-team-stage-20261211.webp', title: 'Постановочный командный портрет La Royal Event перед сценой' },
       { loc: '/about/ksenia-ceo-cream-longhair-20261211.webp', title: 'Ксения Усачёва — CEO La Royal Event' },
       { loc: '/ekaterina-gaiduk.jpg', title: 'Екатерина Гайдук — CEO и партнёр La Royal Event' },
       { loc: '/team-full-2.jpg', title: 'Команда La Royal Event в работе на мероприятии' },

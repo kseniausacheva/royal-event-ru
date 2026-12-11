@@ -117,10 +117,6 @@ const About = () => {
         <div className="max-w-6xl mx-auto">
           <h2 id="story-team-title" className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-5">{story.teamTitle}</h2>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-white/65 mb-10">{story.teamLead}</p>
-          <figure data-story-team-stage className="mb-12 sm:mb-16">
-            <img src="/about/royal-event-team-stage-20261211.webp" alt={story.teamStageCaption} width={1672} height={941} loading="lazy" decoding="async" className="w-full aspect-video object-contain rounded-[24px] sm:rounded-[32px] border border-white/10" />
-            <figcaption className="mt-4 text-sm leading-6 text-white/55">{story.teamStageCaption}</figcaption>
-          </figure>
           <div className="grid sm:grid-cols-2 gap-8 sm:gap-12">
             {t.team.ceos.map((ceo) => (
               <article key={ceo.name}>

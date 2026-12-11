@@ -28,7 +28,7 @@ const ARCHIVED_CEREMONY = '/about/royal-event-first-ceremony.webp';
 const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
 const SELECTED_CEO = '/about/ksenia-ceo-cream-longhair-20261211.webp';
 const ORIGINAL_PARTNER = '/ekaterina-gaiduk.jpg';
-const TEAM_STAGE = '/about/royal-event-team-stage-20261211.webp';
+const REJECTED_TEAM_IMAGES = ['/about/royal-event-team-stage-20261211.webp', '/about/royal-event-team-led-screen-v2.webp'];
 const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
 const PARTNERSHIP_PORTRAITS = [
   { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-editorial-portrait-20261211.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
@@ -304,6 +304,18 @@ async function noRejectedPortrait(page, label) {
   check(`${label}:no-rejected-portrait`, rejected.length === 0, { selectedPortrait: PORTRAIT, rejected });
 }
 
+async function noStagedTeam(page, label) {
+  const measured = await page.evaluate(paths => {
+    const references = [...document.querySelectorAll('img, source, meta[property="og:image"], meta[name="twitter:image"]')]
+      .flatMap(el => [el.getAttribute('src'), el.getAttribute('content'),
+        ...(el.getAttribute('srcset') ?? '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])])
+      .filter(Boolean)
+      .filter(value => paths.some(path => value.includes(path)));
+    return { figureCount: document.querySelectorAll('figure[data-story-team-stage]').length, references };
+  }, REJECTED_TEAM_IMAGES);
+  check(`${label}:no-staged-team-figure-or-image`, measured.figureCount === 0 && measured.references.length === 0, measured);
+}
+
 async function tidsAppearance(page, label) {
   const badges = await page.$$('[data-iata-tids]');
   const measured = [];
@@ -453,6 +465,7 @@ async function home(page, view) {
   await noHorizontalOverflow(page, label);
   await capture(page, `home-hero-${view.name}`);
   await noRejectedPortrait(page, label);
+  await noStagedTeam(page, label);
   await tidsAppearance(page, label);
   await selectedTeamPortraits(page, label, 3 / 4, `home-ceo-section-${view.name}`);
 }
@@ -510,45 +523,6 @@ async function partnershipPortraits(page, view, label) {
   }
 }
 
-async function stagedTeamPortrait(page, view, label) {
-  const figure = await page.$('section[aria-labelledby="story-team-title"] figure[data-story-team-stage]');
-  const image = figure ? await figure.$(`img[src="${TEAM_STAGE}"]`) : null;
-  await loadImage(page, image);
-  const measured = figure ? await figure.evaluate((fig, expected) => {
-    const section = fig.closest('section'), heading = section.querySelector('#story-team-title');
-    const image = fig.querySelector('img'), ceo = section.querySelector(`img[src="${expected.ceo}"]`);
-    const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
-    const figureBox = rect(fig), imageBox = image ? rect(image) : null, clippedBy = [];
-    if (image) for (let parent = image.parentElement; parent; parent = parent.parentElement) {
-      const style = getComputedStyle(parent), box = rect(parent);
-      if ((/(hidden|clip|auto|scroll)/.test(style.overflowX) && (imageBox.left < box.left - 1 || imageBox.right > box.right + 1))
-        || (/(hidden|clip|auto|scroll)/.test(style.overflowY) && (imageBox.top < box.top - 1 || imageBox.bottom > box.bottom + 1))) clippedBy.push(parent.tagName);
-      if (parent === section) break;
-    }
-    const naturalAspect = image?.naturalWidth / image?.naturalHeight;
-    const renderedAspect = imageBox ? imageBox.width / imageBox.height : null;
-    return { src: image ? new URL(image.currentSrc || image.src).pathname : null,
-      naturalWidth: image?.naturalWidth, naturalHeight: image?.naturalHeight, naturalAspect, renderedAspect,
-      objectFit: image ? getComputedStyle(image).objectFit : null, imageBox, figureBox, clippedBy,
-      withinViewportX: figureBox.left >= -1 && figureBox.right <= innerWidth + 1,
-      insideFigure: Boolean(imageBox && imageBox.left >= figureBox.left - 1 && imageBox.right <= figureBox.right + 1
-        && imageBox.top >= figureBox.top - 1 && imageBox.bottom <= figureBox.bottom + 1),
-      belowHeading: Boolean(heading && figureBox.top >= rect(heading).bottom - 1),
-      beforeCeoCards: Boolean(ceo && figureBox.bottom <= rect(ceo).top + 1
-        && (fig.compareDocumentPosition(ceo) & Node.DOCUMENT_POSITION_FOLLOWING)),
-      caption: fig.querySelector('figcaption')?.textContent.replace(/\s+/g, ' ').trim() ?? '' };
-  }, { ceo: SELECTED_CEO }) : null;
-  check(`${label}:staged-team-asset`, measured?.src === TEAM_STAGE && measured.naturalWidth > 0 && measured.naturalHeight > 0, { team: measured });
-  check(`${label}:staged-team-full-image-layout`, measured?.imageBox?.width > 0 && measured.imageBox.height > 0
-    && Math.abs(measured.naturalAspect - 16 / 9) <= 16 / 9 * 0.025
-    && Math.abs(measured.renderedAspect - 16 / 9) <= 16 / 9 * 0.025
-    && Math.abs(measured.renderedAspect - measured.naturalAspect) <= measured.naturalAspect * 0.005
-    && measured.insideFigure && measured.withinViewportX && measured.clippedBy.length === 0
-    && measured.belowHeading && measured.beforeCeoCards, { expectedAspect: 16 / 9, team: measured });
-  check(`${label}:staged-team-caption`, ['Постановочный командный портрет La Royal Event', 'Staged La Royal Event team portrait'].includes(measured?.caption), { caption: measured?.caption });
-  await capture(page, `about-team-stage-${view.name}`, figure);
-}
-
 async function about(page, view) {
   const label = `${view.name}:about`;
   await navigate(page, '/ru/about/', label);
@@ -568,6 +542,7 @@ async function about(page, view) {
   if (view.name === 'desktop') await capture(page, 'about-portrait-desktop', portrait);
 
   await noRejectedPortrait(page, label);
+  await noStagedTeam(page, label);
   const firstChapter = await page.evaluate(archived => {
     const chapter = document.querySelector('article#story-chapter-1');
     const references = [...document.querySelectorAll('[src], [srcset], meta[property="og:image"], meta[name="twitter:image"]')]
@@ -581,7 +556,6 @@ async function about(page, view) {
   check(`${label}:opening-chapter-without-archived-photo`, firstChapter.exists && firstChapter.firstChapter
     && firstChapter.heading && firstChapter.hasStoryText && firstChapter.archivedPhotoReferences.length === 0, firstChapter);
   await partnershipPortraits(page, view, label);
-  await stagedTeamPortrait(page, view, label);
   await selectedTeamPortraits(page, label, 4 / 5);
   await tidsAppearance(page, label);
 
@@ -780,7 +754,7 @@ try {
       } else {
         await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`, `home-ceo-section-${view.name}`]);
         await scenario(`${view.name}:about`, () => about(page, view), page,
-          view.name === 'desktop' ? ['about-portrait-desktop', ...PARTNERSHIP_PORTRAITS.map(item => item.screenshot), 'about-team-stage-desktop', 'about-brands-desktop'] : ['about-team-stage-mobile', 'about-brands-mobile']);
+          view.name === 'desktop' ? ['about-portrait-desktop', ...PARTNERSHIP_PORTRAITS.map(item => item.screenshot), 'about-brands-desktop'] : ['about-brands-mobile']);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
         await scenario(`${view.name}:contact:ru`, () => contact(page, view), page,
           view.name === 'mobile' ? ['contact-cairo-mobile', 'footer-credentials-mobile'] : []);
@@ -791,7 +765,7 @@ try {
   check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
   const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
   check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
-  check('artifacts:fifteen-screenshots', report.screenshots.length === 15, { screenshots: report.screenshots });
+  check('artifacts:thirteen-screenshots', report.screenshots.length === 13, { screenshots: report.screenshots });
 } catch (error) {
   check('runner:fatal', false, { error: error.stack ?? error.message });
 } finally {
