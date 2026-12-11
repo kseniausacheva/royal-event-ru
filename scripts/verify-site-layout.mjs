@@ -22,14 +22,14 @@ const BRANDS = [
   ['Royal Event Production', '/brands/podcast360-normalized.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
-const PORTRAIT = '/about/ksenia-modest-longhair-portrait-v4.webp';
-const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-2026.webp', '/about/ksenia-founder-editorial-angle2-2026.webp', '/about/ksenia-modest-longhair-portrait.webp', '/about/ksenia-modest-longhair-portrait-v2.webp', '/about/ksenia-modest-longhair-portrait-v3.webp'];
+const PORTRAIT = '/about/ksenia-real-founder-portrait.webp';
+const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-2026.webp', '/about/ksenia-founder-editorial-angle2-2026.webp', '/about/ksenia-modest-longhair-portrait.webp', '/about/ksenia-modest-longhair-portrait-v2.webp', '/about/ksenia-modest-longhair-portrait-v3.webp', '/about/ksenia-modest-longhair-portrait-v4.webp', '/about/ksenia-modest-longhair-portrait-v6.webp', '/about/ksenia-modest-longhair-portrait-v7.webp'];
 const ARCHIVED_CEREMONY = '/about/royal-event-first-ceremony.webp';
 const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
 const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
 const PARTNERSHIP_PORTRAITS = [
-  { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-partnership-portrait.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
-  { name: 'partnership', selector: 'figure[data-story-partnership-portrait]', src: '/about/ksenia-ekaterina-partnership.webp', aspect: 3 / 2, screenshot: 'about-partnership-portrait-desktop' },
+  { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-real-partner-portrait.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
+  { name: 'partnership', selector: 'figure[data-story-partnership-portrait]', src: '/about/ksenia-ekaterina-real-partnership.webp', aspect: 3 / 2, screenshot: 'about-partnership-portrait-desktop' },
 ];
 const report = {
   startedAt: new Date().toISOString(),

@@ -73,9 +73,9 @@ const STATIC_ENTRIES = [
     priority: '0.9',
     hreflang: true,
     images: [
-      { loc: '/about/ksenia-modest-longhair-portrait-v4.webp', title: 'Ксения Усачёва — основатель La Royal Event' },
-      { loc: '/about/ekaterina-partnership-portrait.webp', title: 'Екатерина Гайдук — партнёр La Royal Event с 2015 года' },
-      { loc: '/about/ksenia-ekaterina-partnership.webp', title: 'Ксения Усачёва и Екатерина Гайдук — партнёрство с 2015 года' },
+      { loc: '/about/ksenia-real-founder-portrait.webp', title: 'Ксения Усачёва — основатель La Royal Event' },
+      { loc: '/about/ekaterina-real-partner-portrait.webp', title: 'Екатерина Гайдук — партнёр La Royal Event с 2015 года' },
+      { loc: '/about/ksenia-ekaterina-real-partnership.webp', title: 'Ксения Усачёва и Екатерина Гайдук — партнёрство с 2015 года' },
       { loc: '/ksenia-usacheva.jpg', title: 'Ксения Усачёва — CEO La Royal Event' },
       { loc: '/ekaterina-gaiduk.jpg', title: 'Екатерина Гайдук — CEO и партнёр La Royal Event' },
       { loc: '/team-full-2.jpg', title: 'Команда La Royal Event в работе на мероприятии' },

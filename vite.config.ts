@@ -17,7 +17,7 @@ export default defineConfig(({mode, isSsrBuild}) => {
       !isSsrBuild && ViteImageOptimizer({
         // Preserve supplied brand marks, the official TIDS stamp and our
         // already-optimised story portraits without re-encoding them.
-        exclude: /(?:^|[/\\])(?:(?:brands|credentials)[/\\]|about[/\\](?:ksenia-modest-longhair-portrait-v4|ekaterina-partnership-portrait|ksenia-ekaterina-partnership)\.webp$)/,
+        exclude: /(?:^|[/\\])(?:(?:brands|credentials)[/\\]|about[/\\](?:ksenia-real-founder-portrait|ekaterina-real-partner-portrait|ksenia-ekaterina-real-partnership)\.webp$)/,
         jpg: { quality: 80, mozjpeg: true },
         jpeg: { quality: 80, mozjpeg: true },
         png: { quality: 80 },
