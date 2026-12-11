@@ -16,13 +16,16 @@ const VIEWPORTS = [
   { name: 'tablet', width: 768, height: 1024, metricsOnly: true },
 ];
 const BRANDS = [
-  ['Royal Event Tours', '/brands/royal-event-tours.png'],
+  ['Royal Event Tours', '/brands/royal-event-tours-transparent.svg'],
   ['Royal Event Wedding Planner', '/brands/royal-event-wedding.png'],
-  ['Royal Event for MICE', '/brands/royal-event-mice.jpg'],
+  ['Royal Event for MICE', '/brands/royal-event-mice-transparent.png'],
   ['Royal Event Production', '/brands/podcast360.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
-const PORTRAIT = 'ksenia-founder-editorial-angle2-2026.webp';
+const PORTRAIT = '/about/ksenia-real-business-portrait.webp';
+const FIRST_CEREMONY = '/about/royal-event-first-ceremony.webp';
+const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
+const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
 const report = {
   startedAt: new Date().toISOString(),
   sourceSha: process.env.GITHUB_SHA ?? null,
@@ -123,14 +126,118 @@ async function loadImage(page, handle) {
   await paint(page, handle);
 }
 
+async function effectiveBackground(handle) {
+  if (!handle) return null;
+  return handle.evaluate(el => {
+    // Let Chromium resolve even color-mix/oklab colors, then composite actual
+    // ancestor backgrounds. A transparent logo surface on dark is valid.
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const layers = [];
+    for (let p = el; p; p = p.parentElement) {
+      const color = getComputedStyle(p).backgroundColor;
+      context.clearRect(0, 0, 1, 1); context.fillStyle = color; context.fillRect(0, 0, 1, 1);
+      const rgba = [...context.getImageData(0, 0, 1, 1).data];
+      if (rgba[3]) layers.push({ tag: p.tagName, color, rgba });
+    }
+    let rgb = [255, 255, 255];
+    for (const layer of [...layers].reverse()) {
+      const alpha = layer.rgba[3] / 255;
+      rgb = rgb.map((value, i) => layer.rgba[i] * alpha + value * (1 - alpha));
+    }
+    const luminance = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+    return { ownColor: getComputedStyle(el).backgroundColor, rgb: rgb.map(Math.round), luminance,
+      isDark: luminance < 128, layers };
+  });
+}
+
+async function realCeo(page, label) {
+  const image = await page.$(`img[src="${ORIGINAL_CEO}"]`);
+  await loadImage(page, image);
+  const measured = image ? await image.evaluate(img => {
+    let nearestHeading = null;
+    for (let parent = img.parentElement; parent; parent = parent.parentElement) {
+      const heading = parent.querySelector('h3');
+      if (heading) { nearestHeading = heading.textContent.trim(); break; }
+    }
+    return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight, heading: nearestHeading, width: img.getBoundingClientRect().width };
+  }) : null;
+  check(`${label}:original-ceo-photo`, measured?.src === ORIGINAL_CEO && measured.naturalWidth > 0
+    && measured.naturalHeight > 0 && measured.width > 0 && /Ксения|Ksenia/i.test(measured.heading ?? ''), { image: measured });
+}
+
+async function noSyntheticPortrait(page, label) {
+  const rejected = await page.evaluate(() => {
+    const synthetic = /(?:^|\/)ksenia-[^/?#]*(?:editorial|generated|synthetic|angle\d)[^/?#]*\.(?:webp|png|jpe?g)(?:[?#]|$)/i;
+    return [...document.querySelectorAll('img, source, meta[property="og:image"], meta[name="twitter:image"]')]
+      .flatMap(el => [el.getAttribute('src'), el.getAttribute('srcset'), el.getAttribute('content')])
+      .filter(value => value && synthetic.test(value));
+  });
+  check(`${label}:no-synthetic-portrait`, rejected.length === 0, { rejected });
+}
+
+async function tidsAppearance(page, label) {
+  const badges = await page.$$('[data-iata-tids]');
+  const measured = [];
+  for (const badge of badges) {
+    const image = await badge.$('img');
+    if (image) await page.waitForFunction(img => img.complete, { timeout: 15000 }, image);
+    const stamp = image ? await image.evaluate(img => {
+      const filters = [];
+      for (let p = img; p; p = p.parentElement) {
+        const filter = getComputedStyle(p).filter;
+        if (filter !== 'none') filters.push({ tag: p.tagName, filter });
+      }
+      return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight, filters, mixBlendMode: getComputedStyle(img).mixBlendMode };
+    }) : null;
+    measured.push({ background: await effectiveBackground(badge), stamp });
+  }
+  check(`${label}:dark-tids-original-stamp`, measured.length > 0 && measured.every(item => item.background?.isDark
+    && item.stamp?.src === TIDS_STAMP && item.stamp.naturalWidth === 1420 && item.stamp.naturalHeight === 1420
+    && item.stamp.filters.length === 0 && item.stamp.mixBlendMode === 'normal'), { badges: measured });
+}
+
+async function footerCredentials(page, label) {
+  const previousScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+  const badge = await page.$('footer [data-iata-tids]');
+  let wrapperHandle;
+  try {
+    check(`${label}:footer-tids-present`, Boolean(badge));
+    if (!badge) return;
+    const image = await badge.$('img');
+    await loadImage(page, image);
+    await paint(page, badge);
+    const background = await effectiveBackground(badge);
+    const stamp = image ? await image.evaluate(img => ({ src: new URL(img.currentSrc || img.src).pathname,
+      naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, filter: getComputedStyle(img).filter })) : null;
+    check(`${label}:footer-tids-dark-and-loaded`, background?.isDark && stamp?.src === TIDS_STAMP
+      && stamp.naturalWidth === 1420 && stamp.naturalHeight === 1420 && stamp.filter === 'none', { background, stamp });
+    wrapperHandle = await badge.evaluateHandle(el => el.parentElement);
+    await capture(page, 'footer-credentials-mobile', wrapperHandle.asElement());
+  } finally {
+    if (wrapperHandle) await wrapperHandle.dispose();
+    await page.evaluate(({ x, y }) => window.scrollTo({ left: x, top: y, behavior: 'instant' }), previousScroll);
+    await settle(page);
+  }
+}
+
 async function capture(page, name, handle = null) {
   const filename = `${name}.png`;
-  let captureStyle;
+  let hiddenNavigation;
   try {
     if (handle) {
       // Element screenshots can extend beyond the viewport. Keep the fixed
       // site nav from being composited through the middle of that long image.
-      captureStyle = await page.addStyleTag({ content: 'nav.fixed { visibility: hidden !important; }' });
+      hiddenNavigation = await page.evaluateHandle(() => [...document.querySelectorAll('nav')]
+        .filter(nav => getComputedStyle(nav).position === 'fixed')
+        .map(nav => {
+          const previousStyle = nav.getAttribute('style');
+          nav.style.setProperty('display', 'none', 'important');
+          return { nav, previousStyle };
+        }));
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await handle.screenshot({ path: path.join(ARTIFACTS, filename), captureBeyondViewport: true });
     } else {
       await page.screenshot({ path: path.join(ARTIFACTS, filename), fullPage: false });
@@ -139,7 +246,16 @@ async function capture(page, name, handle = null) {
   } catch (error) {
     check(`screenshot:${name}`, false, { error: error.message });
   } finally {
-    if (captureStyle) await captureStyle.evaluate(el => el.remove());
+    if (hiddenNavigation) {
+      await hiddenNavigation.evaluate(items => {
+        for (const { nav, previousStyle } of items) {
+          if (previousStyle === null) nav.removeAttribute('style');
+          else nav.setAttribute('style', previousStyle);
+        }
+      }).catch(error => check(`screenshot:${name}:restore-nav`, false, { error: error.message }));
+      await hiddenNavigation.dispose();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
   }
 }
 
@@ -209,16 +325,19 @@ async function home(page, view) {
     && measured.badgeWithinViewport && measured.codeInsideBadge && measured.unobscured && measured.imageLoaded, measured);
   await noHorizontalOverflow(page, label);
   await capture(page, `home-hero-${view.name}`);
+  await noSyntheticPortrait(page, label);
+  await tidsAppearance(page, label);
+  await realCeo(page, label);
 }
 
 async function about(page, view) {
   const label = `${view.name}:about`;
   await navigate(page, '/ru/about/', label);
   await aboutHeading(page, label);
-  const portrait = await page.$(`img[src$="${PORTRAIT}"]`);
+  const portrait = await page.$(`#history img[src="${PORTRAIT}"]`);
   await loadImage(page, portrait);
   const portraitState = await page.evaluate(expected => {
-    const img = [...document.images].find(i => new URL(i.src).pathname.endsWith(expected));
+    const img = [...document.querySelectorAll('#history img')].find(i => new URL(i.src).pathname === expected);
     return {
       portrait: img ? { src: img.getAttribute('src'), naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, width: img.getBoundingClientRect().width } : null,
       oldTeamImage: [...document.images].some(i => new URL(i.src).pathname.endsWith('/team-full-1.jpg')),
@@ -228,6 +347,23 @@ async function about(page, view) {
   check(`${label}:portrait-and-copy`, portraitState.portrait?.naturalWidth > 0
     && portraitState.portrait.width > 0 && !portraitState.oldTeamImage && portraitState.bannedPhrases.length === 0, portraitState);
   if (view.name === 'desktop') await capture(page, 'about-portrait-desktop', portrait);
+
+  await noSyntheticPortrait(page, label);
+  const ceremony = await page.$(`article#story-chapter-1 img[src="${FIRST_CEREMONY}"]`);
+  await loadImage(page, ceremony);
+  const ceremonyState = ceremony ? await ceremony.evaluate(img => {
+    const chapter = img.closest('article'), section = chapter.closest('section');
+    return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight, width: img.getBoundingClientRect().width,
+      chapterId: chapter.id, firstChapter: [...section.querySelectorAll('article')][0] === chapter,
+      heading: chapter.querySelector('h2')?.textContent.trim() };
+  }) : null;
+  check(`${label}:real-first-ceremony-in-opening-chapter`, ceremonyState?.src === FIRST_CEREMONY
+    && ceremonyState.naturalWidth > 0 && ceremonyState.naturalHeight > 0 && ceremonyState.width > 0
+    && ceremonyState.chapterId === 'story-chapter-1' && ceremonyState.firstChapter, { image: ceremonyState });
+  if (view.name === 'desktop') await capture(page, 'about-first-ceremony-desktop', ceremony);
+  await realCeo(page, label);
+  await tidsAppearance(page, label);
 
   const sectionHandle = await page.evaluateHandle(() => [...document.querySelectorAll('h2')]
     .find(h => /Четыре направления|Четыре бренда|Four brands/.test(h.textContent))?.closest('section') ?? null);
@@ -244,6 +380,15 @@ async function about(page, view) {
     check(`${label}:four-loaded-brand-logos`, logos.length === 4 && BRANDS.every(([name, src]) => logos.some(img =>
       img.src === src && img.cardText.includes(name) && img.naturalWidth > 0 && img.naturalHeight > 0
       && img.width > 0 && img.height > 0 && img.insideCard)), { expected: BRANDS, actual: logos });
+    const surfaces = [];
+    for (const [name] of BRANDS) {
+      const containerHandle = await section.evaluateHandle((el, name) => [...el.querySelectorAll('article')]
+        .find(article => article.querySelector('h3')?.textContent.trim() === name)?.querySelector('[data-brand-logo]') ?? null, name);
+      const container = containerHandle.asElement();
+      surfaces.push({ name, background: await effectiveBackground(container) });
+      await containerHandle.dispose();
+    }
+    check(`${label}:brand-logo-surfaces-dark`, surfaces.every(item => item.background?.isDark), { surfaces });
   }
   await noHorizontalOverflow(page, label);
   await capture(page, `about-brands-${view.name}`, section);
@@ -345,7 +490,10 @@ async function contact(page, view, language = 'ru') {
   await settle(page);
   await paint(page, cairo);
   await noHorizontalOverflow(page, label);
-  if (view.name === 'mobile' && language === 'ru') await capture(page, 'contact-cairo-mobile');
+  if (view.name === 'mobile' && language === 'ru') {
+    await capture(page, 'contact-cairo-mobile');
+    await footerCredentials(page, label);
+  }
   await cairoHandle.dispose();
 }
 
@@ -411,9 +559,10 @@ try {
       } else {
         await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`]);
         await scenario(`${view.name}:about`, () => about(page, view), page,
-          view.name === 'desktop' ? ['about-portrait-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
+          view.name === 'desktop' ? ['about-portrait-desktop', 'about-first-ceremony-desktop', 'about-brands-desktop'] : ['about-brands-mobile']);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
-        await scenario(`${view.name}:contact:ru`, () => contact(page, view), page, view.name === 'mobile' ? ['contact-cairo-mobile'] : []);
+        await scenario(`${view.name}:contact:ru`, () => contact(page, view), page,
+          view.name === 'mobile' ? ['contact-cairo-mobile', 'footer-credentials-mobile'] : []);
         await scenario(`${view.name}:contact:en`, () => contact(page, view, 'en'), page);
       }
     } finally { await context.close(); }
@@ -421,7 +570,7 @@ try {
   check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
   const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
   check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
-  check('artifacts:eight-screenshots', report.screenshots.length === 8, { screenshots: report.screenshots });
+  check('artifacts:ten-screenshots', report.screenshots.length === 10, { screenshots: report.screenshots });
 } catch (error) {
   check('runner:fatal', false, { error: error.stack ?? error.message });
 } finally {

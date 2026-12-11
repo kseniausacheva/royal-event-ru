@@ -86,7 +86,7 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <div className={`mb-6 flex shrink-0 items-center justify-center rounded-xl p-2 ${compact ? 'h-32' : 'h-36'} ${isStudioLogo ? 'bg-[#16151D]' : 'bg-[#F2F2F2]'}`}>
+                <div data-brand-logo={brand.id} className={`mb-7 flex shrink-0 items-center justify-start bg-transparent ${compact ? 'h-32' : 'h-36'}`}>
                   {isStudioLogo ? (
                     <div className="flex max-w-full items-center justify-center gap-3">
                       <img
@@ -111,8 +111,8 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
                       loading="lazy"
                       decoding="async"
                       className={isRoundLogo
-                        ? 'h-[88px] w-[88px] shrink-0 rounded-full object-contain'
-                        : 'h-full max-h-[112px] w-full max-w-[200px] object-contain'}
+                        ? 'h-[96px] w-[96px] shrink-0 object-contain'
+                        : 'h-full max-h-[124px] w-full max-w-[220px] object-contain object-left'}
                     />
                   )}
                 </div>

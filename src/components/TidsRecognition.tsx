@@ -35,7 +35,7 @@ const TidsRecognition = ({ compact = false }: TidsRecognitionProps) => {
     <aside
       data-iata-tids={CODE}
       aria-labelledby={`${recognitionId}-status`}
-      className={`min-w-0 w-full flex rounded-2xl border border-[#DCE3EC] bg-white text-[#10243A] font-manrope ${compact ? 'max-w-[22rem] items-center gap-3 p-3' : 'max-w-3xl flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6'}`}
+      className={`min-w-0 w-full flex bg-transparent text-[#F2F2F2] font-manrope ${compact ? 'max-w-[24rem] items-center gap-4 py-2' : 'max-w-3xl flex-col gap-6 sm:flex-row sm:items-start sm:gap-8'}`}
     >
       <img
         src="/credentials/iata-tids-stamp.png"
@@ -45,23 +45,23 @@ const TidsRecognition = ({ compact = false }: TidsRecognitionProps) => {
         decoding="async"
         className={`aspect-square shrink-0 object-contain ${compact ? 'w-[88px] h-[88px]' : 'w-[128px] h-[128px]'}`}
       />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 border-l border-[#8683D0]/35 pl-4 sm:pl-5">
         <p id={`${recognitionId}-status`} className={compact ? 'text-xs font-semibold leading-5' : 'text-base sm:text-lg font-semibold leading-snug'}>
           {copy.status}
         </p>
         <dl className={compact ? 'mt-1' : 'mt-3'}>
-          <dt className={compact ? 'text-[10px] leading-4 text-[#526274]' : 'text-xs leading-5 text-[#526274]'}>{copy.codeLabel}</dt>
+          <dt className={compact ? 'text-[10px] leading-4 text-[#F2F2F2]/55' : 'text-xs leading-5 text-[#F2F2F2]/55'}>{copy.codeLabel}</dt>
           <dd className={`font-manrope font-bold tabular-nums whitespace-nowrap tracking-[-0.02em] ${compact ? 'text-[28px] leading-8' : 'text-[32px] leading-10'}`}>
             {CODE}
           </dd>
         </dl>
-        {!compact && <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#435367]">{copy.description}</p>}
+        {!compact && <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F2F2F2]/65">{copy.description}</p>}
         <a
           href={PROGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-describedby={`${recognitionId}-external`}
-          className={`inline-flex items-center gap-1.5 rounded-sm text-[#005DAA] underline decoration-[#005DAA]/40 underline-offset-4 hover:text-[#003D73] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005DAA] ${compact ? 'mt-2 text-[11px] leading-4' : 'mt-4 text-sm leading-5'}`}
+          className={`inline-flex items-center gap-1.5 rounded-sm text-[#B495DD] underline decoration-[#B495DD]/40 underline-offset-4 hover:text-[#E3A8EA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C3E850] ${compact ? 'mt-2 text-[11px] leading-4' : 'mt-4 text-sm leading-5'}`}
         >
           {copy.link}<span aria-hidden="true">↗</span>
         </a>

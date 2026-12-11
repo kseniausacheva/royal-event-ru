@@ -73,7 +73,9 @@ const STATIC_ENTRIES = [
     priority: '0.9',
     hreflang: true,
     images: [
-      { loc: '/about/ksenia-founder-editorial-angle2-2026.webp', title: 'Ксения Усачёва — CEO и основатель La Royal Event' },
+      { loc: '/about/ksenia-real-business-portrait.webp', title: 'Ксения Усачёва — основатель La Royal Event' },
+      { loc: '/ksenia-usacheva.jpg', title: 'Ксения Усачёва — CEO La Royal Event' },
+      { loc: '/about/royal-event-first-ceremony.webp', title: 'Одна из первых церемоний у Красного моря' },
       { loc: '/ekaterina-gaiduk.jpg', title: 'Екатерина Гайдук — CEO и партнёр La Royal Event' },
       { loc: '/team-full-2.jpg', title: 'Команда La Royal Event в работе на мероприятии' },
       { loc: '/about/royal-event-team-archive.webp', title: 'Royal Event — команда и прежний логотип компании' },

@@ -16,8 +16,8 @@ export default defineConfig(({mode, isSsrBuild}) => {
       // В SSR-сборке (vite build --ssr для SSG-пререндера) не нужен: public/ туда не копируется.
       !isSsrBuild && ViteImageOptimizer({
         // Preserve supplied brand marks, the official TIDS stamp and our
-        // already-optimised editorial portrait without re-encoding them.
-        exclude: /(?:^|[/\\])(?:(?:brands|credentials)[/\\]|about[/\\]ksenia-founder-editorial-angle2-2026\.webp$)/,
+        // already-optimised real photographs without re-encoding them.
+        exclude: /(?:^|[/\\])(?:(?:brands|credentials)[/\\]|about[/\\](?:ksenia-real-business-portrait|royal-event-first-ceremony)\.webp$)/,
         jpg: { quality: 80, mozjpeg: true },
         jpeg: { quality: 80, mozjpeg: true },
         png: { quality: 80 },

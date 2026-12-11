@@ -21,7 +21,7 @@ const renderStoryJourney = (path: string) => render(
 );
 
 describe('Brand story visitor journey', () => {
-  it('opens the founder story from the actual Russian home page', () => {
+  it('opens the company story and its first chapter from the actual Russian home page', () => {
     renderStoryJourney('/ru');
     expect(screen.getByText('96258890')).toBeInTheDocument();
     expect(screen.getByText('Apartment 24, Building 11, Group 74, Phase 7, New Madinaty')).toBeInTheDocument();
@@ -29,7 +29,7 @@ describe('Brand story visitor journey', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Прочитать нашу историю' }));
     expect(screen.getByRole('heading', { level: 1, name: 'От первых идей — к международным событиям' })).toBeInTheDocument();
     expect(screen.getByText('Сила команды. Свобода идей. Масштаб возможностей.')).toBeInTheDocument();
-    expect(screen.queryByText('«Я начинала одна.»')).not.toBeInTheDocument();
+    expect(screen.getByRole('article', { name: 'Камера, море и первые истории' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Следующая глава — уже вместе' })).toBeInTheDocument();
   });
 
