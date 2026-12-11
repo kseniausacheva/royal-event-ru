@@ -16,10 +16,10 @@ const VIEWPORTS = [
   { name: 'tablet', width: 768, height: 1024, metricsOnly: true },
 ];
 const BRANDS = [
-  ['Royal Event Tours', '/brands/royal-event-tours-transparent.svg'],
-  ['Royal Event Wedding Planner', '/brands/royal-event-wedding.png'],
-  ['Royal Event for MICE', '/brands/royal-event-mice-transparent.png'],
-  ['Royal Event Production', '/brands/podcast360.svg'],
+  ['Royal Event Tours', '/brands/royal-event-tours-circle.svg'],
+  ['Royal Event Wedding Planner', '/brands/royal-event-wedding-normalized.svg'],
+  ['Royal Event for MICE', '/brands/royal-event-mice-circle.svg'],
+  ['Royal Event Production', '/brands/podcast360-normalized.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
 const PORTRAIT = '/about/ksenia-real-business-portrait.webp';
@@ -149,6 +149,86 @@ async function effectiveBackground(handle) {
     return { ownColor: getComputedStyle(el).backgroundColor, rgb: rgb.map(Math.round), luminance,
       isDark: luminance < 128, layers };
   });
+}
+
+async function brandArtworkGeometry(section, label) {
+  const artworks = await section.evaluate(el => [...el.querySelectorAll('img[data-logo-artwork]')].map(img => {
+    const source = new URL(img.currentSrc || img.src).pathname;
+    const rect = node => { const r = node.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+    const imageBox = rect(img), field = img.closest('[data-logo-field]'), row = img.closest('[data-brand-logo]');
+    const result = { id: img.getAttribute('data-logo-artwork'), src: source, imageBox,
+      field: field ? rect(field) : null, row: row ? rect(row) : null,
+      naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight };
+    try {
+      const width = img.naturalWidth, height = img.naturalHeight;
+      if (!img.complete || !width || !height || width > 4096 || height > 4096) throw new Error('Artwork must be loaded and have bounded intrinsic dimensions.');
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, width, height);
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      let left = width, top = height, right = -1, bottom = -1, occupied = 0, solid = 0, fillPixels = 0;
+      const circleColor = source.endsWith('/royal-event-tours-circle.svg') ? [195, 232, 80]
+        : source.endsWith('/royal-event-mice-circle.svg') ? [134, 131, 208] : null;
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        const offset = (y * width + x) * 4, alpha = pixels[offset + 3];
+        // Ignore imperceptible edge alpha; report the actual painted artwork,
+        // not a shared img box or transparent source padding.
+        if (alpha > 8) {
+          left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y); occupied++;
+        }
+        if (alpha >= 230) {
+          solid++;
+          if (circleColor?.every((channel, i) => Math.abs(pixels[offset + i] - channel) <= 5)) fillPixels++;
+        }
+      }
+      if (right < left || bottom < top) throw new Error('Artwork has no visible alpha pixels.');
+      const alphaBounds = { left, top, right: right + 1, bottom: bottom + 1, width: right - left + 1, height: bottom - top + 1 };
+      const style = getComputedStyle(img), px = property => Number.parseFloat(style[property]) || 0;
+      const contentWidth = img.clientWidth - px('paddingLeft') - px('paddingRight');
+      const contentHeight = img.clientHeight - px('paddingTop') - px('paddingBottom');
+      const pageScaleX = imageBox.width / (img.offsetWidth || imageBox.width);
+      const pageScaleY = imageBox.height / (img.offsetHeight || imageBox.height);
+      let scaleX = contentWidth / width, scaleY = contentHeight / height;
+      if (style.objectFit === 'contain' || style.objectFit === 'cover' || style.objectFit === 'scale-down') {
+        let scale = style.objectFit === 'cover' ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
+        if (style.objectFit === 'scale-down') scale = Math.min(1, scale);
+        scaleX = scaleY = scale;
+      } else if (style.objectFit === 'none') scaleX = scaleY = 1;
+      const position = style.objectPosition.split(/\s+/);
+      const offsetFor = (token, freeSpace) => {
+        if (token?.endsWith('%')) return freeSpace * Number.parseFloat(token) / 100;
+        if (token === 'right' || token === 'bottom') return freeSpace;
+        if (token === 'left' || token === 'top') return 0;
+        if (token === 'center' || !token) return freeSpace / 2;
+        return Number.parseFloat(token) || 0;
+      };
+      const x = imageBox.left + (px('borderLeftWidth') + px('paddingLeft') + offsetFor(position[0], contentWidth - width * scaleX)) * pageScaleX;
+      const y = imageBox.top + (px('borderTopWidth') + px('paddingTop') + offsetFor(position[1], contentHeight - height * scaleY)) * pageScaleY;
+      const visible = { left: x + alphaBounds.left * scaleX * pageScaleX, top: y + alphaBounds.top * scaleY * pageScaleY,
+        width: alphaBounds.width * scaleX * pageScaleX, height: alphaBounds.height * scaleY * pageScaleY };
+      visible.right = visible.left + visible.width; visible.bottom = visible.top + visible.height;
+      const effectiveScaleX = scaleX * pageScaleX, effectiveScaleY = scaleY * pageScaleY;
+      const fits = box => Boolean(box && visible.left >= box.left - 1 && visible.right <= box.right + 1
+        && visible.top >= box.top - 1 && visible.bottom <= box.bottom + 1);
+      return { ...result, objectFit: style.objectFit, objectPosition: style.objectPosition, alphaBounds, visible,
+        alphaCoverage: occupied / (alphaBounds.width * alphaBounds.height),
+        proportionsPreserved: Math.abs(effectiveScaleX - effectiveScaleY) <= Math.max(effectiveScaleX, effectiveScaleY) * 0.015,
+        unclipped: fits(imageBox) && fits(result.field),
+        circle: circleColor ? { expectedRgb: circleColor, fillFraction: solid ? fillPixels / solid : 0,
+          alphaAspect: alphaBounds.width / alphaBounds.height } : null };
+    } catch (error) { return { ...result, error: error.message }; }
+  }));
+  check(`${label}:four-measured-artworks`, artworks.length === 4 && artworks.every(item => !item.error && item.visible), { artworks });
+  check(`${label}:logo-fields-and-rows`, artworks.length === 4 && artworks.every(item => item.field && item.row
+    && Math.abs(item.field.width - 144) <= 1.5 && Math.abs(item.field.height - 128) <= 1.5
+    && Math.abs(item.row.height - 128) <= 1.5), { artworks });
+  const heights = artworks.filter(item => item.visible).map(item => item.visible.height);
+  check(`${label}:equal-visible-artwork-height`, heights.length === 4 && heights.every(height => Math.abs(height - 112) <= 3)
+    && Math.max(...heights) - Math.min(...heights) <= 3, { expectedHeight: 112, tolerance: 3, heights, artworks });
+  check(`${label}:artwork-proportions-and-clipping`, artworks.length === 4 && artworks.every(item => item.proportionsPreserved && item.unclipped), { artworks });
+  const circles = artworks.filter(item => item.circle);
+  check(`${label}:lime-and-purple-circles`, circles.length === 2 && circles.every(item => item.circle.fillFraction >= 0.2
+    && Math.abs(item.circle.alphaAspect - 1) <= 0.03 && item.alphaCoverage >= 0.72 && item.alphaCoverage <= 0.84), { circles });
 }
 
 async function realCeo(page, label) {
@@ -389,6 +469,7 @@ async function about(page, view) {
       await containerHandle.dispose();
     }
     check(`${label}:brand-logo-surfaces-dark`, surfaces.every(item => item.background?.isDark), { surfaces });
+    await brandArtworkGeometry(section, label);
   }
   await noHorizontalOverflow(page, label);
   await capture(page, `about-brands-${view.name}`, section);

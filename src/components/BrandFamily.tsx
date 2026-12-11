@@ -72,8 +72,6 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${compact ? 'xl:grid-cols-4' : ''}`}>
           {content.brands.map((brand, index) => {
             const headingId = `${familyId}-${brand.id}`;
-            const isRoundLogo = brand.logoVariant === 'round';
-            const isStudioLogo = brand.logoVariant === 'studio';
             const cardClassName = 'group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-[24px] border border-[#F2F2F2]/10 bg-[#F2F2F2]/[0.025] p-6 sm:p-7 text-left transition-colors hover:border-[color:var(--brand-accent)] hover:bg-[#F2F2F2]/[0.045] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--brand-accent)]';
             const cardContent = (
               <>
@@ -86,35 +84,19 @@ const BrandFamily = ({ compact = false }: BrandFamilyProps) => {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <div data-brand-logo={brand.id} className={`mb-7 flex shrink-0 items-center justify-start bg-transparent ${compact ? 'h-32' : 'h-36'}`}>
-                  {isStudioLogo ? (
-                    <div className="flex max-w-full items-center justify-center gap-3">
-                      <img
-                        src={brand.logo}
-                        alt={brand.logoAlt}
-                        loading="lazy"
-                        decoding="async"
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 shrink-0 object-contain"
-                      />
-                      {brand.logoWordmark && (
-                        <span aria-hidden="true" className="font-manrope text-lg font-semibold leading-none tracking-[-0.025em] whitespace-nowrap text-[#F2F2F2]">
-                          {brand.logoWordmark}
-                        </span>
-                      )}
-                    </div>
-                  ) : (
+                <div data-brand-logo={brand.id} className="mb-7 flex h-32 shrink-0 items-center justify-start bg-transparent">
+                  <div data-logo-field className="flex h-32 w-36 shrink-0 items-center justify-center">
                     <img
+                      data-logo-artwork={brand.id}
                       src={brand.logo}
                       alt={brand.logoAlt}
                       loading="lazy"
                       decoding="async"
-                      className={isRoundLogo
-                        ? 'h-[96px] w-[96px] shrink-0 object-contain'
-                        : 'h-full max-h-[124px] w-full max-w-[220px] object-contain object-left'}
+                      width={144}
+                      height={128}
+                      className="h-32 w-36 shrink-0 object-contain"
                     />
-                  )}
+                  </div>
                 </div>
                 <p className="text-[11px] font-semibold tracking-[0.06em] text-[color:var(--brand-accent)] mb-3">
                   {brand.label}
