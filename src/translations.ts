@@ -227,7 +227,7 @@ export const translations = {
       title: 'НАША КОМАНДА',
       subtitle: 'Лидеры индустрии',
       ceos: [
-        { name: 'Ксения Усачёва', role: 'CEO / Основатель', image: '/ksenia-usacheva.jpg' },
+        { name: 'Ксения Усачёва', role: 'CEO / Основатель', image: '/about/ksenia-ceo-cream-longhair-20261211.webp' },
         { name: 'Екатерина Гайдук', role: 'CEO / Партнер', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Наша команда — это 40+ профессиональных сотрудников. Многие из нас свободно владеют английским и арабским языками, обеспечивая безупречную коммуникацию на международном уровне.',
@@ -700,7 +700,7 @@ export const translations = {
       title: 'OUR TEAM',
       subtitle: 'Industry Leaders',
       ceos: [
-        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/ksenia-usacheva.jpg' },
+        { name: 'Ksenia Usacheva', role: 'CEO / Founder', image: '/about/ksenia-ceo-cream-longhair-20261211.webp' },
         { name: 'Ekaterina Gaiduk', role: 'CEO / Partner', image: '/ekaterina-gaiduk.jpg' }
       ],
       desc: 'Our team consists of 40+ professional employees. Many of us are fluent in English and Arabic, ensuring flawless communication at an international level.',

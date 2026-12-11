@@ -22,13 +22,16 @@ const BRANDS = [
   ['Royal Event Production', '/brands/podcast360-normalized.svg'],
 ];
 const CAIRO_STREET = 'Apartment 24, Building 11, Group 74, Phase 7, New Madinaty';
-const PORTRAIT = '/about/ksenia-real-founder-portrait.webp';
+const PORTRAIT = '/about/ksenia-navy-original-restored.webp';
 const REJECTED_PORTRAITS = ['/about/ksenia-founder-editorial-2026.webp', '/about/ksenia-founder-editorial-angle2-2026.webp', '/about/ksenia-modest-longhair-portrait.webp', '/about/ksenia-modest-longhair-portrait-v2.webp', '/about/ksenia-modest-longhair-portrait-v3.webp', '/about/ksenia-modest-longhair-portrait-v4.webp', '/about/ksenia-modest-longhair-portrait-v6.webp', '/about/ksenia-modest-longhair-portrait-v7.webp'];
 const ARCHIVED_CEREMONY = '/about/royal-event-first-ceremony.webp';
 const ORIGINAL_CEO = '/ksenia-usacheva.jpg';
+const SELECTED_CEO = '/about/ksenia-ceo-cream-longhair-20261211.webp';
+const ORIGINAL_PARTNER = '/ekaterina-gaiduk.jpg';
+const TEAM_STAGE = '/about/royal-event-team-stage-20261211.webp';
 const TIDS_STAMP = '/credentials/iata-tids-stamp.png';
 const PARTNERSHIP_PORTRAITS = [
-  { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-real-partner-portrait.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
+  { name: 'partner', selector: 'figure[data-story-partner-portrait]', src: '/about/ekaterina-editorial-portrait-20261211.webp', aspect: 4 / 5, screenshot: 'about-partner-portrait-desktop' },
   { name: 'partnership', selector: 'figure[data-story-partnership-portrait]', src: '/about/ksenia-ekaterina-real-partnership.webp', aspect: 3 / 2, screenshot: 'about-partnership-portrait-desktop' },
 ];
 const report = {
@@ -236,26 +239,60 @@ async function brandArtworkGeometry(section, label) {
     && Math.abs(item.circle.alphaAspect - 1) <= 0.03 && item.alphaCoverage >= 0.72 && item.alphaCoverage <= 0.84), { circles });
 }
 
-async function realCeo(page, label) {
-  const image = await page.$(`img[src="${ORIGINAL_CEO}"]`);
-  await loadImage(page, image);
-  const measured = image ? await image.evaluate(img => {
-    let nearestHeading = null;
-    for (let parent = img.parentElement; parent; parent = parent.parentElement) {
-      const heading = parent.querySelector('h3');
-      if (heading) { nearestHeading = heading.textContent.trim(); break; }
-    }
-    return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
-      naturalHeight: img.naturalHeight, heading: nearestHeading, width: img.getBoundingClientRect().width };
-  }) : null;
-  check(`${label}:original-ceo-photo`, measured?.src === ORIGINAL_CEO && measured.naturalWidth > 0
-    && measured.naturalHeight > 0 && measured.width > 0 && /Ксения|Ksenia/i.test(measured.heading ?? ''), { image: measured });
+async function selectedTeamPortraits(page, label, aspect, screenshot = null) {
+  for (const expected of [
+    { name: 'ksenia', src: SELECTED_CEO, heading: 'Ксения|Ksenia' },
+    { name: 'ekaterina', src: ORIGINAL_PARTNER, heading: 'Екатерина|Катерина|Ekaterina|Katerina' },
+  ]) {
+    const image = await page.$(`img[src="${expected.src}"]`);
+    await loadImage(page, image);
+    const measured = image ? await image.evaluate(img => {
+      const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+      let card = null;
+      for (let parent = img.parentElement; parent; parent = parent.parentElement) {
+        if (parent.querySelector('h3')) { card = parent; break; }
+      }
+      const imageBox = rect(img), cardBox = card ? rect(card) : null, clippedBy = [];
+      for (let parent = img.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent), box = rect(parent);
+        if ((/(hidden|clip|auto|scroll)/.test(style.overflowX) && (imageBox.left < box.left - 1 || imageBox.right > box.right + 1))
+          || (/(hidden|clip|auto|scroll)/.test(style.overflowY) && (imageBox.top < box.top - 1 || imageBox.bottom > box.bottom + 1))) clippedBy.push(parent.tagName);
+        if (parent === card) break;
+      }
+      return { src: new URL(img.currentSrc || img.src).pathname, naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight, heading: card?.querySelector('h3')?.textContent.trim(), imageBox, cardBox,
+        renderedAspect: imageBox.width / imageBox.height, clippedBy,
+        insideCard: Boolean(cardBox && imageBox.left >= cardBox.left - 1 && imageBox.right <= cardBox.right + 1
+          && imageBox.top >= cardBox.top - 1 && imageBox.bottom <= cardBox.bottom + 1),
+        withinViewportX: imageBox.left >= -1 && imageBox.right <= innerWidth + 1 };
+    }) : null;
+    check(`${label}:${expected.name}-selected-team-photo`, measured?.src === expected.src && measured.naturalWidth > 0
+      && measured.naturalHeight > 0 && new RegExp(expected.heading, 'i').test(measured.heading ?? ''), { image: measured });
+    check(`${label}:${expected.name}-team-photo-layout`, measured?.imageBox.width > 0 && measured.imageBox.height > 0
+      && Math.abs(measured.renderedAspect - aspect) <= aspect * 0.025 && measured.insideCard
+      && measured.withinViewportX && measured.clippedBy.length === 0, { expectedAspect: aspect, image: measured });
+  }
+  const redPortraitCount = await page.$$eval(`img[src="${ORIGINAL_CEO}"]`, images => images.length);
+  check(`${label}:archived-red-ceo-not-selected`, redPortraitCount === 0, { count: redPortraitCount });
+  if (screenshot) {
+    const selected = await page.$(`img[src="${SELECTED_CEO}"]`);
+    const cardsHandle = selected ? await selected.evaluateHandle((img, otherSource) => {
+      for (let parent = img.parentElement; parent; parent = parent.parentElement) {
+        if (parent.querySelector('h3') && [...parent.querySelectorAll('img')].some(other => new URL(other.src).pathname === otherSource)) return parent;
+      }
+      return null;
+    }, ORIGINAL_PARTNER) : null;
+    const cards = cardsHandle?.asElement();
+    check(`${label}:ceo-section-screenshot-target`, Boolean(cards));
+    if (cards) await capture(page, screenshot, cards);
+    if (cardsHandle) await cardsHandle.dispose();
+  }
 }
 
 async function noRejectedPortrait(page, label) {
   const rejected = await page.evaluate(({ selected, rejectedPaths }) => {
-    // The selected long-hair portrait is explicitly user-approved generated
-    // artwork. Reject the previous declined editorial variants, not AI in general.
+    // The restored navy hero and newly selected team artwork are explicitly
+    // user-approved. Reject retired paths, not generated portraits in general.
     return [...document.querySelectorAll('img, source, meta[property="og:image"], meta[name="twitter:image"]')]
       .flatMap(el => [el.getAttribute('src'), el.getAttribute('content'),
         ...(el.getAttribute('srcset') ?? '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])])
@@ -417,7 +454,7 @@ async function home(page, view) {
   await capture(page, `home-hero-${view.name}`);
   await noRejectedPortrait(page, label);
   await tidsAppearance(page, label);
-  await realCeo(page, label);
+  await selectedTeamPortraits(page, label, 3 / 4, `home-ceo-section-${view.name}`);
 }
 
 async function partnershipPortraits(page, view, label) {
@@ -473,6 +510,45 @@ async function partnershipPortraits(page, view, label) {
   }
 }
 
+async function stagedTeamPortrait(page, view, label) {
+  const figure = await page.$('section[aria-labelledby="story-team-title"] figure[data-story-team-stage]');
+  const image = figure ? await figure.$(`img[src="${TEAM_STAGE}"]`) : null;
+  await loadImage(page, image);
+  const measured = figure ? await figure.evaluate((fig, expected) => {
+    const section = fig.closest('section'), heading = section.querySelector('#story-team-title');
+    const image = fig.querySelector('img'), ceo = section.querySelector(`img[src="${expected.ceo}"]`);
+    const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+    const figureBox = rect(fig), imageBox = image ? rect(image) : null, clippedBy = [];
+    if (image) for (let parent = image.parentElement; parent; parent = parent.parentElement) {
+      const style = getComputedStyle(parent), box = rect(parent);
+      if ((/(hidden|clip|auto|scroll)/.test(style.overflowX) && (imageBox.left < box.left - 1 || imageBox.right > box.right + 1))
+        || (/(hidden|clip|auto|scroll)/.test(style.overflowY) && (imageBox.top < box.top - 1 || imageBox.bottom > box.bottom + 1))) clippedBy.push(parent.tagName);
+      if (parent === section) break;
+    }
+    const naturalAspect = image?.naturalWidth / image?.naturalHeight;
+    const renderedAspect = imageBox ? imageBox.width / imageBox.height : null;
+    return { src: image ? new URL(image.currentSrc || image.src).pathname : null,
+      naturalWidth: image?.naturalWidth, naturalHeight: image?.naturalHeight, naturalAspect, renderedAspect,
+      objectFit: image ? getComputedStyle(image).objectFit : null, imageBox, figureBox, clippedBy,
+      withinViewportX: figureBox.left >= -1 && figureBox.right <= innerWidth + 1,
+      insideFigure: Boolean(imageBox && imageBox.left >= figureBox.left - 1 && imageBox.right <= figureBox.right + 1
+        && imageBox.top >= figureBox.top - 1 && imageBox.bottom <= figureBox.bottom + 1),
+      belowHeading: Boolean(heading && figureBox.top >= rect(heading).bottom - 1),
+      beforeCeoCards: Boolean(ceo && figureBox.bottom <= rect(ceo).top + 1
+        && (fig.compareDocumentPosition(ceo) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      caption: fig.querySelector('figcaption')?.textContent.replace(/\s+/g, ' ').trim() ?? '' };
+  }, { ceo: SELECTED_CEO }) : null;
+  check(`${label}:staged-team-asset`, measured?.src === TEAM_STAGE && measured.naturalWidth > 0 && measured.naturalHeight > 0, { team: measured });
+  check(`${label}:staged-team-full-image-layout`, measured?.imageBox?.width > 0 && measured.imageBox.height > 0
+    && Math.abs(measured.naturalAspect - 16 / 9) <= 16 / 9 * 0.025
+    && Math.abs(measured.renderedAspect - 16 / 9) <= 16 / 9 * 0.025
+    && Math.abs(measured.renderedAspect - measured.naturalAspect) <= measured.naturalAspect * 0.005
+    && measured.insideFigure && measured.withinViewportX && measured.clippedBy.length === 0
+    && measured.belowHeading && measured.beforeCeoCards, { expectedAspect: 16 / 9, team: measured });
+  check(`${label}:staged-team-caption`, ['Постановочный командный портрет La Royal Event', 'Staged La Royal Event team portrait'].includes(measured?.caption), { caption: measured?.caption });
+  await capture(page, `about-team-stage-${view.name}`, figure);
+}
+
 async function about(page, view) {
   const label = `${view.name}:about`;
   await navigate(page, '/ru/about/', label);
@@ -505,7 +581,8 @@ async function about(page, view) {
   check(`${label}:opening-chapter-without-archived-photo`, firstChapter.exists && firstChapter.firstChapter
     && firstChapter.heading && firstChapter.hasStoryText && firstChapter.archivedPhotoReferences.length === 0, firstChapter);
   await partnershipPortraits(page, view, label);
-  await realCeo(page, label);
+  await stagedTeamPortrait(page, view, label);
+  await selectedTeamPortraits(page, label, 4 / 5);
   await tidsAppearance(page, label);
 
   const sectionHandle = await page.evaluateHandle(() => [...document.querySelectorAll('h2')]
@@ -701,9 +778,9 @@ try {
         }, page);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page);
       } else {
-        await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`]);
+        await scenario(`${view.name}:home`, () => home(page, view), page, [`home-hero-${view.name}`, `home-ceo-section-${view.name}`]);
         await scenario(`${view.name}:about`, () => about(page, view), page,
-          view.name === 'desktop' ? ['about-portrait-desktop', ...PARTNERSHIP_PORTRAITS.map(item => item.screenshot), 'about-brands-desktop'] : ['about-brands-mobile']);
+          view.name === 'desktop' ? ['about-portrait-desktop', ...PARTNERSHIP_PORTRAITS.map(item => item.screenshot), 'about-team-stage-desktop', 'about-brands-desktop'] : ['about-team-stage-mobile', 'about-brands-mobile']);
         await scenario(`${view.name}:portfolio`, () => portfolio(page, view), page, [`portfolio-topxp-${view.name}`]);
         await scenario(`${view.name}:contact:ru`, () => contact(page, view), page,
           view.name === 'mobile' ? ['contact-cairo-mobile', 'footer-credentials-mobile'] : []);
@@ -714,7 +791,7 @@ try {
   check('browser:no-runtime-errors', report.pageErrors.length === 0, { errors: report.pageErrors });
   const criticalRequests = report.failedLocalRequests.filter(r => ['script', 'stylesheet', 'font'].includes(r.type));
   check('browser:local-assets', criticalRequests.length === 0, { failures: criticalRequests });
-  check('artifacts:eleven-screenshots', report.screenshots.length === 11, { screenshots: report.screenshots });
+  check('artifacts:fifteen-screenshots', report.screenshots.length === 15, { screenshots: report.screenshots });
 } catch (error) {
   check('runner:fatal', false, { error: error.stack ?? error.message });
 } finally {

@@ -18,7 +18,7 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-royal-black text-white pt-28 sm:pt-36">
-      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-real-founder-portrait.webp" />
+      <SEO title={t.aboutPage.seo.title} description={t.aboutPage.seo.description} image="/about/ksenia-navy-original-restored.webp" />
       <section id="history" className="scroll-mt-28 px-6 pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
@@ -28,7 +28,7 @@ const About = () => {
             <p className="mt-10 sm:mt-12 border-l-2 border-[#8683D0] pl-6 sm:pl-8 font-serif italic text-2xl sm:text-3xl leading-snug text-[#E3A8EA]">{story.manifesto}</p>
           </div>
           <figure className="lg:col-span-5 max-w-[412px] w-full mx-auto">
-            <img src="/about/ksenia-real-founder-portrait.webp" alt={`${story.founderName} — ${story.founderRole}`} width={412} height={515} decoding="async" className="w-full aspect-[4/5] object-cover object-center rounded-[28px] sm:rounded-[40px] border border-white/10" />
+            <img src="/about/ksenia-navy-original-restored.webp" alt={`${story.founderName} — ${story.founderRole}`} width={1122} height={1402} decoding="async" className="w-full aspect-[4/5] object-cover object-center rounded-[28px] sm:rounded-[40px] border border-white/10" />
             <figcaption className="mt-4 text-sm text-white/60"><span className="block text-white font-semibold">{story.founderName}</span>{story.founderRole}</figcaption>
           </figure>
         </div>
@@ -53,7 +53,7 @@ const About = () => {
                 <h2 id={`story-chapter-${index + 1}-title`} className="font-display font-bold text-xl sm:text-2xl leading-snug text-[#F2F2F2]">{chapter.title}</h2>
                 {index === 2 && (
                   <figure data-story-partner-portrait className="mt-7 max-w-xs">
-                    <img src="/about/ekaterina-real-partner-portrait.webp" alt={story.partnerPortraitCaption} width={400} height={500} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover rounded-[24px] border border-white/10" />
+                    <img src="/about/ekaterina-editorial-portrait-20261211.webp" alt={story.partnerPortraitCaption} width={1122} height={1402} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover rounded-[24px] border border-white/10" />
                     <figcaption className="mt-4 text-sm leading-6 text-white/55">{story.partnerPortraitCaption}</figcaption>
                   </figure>
                 )}
@@ -117,6 +117,10 @@ const About = () => {
         <div className="max-w-6xl mx-auto">
           <h2 id="story-team-title" className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-5">{story.teamTitle}</h2>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-white/65 mb-10">{story.teamLead}</p>
+          <figure data-story-team-stage className="mb-12 sm:mb-16">
+            <img src="/about/royal-event-team-stage-20261211.webp" alt={story.teamStageCaption} width={1672} height={941} loading="lazy" decoding="async" className="w-full aspect-video object-contain rounded-[24px] sm:rounded-[32px] border border-white/10" />
+            <figcaption className="mt-4 text-sm leading-6 text-white/55">{story.teamStageCaption}</figcaption>
+          </figure>
           <div className="grid sm:grid-cols-2 gap-8 sm:gap-12">
             {t.team.ceos.map((ceo) => (
               <article key={ceo.name}>

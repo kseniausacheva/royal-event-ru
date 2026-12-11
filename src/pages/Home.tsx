@@ -759,7 +759,7 @@ const Home = () => {
                   className="group"
                 >
                   <div className="aspect-[3/4] rounded-[40px] overflow-hidden mb-8 border border-white/10">
-                    <img src={ceo.image} alt={ceo.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700" referrerPolicy="no-referrer" />
+                    <img src={ceo.image} alt={ceo.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
                   </div>
                   <h3 className="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2">{ceo.name}</h3>
                   <p className="text-royal-pink font-bold text-xs uppercase tracking-widest">{ceo.role}</p>
